@@ -60,10 +60,10 @@ Introduces public macOS desktop support for Apple Push Notification service (APN
 if (PushNotifications.isSupported)
 {
     PushNotifications.service.addEventListener(
-        PushNotificationEvent.REGISTER_SUCCESS, 
+        RegistrationEvent.REGISTER_SUCCESS,
         pushNotification_registerSuccessHandler
     );
-    PushNotifications.service.registerForPushNotifications();
+    PushNotifications.service.register();
 }
 ```
 
