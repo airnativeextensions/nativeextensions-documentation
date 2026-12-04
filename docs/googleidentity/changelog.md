@@ -1,3 +1,18 @@
+### 2026.12.04 [v9.0.0]
+
+```
+Updates the Google Identity Android and iOS SDKs, aligns Firebase Core and Kotlin dependencies, and improves packaging compatibility.
+
+### Updates 
+
+feat(android): update android googleid sdk to v1.2.1 (auth v22.0.0, credentials v1.6.0, kotlin v2.4.0)
+feat(android): update the Firebase Core dependency to 36.2.x
+feat(android): add consumer proguard rules
+fix(android): preserve the extension entry point when code shrinking is enabled
+feat(ios): update Google Sign-In SDK to v10.1.0
+feat(ios): create a static wrapper for the GoogleSignIn-iOS package built to ensure no firebase conflicts
+```
+
 ### 2026.09.21 [v8.2.0]
 
 ```
