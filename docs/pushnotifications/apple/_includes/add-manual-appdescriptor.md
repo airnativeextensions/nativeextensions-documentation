@@ -27,6 +27,8 @@ below with the production version commented out. More on this below.
 ```xml
 <iPhone>
 	<InfoAdditions><![CDATA[
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
 	]]></InfoAdditions>
 	<requestedDisplayResolution>high</requestedDisplayResolution>
 	<Entitlements><![CDATA[
@@ -85,10 +87,12 @@ Similar to iOS, macOS requires some additions to your application descriptor. Th
 ```xml
 <macOS>
 	<InfoAdditions><![CDATA[
+		<key>LSMinimumSystemVersion</key>
+		<string>12.0</string>
 	]]></InfoAdditions>
 	<Entitlements><![CDATA[
-<key>com.apple.developer.aps-environment</key>
-<string>development</string>
+		<key>com.apple.developer.aps-environment</key>
+		<string>development</string>
 	]]></Entitlements>
 </macOS>
 ```

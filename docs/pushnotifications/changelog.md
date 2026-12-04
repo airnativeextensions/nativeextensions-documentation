@@ -1,3 +1,29 @@
+### 2026.12.04 [v17.4.0]
+
+```
+This release updates the Firebase SDKs across Android (BoM v35.2.0, Messaging v26.0.2, In-App Messaging v23.0.0) 
+and iOS (v13.2.0) and raises the minimum supported platform versions to Android API 24, iOS 15, and macOS 12. 
+It also includes FCM stability and lifecycle fixes across Android and iOS along with aligned package descriptors and dependency metadata.
+
+Note: please ensure your application descriptor targets at least Android `minSdkVersion` 24, 
+iOS `MinimumOSVersion` 15.0, and macOS 12, and uses v7.9+ of the Core extension.
+
+### Updates
+
+feat(android,fcm): update firebase android sdk to bom v35.2.0 (messaging v26.0.2, in-app messaging v23.0.0)
+feat(ios,fcm): update firebase ios sdk to v13.2.0
+feat(android): require minimum sdk 24
+feat(ios): require minimum ios 15
+feat(macos): require minimum macos 12
+fix(package): ensure com.distriqt.Core 7.9.x dependency across package descriptors
+fix(ios,package): align MinimumOSVersion to 15.0 across all iOS package descriptors
+fix(ios,fcm): return dynamic Firebase SDK version from FIRFirebaseVersion() instead of hardcoded string
+fix(ios,fcm): guard against nil campaignName in Firebase In-App Messaging event serialization
+fix(ios,fcm): invalidate authorisation status timer and clean up observers on dispose
+fix(android,fcm): return true on success from FirebaseInAppMessaging enableMessaging and messageDisplaySuppressed
+fix(android,fcm): guard async FCM task callbacks against null extension context after dispose
+```
+
 ### 2026.11.12 [v17.3.0]
 
 ```

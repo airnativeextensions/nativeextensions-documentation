@@ -58,7 +58,7 @@ The example below shows this.
 
 >
 
-	<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36"/>
+	<uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
   	<uses-permission android:name="android.permission.INTERNET"/>
 
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -195,6 +195,9 @@ you must set the `FirebaseAppDelegateProxyEnabled` option to `false` in your Inf
 <iPhone>
 	<InfoAdditions><![CDATA[
 		
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
+
 		<key>FirebaseAppDelegateProxyEnabled</key>
 		<false/>
 

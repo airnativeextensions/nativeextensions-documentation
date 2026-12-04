@@ -51,7 +51,7 @@ Generally this is your AIR application id prefixed by `air.` unless you have spe
 ```xml
 <manifest android:installLocation="auto">
 
-	<uses-sdk android:minSdkVersion="21" />
+	<uses-sdk android:minSdkVersion="24" />
 
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -176,6 +176,9 @@ you must set the `FirebaseAppDelegateProxyEnabled` option to `false` in your Inf
 <iPhone>
 	<InfoAdditions><![CDATA[
 		
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
+
 		<key>FirebaseAppDelegateProxyEnabled</key>
 		<false/>
 
