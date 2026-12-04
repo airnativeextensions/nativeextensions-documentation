@@ -1,3 +1,50 @@
+### 2026.12.04 [v13.0.0]
+
+```
+## Major update
+
+This release updates the extensions to the latest major versions of the Firebase SDKs:
+- Android BOM v35.2.0
+- iOS v13.2.0
+
+As part of this major SDK update, minimum platform requirements have increased:
+- **Android**: minimum SDK increased to API 24
+- **iOS**: minimum version increased to iOS 15
+
+This release also adds Android ProGuard consumer rules and updates Firebase Storage on iOS to use the SDK-generated header.
+
+> [!WARNING]
+> **Important Security Update — Cloud Firestore on iOS**
+>
+> Google has issued an urgent security advisory affecting the Firebase Apple SDK for Cloud Firestore (the Cloud Firestore backend service and the Firebase Android SDK are **not** affected).
+>
+> **The issue:** On October 17, 2026, private keys for several intermediate Certificate Authority (CA) certificates issued by eMudhra were found to be compromised and were subsequently revoked by Google. Because affected Firestore client SDKs compile the TLS root certificate bundle directly into the application binary, unpatched builds may fail to detect the revocation and continue trusting forged HTTPS certificates—allowing network-based attackers to perform man-in-the-middle (MitM) attacks to intercept, steal, or tamper with user data.
+>
+> **Immediate action required:** OS updates and server-side changes alone cannot remediate existing installed builds. If your application uses Cloud Firestore on iOS, you must:
+> 1. **Upgrade** to this release containing the patched Firebase iOS SDK.
+> 2. **Rebuild and republish** your application to the Apple App Store.
+> 3. **Prompt end users** to download and install the latest version of your application.
+
+### Updates
+
+feat(android): update firebase android sdk to bom v35.2.0
+feat(android): require minimum sdk 24
+feat(android): add proguard rules
+feat(ios): update firebase ios sdk to v13.2.0
+feat(ios): require minimum ios 15
+fix(storage): correct downloadTask_cancel native call name
+fix(remoteconfig, ios): dispatch complete event for setCustomSignals and fix config settings numeric checks
+fix(auth, ios): dispatch signInWithProvider complete event and register auth state listener
+fix(core): guard argv bounds in iOS initialiseApp and pass projectID/trackingID on Android
+fix(database, firestore, storage): add missing public APIs to default SWC stubs
+fix(auth, core): redact sensitive credentials and API keys from native logs
+fix(performance): release native trace references on stop and dispose
+fix(remoteconfig): clean up config update listener on dispose, fix listener race, and support null custom signals on Android
+fix(firestore, android): shut down background HandlerThread on dispose, remove query listeners from map, and use thread-safe reference maps
+fix(crashlytics): preserve double precision on iOS setNumericValue and use main Looper in Android forceCrash
+fix(crashlytics): setCrashlyticsCollectionEnabled before custom attributes on Android
+```
+
 ### 2026.09.21 [v12.1.0]
 
 ```

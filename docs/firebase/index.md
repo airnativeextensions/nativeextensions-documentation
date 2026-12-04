@@ -36,12 +36,9 @@ We provide complete guides to get you up and running with Firebase as quickly an
 - Quality
 	- [Crashlytics](crashlytics/introduction)
 	- [Performance Monitoring](performance/introduction)
-	- **Deprecated** [Crash Reporting](crash/introduction)
 - Grow
 	- [Notifications (Cloud Messaging)](fcm/introduction)
 	- [Remote Config](remoteconfig/introduction)
-	- [Dynamic Links](dynamiclinks/introduction)
-	- [Invites](invites/introduction)
 - Single API interface - your code works across iOS and Android with no modifications
 - Sample project code and ASDocs reference
 

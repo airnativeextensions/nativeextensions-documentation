@@ -55,7 +55,7 @@ Next create a `launch.png` launch screen image (we suggest a large 2732x2732 pix
 Place all these files in a directory and open a terminal at this location. You can either clone the repository and use the `generateIcons` script directly or call it as below:
 
 ```
-/bin/bash -c "$(curl -fsSL https://github.com/distriqt/AIR-ImageScripts/releases/download/v2.0/generateIcons)"
+/bin/bash -c "$(curl -fsSL https://github.com/distriqt/AIR-ImageScripts/releases/latest/download/generateIcons)"
 ```
 
 Once complete this will have generated an `out` directory that contains 
