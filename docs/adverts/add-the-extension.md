@@ -7,8 +7,8 @@ Here we will show you how to add the extension to your development environment a
 
 The dependencies and manifest additions are specific to the service you are utilising so we have separated the guides here based on the services:
 
-- [AdMob](platform/admob)
-- [Huawei](platform/huawei)
+- [AdMob](./platform/admob/index.mdx)
+- [Huawei](./platform/huawei/index.mdx)
 
 
 

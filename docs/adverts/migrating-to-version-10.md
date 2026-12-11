@@ -53,7 +53,7 @@ Ensure you have the latest manifest additions:
 </manifest>
 ```
 
-See [Add the Extension](add-the-extension) for details.
+See [Add the Extension](./add-the-extension.md) for details.
 
 
 
@@ -77,7 +77,7 @@ Updates are required to support iOS 14, you need to make sure you have the follo
 </array>
 ```
 
-See [Add the Extension](add-the-extension) for details.
+See [Add the Extension](./add-the-extension.md) for details.
 
 
 
@@ -108,7 +108,7 @@ This separation has been made so you can access the consent functionality before
 
 To migrate you need to change any usages of the existing consent SDK to the new User Messaging Platform.
 
-Any calls to `Adverts.service.consent.*` functionality need to be replaced with the new `Adverts.service.ump.*` functionality. See the documentation on the [User Messaging Platform](user-messaging-platform) for details.
+Any calls to `Adverts.service.consent.*` functionality need to be replaced with the new `Adverts.service.ump.*` functionality. See the documentation on the [User Messaging Platform](./user-messaging-platform.md) for details.
 
 
 

@@ -4,7 +4,7 @@ sidebar_label: Sharing - Share Dialog
 ---
 
 :::warning
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Share Dialog

@@ -111,7 +111,7 @@ Sessions are captured and reported by default. This behavior can be disabled usi
 
 BugSnag will automatically report a session each time the app is launched or enters the foreground after being in the background for at least 30 seconds.
 
-For more information about manually controlling session tracking, see [Capturing sessions](sessions).
+For more information about manually controlling session tracking, see [Capturing sessions](./sessions.md).
 
 
 

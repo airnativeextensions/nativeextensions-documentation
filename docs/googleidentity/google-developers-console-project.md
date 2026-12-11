@@ -102,7 +102,7 @@ required to fully support all the functionality in this extension:
 2. Android:
 
 	- Create credential / **OAuth client ID** / Android
-	- Enter the SHA1 fingerprint of your certificate (See [Android Certificate](android-certificate))
+	- Enter the SHA1 fingerprint of your certificate (See [Android Certificate](./android-certificate.md))
 	- Enter the package name of your application: eg: `air.com.distriqt.test`. Please note that this 
 		is related to your AIR application ID but can be very different. We suggest making sure you use 
 		a valid Java package name for your AIR application ID. 

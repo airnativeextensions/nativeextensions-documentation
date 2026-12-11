@@ -3,7 +3,7 @@ title: Windows WNS Message
 sidebar_label: Windows WNS Message
 ---
 
-In order to send a message to WNS you will need the information you noted from the [service setup](windows-notification-service):
+In order to send a message to WNS you will need the information you noted from the [service setup](./windows-notification-service.md):
 
 - **Application Secret**, or "client secret";
 - **Package SID**, "or client id".
@@ -18,7 +18,7 @@ The "channel uri" identifies the user and is used as the destination of a notifi
 var wnsChannelUri:String = PushNotifications.service.getDeviceToken();
 ```
 
-You then place the access token in the authorisation header of a post request to the channel uri, where the content of the request is the [WNS payload](windows-wns-payload).
+You then place the access token in the authorisation header of a post request to the channel uri, where the content of the request is the [WNS payload](./windows-wns-payload.md).
 
 
 

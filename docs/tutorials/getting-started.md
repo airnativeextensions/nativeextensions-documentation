@@ -15,10 +15,10 @@ In the following tutorials we are going to go through the process of adding an A
 
 To get started select the IDE you are using from the list below:
 
-- [IntelliJ](getting-started-intellij)
-- [Flash Builder 4.6 / 4.7](getting-started-flashbuilder4.7)
-- [Flash Builder 4.5](getting-started-flashbuilder4.5)
-- [Flash Develop](getting-started-flashdevelop)
-- [Animate (Flash CC)](getting-started-animate)
+- [IntelliJ](./getting-started-intellij.md)
+- [Flash Builder 4.6 / 4.7](./getting-started-flashbuilder4.7.md)
+- [Flash Builder 4.5](./getting-started-flashbuilder4.5.md)
+- [Flash Develop](./getting-started-flashdevelop.md)
+- [Animate (Flash CC)](./getting-started-animate.md)
 
 

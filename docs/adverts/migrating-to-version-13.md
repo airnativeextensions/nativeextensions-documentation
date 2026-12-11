@@ -12,7 +12,7 @@ Version 13 brings the latest AdMob SDK which includes some significant changes t
 
 ## App Open Ads
 
-[App Open Ads](app-open-ads) have been added with this release 
+[App Open Ads](./app-open-ads.md) have been added with this release 
 
 
 
@@ -135,7 +135,7 @@ Then when requesting an ad just construct a simple builder:
 var builder:AdRequestBuilder = new AdRequestBuilder();
 ```
 
-More information in the [Targeting](targeting) section.
+More information in the [Targeting](./targeting.md) section.
 
 
 

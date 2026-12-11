@@ -8,7 +8,7 @@ v6.0 brings the current release of Flurry (as at April 2021):
 - Android v12.11.0
 - iOS v11.2.0
 
-This update has changed some of the functionality and added [User Properties](user-properties).
+This update has changed some of the functionality and added [User Properties](./user-properties.md).
 
 
 ## Manifest

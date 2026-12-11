@@ -4,7 +4,7 @@ sidebar_label: Login - Facebook Login
 ---
 
 :::warning
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Login 
@@ -140,7 +140,7 @@ call. Here are two examples of permissions:
 - `user_likes` - Access to the list of things a person likes.
 
 You can get the list of granted and denied permissions at any time by using 
-the current [`AccessToken`](login---access-token).
+the current [`AccessToken`](./login---access-token.md).
 
 
 ### When to ask for Permissions

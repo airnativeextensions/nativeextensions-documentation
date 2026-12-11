@@ -5,7 +5,7 @@ sidebar_label: App Links - Overview
 
 
 :::warning
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 
@@ -52,7 +52,7 @@ developer and you don't want to host any content on the web.
 >
 > See the notice [here](https://developers.facebook.com/blog/post/2017/11/07/changes-developer-offerings/)
 >
-> For an alternative see the [Game Request Dialog](games---game-request-dialog)
+> For an alternative see the [Game Request Dialog](./games---game-request-dialog.md)
 >
 
 

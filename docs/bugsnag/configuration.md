@@ -140,7 +140,7 @@ var config:BugSnagConfig = new BugSnagConfig()
 ;
 ```
 
-If you want control over what is deemed a session, you can switch off the automatic session tracking option and manage the session manually. See [Capturing sessions](sessions) for more information.
+If you want control over what is deemed a session, you can switch off the automatic session tracking option and manage the session manually. See [Capturing sessions](./sessions.md) for more information.
 
 
 

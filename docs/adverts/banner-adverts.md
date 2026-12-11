@@ -96,7 +96,7 @@ var request:AdRequest = new AdRequestBuilder()
 adView.load( request );
 ```
 
-See [Targeting](targeting) for more on the `AdRequestBuilder` targetting options.
+See [Targeting](./targeting.md) for more on the `AdRequestBuilder` targetting options.
 
 
 You can listen for events that will inform you on when an advert is available or if there were any errors in loading the advert.
@@ -124,7 +124,7 @@ function errorHandler( event:AdViewEvent ):void
 }
 ```
 
-If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](troubleshooting) guide to determine what happened.
+If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](./troubleshooting.md) guide to determine what happened.
 
 
 
@@ -132,7 +132,7 @@ If an error occurs you can use the `errorCode` on the event to determine what ty
 
 It is very important that while you are developing your application that you do not serve live ads. **This is a requirement of the usage of AdMob and not following this correctly can have your application id blocked from using AdMob.**
 
-While in development you should either use the test ad unit ids available or specify your test device id in your ad requests. More information on this is located in the section on [Test Ads](test-ads)
+While in development you should either use the test ad unit ids available or specify your test device id in your ad requests. More information on this is located in the section on [Test Ads](./test-ads.md)
 
 The following Ad Unit IDs can be used to AdMob test banner ads in your application:
 

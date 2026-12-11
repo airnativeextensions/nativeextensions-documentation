@@ -5,7 +5,7 @@ sidebar_label: Capturing sessions
 
 BugSnag tracks the number of “sessions” that happen within your application. This allows you to compare stability scores between releases and helps you to understand the quality of your releases.
 
-Sessions are captured and reported by default. This behavior can be disabled using the [`autoTrackSessions` configuration option](configuration#auto-track-sessions).
+Sessions are captured and reported by default. This behavior can be disabled using the [`autoTrackSessions` configuration option](./configuration.md#auto-track-sessions).
 
 
 

@@ -44,7 +44,7 @@ Update the iPhone node to be as below:
 </iPhone>
 ```
 
-- Update the `group.application.group.identifier` with your App Group identifier you created during the [iOS setup](ios).
+- Update the `group.application.group.identifier` with your App Group identifier you created during the [iOS setup](/docs/appgroupdefaults/ios/).
 
 
 

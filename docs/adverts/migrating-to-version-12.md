@@ -109,5 +109,5 @@ You should replace `APPLICATION_PACKAGE` with your AIR application package name 
 </receiver>
 ```
 
-See [Add the Extension](add-the-extension) for details.
+See [Add the Extension](./add-the-extension.md) for details.
 

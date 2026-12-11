@@ -4,7 +4,7 @@ sidebar_label: Advanced Facebook Settings
 ---
 
 :::warning
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Setup: Advanced Facebook Settings

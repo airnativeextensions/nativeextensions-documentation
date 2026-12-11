@@ -22,7 +22,7 @@ This update also includes the preview implementation of the life time value even
 Most of the adverts will now dispatch a `PaidEvent.PAID` event with information on the revenue obtained for presenting an advert. By implementing this event handler, you can use the data to calculate a user's life time value, or forward the data downstream to other relevant systems.
 
 
-More information in the [Life Time Value](life-time-value) section.
+More information in the [Life Time Value](./life-time-value.md) section.
 
 
 

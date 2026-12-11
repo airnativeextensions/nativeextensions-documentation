@@ -42,7 +42,7 @@ function onScreenshotDetected( event:DetectScreenshotEvent ):void
 On iOS the system provides a notification whenever a screenshot is taken. This means that the event is much more precise and reliable.
 
 On Android there is no direct way to detect screenshots so instead this extension uses a common technique of observing the user's media library 
-and watching for additions to places where screenshots are normally stored. This approach however requires [authorisation](authorisation) to read the user's media. 
+and watching for additions to places where screenshots are normally stored. This approach however requires [authorisation](./authorisation.md) to read the user's media. 
 :::
 
 

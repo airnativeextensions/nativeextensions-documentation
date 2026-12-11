@@ -13,7 +13,7 @@ All of the interstitial functionality is provided through the `Adverts.service.i
 
 >
 > You must initialise an advert platform before calling any of the interstitial functionality. 
-> See the [Initialise Platform](initialise-platform) section.
+> See the [Initialise Platform](./initialise-platform.md) section.
 >
 
 
@@ -68,7 +68,7 @@ The simplest example is to just use a generic request:
 interstitial.load( new AdRequestBuilder().build() );
 ```
 
-See [Targeting](targeting) for more on the `AdRequestBuilder` targetting options.
+See [Targeting](./targeting.md) for more on the `AdRequestBuilder` targetting options.
 
 You can listen for events that will inform you on when an advert is available or if there were any errors in loading the advert.
 There are two events of interest here:
@@ -95,14 +95,14 @@ function errorHandler( event:InterstitialAdEvent ):void
 }
 ```
 
-If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](troubleshooting) guide to determine what happened.
+If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](./troubleshooting.md) guide to determine what happened.
 
 
 ## Testing and Development
 
 It is very important that while you are developing your application that you do not serve live ads. **This is a requirement of the usage of AdMob and not following this correctly can have your application id blocked from using AdMob.**
 
-While in development you should either use the test ad unit ids available or specify your test device id in your request configuration. More information on this is located in the section on [Test Ads](test-ads)
+While in development you should either use the test ad unit ids available or specify your test device id in your request configuration. More information on this is located in the section on [Test Ads](./test-ads.md)
 
 The following Ad Unit IDs can be used to test interstitial ads in your application:
 

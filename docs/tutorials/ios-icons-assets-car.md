@@ -134,7 +134,7 @@ Firstly you will need to open Xcode and create a new application
 
 
 >
-> **If you want to include a launch storyboard see [here](ios-launchscreens).**
+> **If you want to include a launch storyboard see [here](./ios-launchscreens.md).**
 >
 
 

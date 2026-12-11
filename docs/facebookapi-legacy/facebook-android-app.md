@@ -4,7 +4,7 @@ sidebar_label: Facebook Android App
 ---
 
 :::warning
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Setup: Facebook Android App

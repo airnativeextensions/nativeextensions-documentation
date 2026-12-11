@@ -40,7 +40,7 @@ var request:AdRequest = new AdRequestBuilder()
 nativeAd.load( request );
 ```
 
-See [Targeting](targeting) for more on the `AdRequestBuilder` targetting options.
+See [Targeting](./targeting.md) for more on the `AdRequestBuilder` targetting options.
 
 
 The load process will dispatch one of two events:
@@ -75,7 +75,7 @@ function errorHandler( event:NativeAdEvent ):void
 
 It is very important that while you are developing your application that you do not serve live ads. **This is a requirement of the usage of AdMob and not following this correctly can have your application id blocked from using AdMob.**
 
-While in development you should either use the test ad unit ids available or specify your test device id in your ad requests. More information on this is located in the section on [Test Ads](test-ads)
+While in development you should either use the test ad unit ids available or specify your test device id in your ad requests. More information on this is located in the section on [Test Ads](./test-ads.md)
 
 
 

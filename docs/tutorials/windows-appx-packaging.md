@@ -47,9 +47,9 @@ The method we suggest involves separating out some of the automated process in o
 
 We have listed the various approaches we have found here:
 
-- [Method 1: Sign separately](windows-appx-packaging-method1) **suggested**
-- [Method 2: Use the AIR exe directly](windows-appx-packaging-method2) *easiest*
-- [Method 3: Use an installer](windows-appx-packaging-method3)
+- [Method 1: Sign separately](./windows-appx-packaging-method1.md) **suggested**
+- [Method 2: Use the AIR exe directly](./windows-appx-packaging-method2.md) *easiest*
+- [Method 3: Use an installer](./windows-appx-packaging-method3.md)
 
 
 >
