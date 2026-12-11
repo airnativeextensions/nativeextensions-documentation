@@ -3,8 +3,8 @@ title: Sharing - Share API
 sidebar_label: Sharing - Share API
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Share API
@@ -20,7 +20,7 @@ The Share API allows you to perform similar things to the Share Dialog however i
 
 ### Creating Content
 
-Create content as you do for the Share and Message Dialogs using the builders, as outlined in the [Share Content](sharing---content) section.
+Create content as you do for the Share and Message Dialogs using the builders, as outlined in the [Share Content](./sharing---content.md) section.
 
 For example, to create a link to share:
 

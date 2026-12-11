@@ -27,7 +27,7 @@ Once you have generated your key copy it into a text file named `api_key.txt` an
 Do not place the `api_key.txt` file in an `assets` folder as mentioned in the documentation. Any assets from AIR are automatically added into this directory, so add it at the top level of your application package.
 :::
 
-:::warning Important
+:::warning[Important]
 ADM cannot recognize your API key if it contains any spaces or line breaks.
 :::
 

@@ -31,7 +31,7 @@ In order for your application to receive events while your application is not ru
 </receiver>
 ``` 
 
-:::caution
+:::warning
 This event is **not** dispatched when *your* application is removed. You cannot detect your own application removal using this process only other applications.
 :::
 

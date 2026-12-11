@@ -32,7 +32,7 @@ The following should be added to your `extensions` node in your application desc
 
 The Adverts extension requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest.
 
-:::caution
+:::warning
 Ensure you replace:
 -  `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
 - Make sure you add the `com.google.android.gms.ads.APPLICATION_ID` `meta-data` tag with a string value of your AdMob app ID into the application node. You can [find your App ID](https://support.google.com/admob/answer/7356431) in the AdMob UI. i.e. replace `ca-app-pub-AAAAAAAAAAAAAAAA~XXXXXXXXXX` in the additions below.

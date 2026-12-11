@@ -23,7 +23,7 @@ This currently is an iOS only feature. It will be ignored on Android and you wil
 
 In order to support this new functionality there have been some additions to the API. If you plan to continue supporting classic login you should not need to change anything.
 
-If you do plan to implement limited login, please see the guide on the new login call `logInWithConfiguration()`, `LoginConfiguration` class and the `AuthenticationToken`, in the [Facebook Login documentation](login/facebook-login#limited-login).
+If you do plan to implement limited login, please see the guide on the new login call `logInWithConfiguration()`, `LoginConfiguration` class and the `AuthenticationToken`, in the [Facebook Login documentation](./login/facebook-login.md#limited-login).
 
 
 Note: `isLoggedIn()` will return `true` irrespective of the login tracking state.

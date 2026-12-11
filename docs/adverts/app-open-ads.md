@@ -25,7 +25,7 @@ All of the App Open Ads functionality is provided through the `Adverts.service.a
 
 >
 > You must initialise an advert platform before calling any of the App Open Ad functionality. 
-> See the [Initialise Platform](initialise-platform) section.
+> See the [Initialise Platform](./initialise-platform.md) section.
 >
 
 
@@ -80,7 +80,7 @@ appOpenAd.load(
 );
 ```
 
-See [Targeting](targeting) for more on the `AdRequestBuilder` targetting options.
+See [Targeting](./targeting.md) for more on the `AdRequestBuilder` targetting options.
 
 
 You can listen for events that will inform you on when an advert is available or if there were any errors in loading the advert.
@@ -105,7 +105,7 @@ function errorHandler( event:AppOpenAdEvent ):void
 }
 ```
 
-If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](troubleshooting) guide to determine what happened.
+If an error occurs you can use the `errorCode` on the event to determine what type of error occurred. See the [troubleshooting](./troubleshooting.md) guide to determine what happened.
 
 
 ## Checking Loaded
@@ -185,7 +185,7 @@ The easiest way to load test ads is to the dedicated test ad unit ID for app ope
 - Android: `ca-app-pub-3940256099942544/3419835294`
 - iOS: `ca-app-pub-3940256099942544/5662855259`
 
-For more information about how the Mobile Ads SDK's test ads work, see [Test Ads](test-ads)
+For more information about how the Mobile Ads SDK's test ads work, see [Test Ads](./test-ads.md)
 
 
 

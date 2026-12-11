@@ -17,11 +17,11 @@ Services:
 - [Windows](windows/add-the-extension.mdx)
 
 
-:::info AIR SDK
+:::info[AIR SDK]
 This ANE currently requires at least AIR 33+. This is required in order to support versions of Android > 9.0 (API 28). We always recommend using the most recent build with AIR especially for mobile development where the OS changes rapidly.
 :::
 
-:::info Minimum platform versions
+:::info[Minimum platform versions]
 The native PushNotifications frameworks require the following minimum OS versions:
 
 - Android: API 24 (`android:minSdkVersion="24"`)

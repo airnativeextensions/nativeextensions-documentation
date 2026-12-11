@@ -10,7 +10,7 @@ tags: [ airsdk, inappbilling, playbilling, updates ]
 
 Many of you will have received the following notice from Google over the previous months:
 
-:::info Reminder
+:::info[Reminder]
 Starting on August 2, 2022, all new apps must use Billing Library version 4 or newer. By November 1, 2022, all updates to existing apps must use Billing Library version 4 or newer.
 :::
 

@@ -128,7 +128,7 @@ Next you will need to add this group identifier to the plugin configuration for 
 
 ### Android
 
-:::note Proguard
+:::note[Proguard]
 If you are using a custom proguard configuration you may need to add the following line to ensure the interface class for the plugin is accessible to unity at runtime.
 
 ```
@@ -139,7 +139,7 @@ If you are using a custom proguard configuration you may need to add the followi
 
 #### Manifest Additions 
 
-:::note 
+:::note
 For standard unity builds these additions will be automatically added to your build. 
 
 However if you manually control your manifest then you should follow the documentation below to place these additions in your custom application `AndroidManifest.xml` file. 

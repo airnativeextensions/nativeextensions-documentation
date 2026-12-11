@@ -3,7 +3,7 @@ title: Azure Notifications
 sidebar_label: Azure Notifications
 ---
 
-:::warning Unmaintained
+:::warning[Unmaintained]
 The Azure implementation is currently unmaintained, if you require an update to this service please contact our support and we will look into it for you.
 :::
 
@@ -38,7 +38,7 @@ All variants of the Push Notifications extension have the same extension id: `co
 </extensions>
 ```
 
-Make sure you have added the common ANEs from the [Add the Extension](../add-the-extension) section first. This includes the Core and Android Support ANEs.
+Make sure you have added the common ANEs from the [Add the Extension](../add-the-extension.md) section first. This includes the Core and Android Support ANEs.
 
 
 ### Google Play Services
@@ -235,7 +235,7 @@ FAILURE: Build failed with an exception.
 
 ## iOS 
 
-Azure uses APNS on iOS so you will have to go through the [setup process of APNS](../apple/apple-push-notification-service)
+Azure uses APNS on iOS so you will have to go through the [setup process of APNS](../apple/apple-push-notification-service.mdx)
 before using Azure.
 
 > 

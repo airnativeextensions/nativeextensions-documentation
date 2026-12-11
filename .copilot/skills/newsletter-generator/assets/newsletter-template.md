@@ -18,7 +18,7 @@ Key focus:
 - Third major focus area
 
 
-:::info Important Notice: Feature or Migration
+:::info[Important Notice: Feature or Migration]
 A description of what's important here. This could be a beta release, breaking change, or major update.
 
 This section provides context about the change and its impact.
@@ -34,7 +34,7 @@ If you are interested in testing or learning more:
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Extension Name v1.2.3](https://github.com/airnativeextensions/ANE-Extension/releases/tag/v1.2.3) - Brief description of key change
 - [Extension Name v2.0.0](https://github.com/airnativeextensions/ANE-Extension/releases/tag/v2.0.0) - Brief description of key change
 :::

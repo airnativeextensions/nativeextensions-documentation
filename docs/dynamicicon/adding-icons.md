@@ -100,7 +100,7 @@ We need to add the `CFBundleAlternateIcons` node to this dictionary, replacing t
 </dict>
 ```
 
-:::note 
+:::note
 If you used the default AIR image script then you shouldn't need to change the `AlternateIcon` reference.
 ::: 
 

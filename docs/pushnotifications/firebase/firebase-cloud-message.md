@@ -6,7 +6,7 @@ sidebar_label: Firebase Cloud Message
 
 ## HTTP v1 API 
 
-:::caution
+:::warning
 As with the legacy APIs, HTTP v1 messages must be sent through a trusted environment such as your app server or Cloud Functions for Firebase using the HTTP protocol or the Admin SDK to build message requests. Sending directly from client app logic carries extreme security risk and is not supported.
 :::
 

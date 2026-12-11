@@ -16,7 +16,7 @@ Welcome to your latest AIR Native Extensions update! We've had a busy start to 2
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [SystemInfo v0.1.0](https://github.com/airnativeextensions/ANE-SystemInfo/releases/tag/v0.1.0) - SystemInfo extension release for Android, iOS, macOS, Windows
 - [NativeWebView v8.0.4](https://github.com/distriqt/ANE-NativeWebView/releases/tag/v8.0.4) - Added Android Debugging Support
 - [AgeRange v0.1.0](https://github.com/airnativeextensions/ANE-AgeRange/releases/tag/v0.1.0) - Amazon SDK Integration
@@ -44,15 +44,15 @@ To keep our core extensions lean, we've migrated system-related functionality ou
 - UI-Independent Events: Capture orientation changes even when the UI is locked.
 
 
-:::note Migrating from the Application extension?
+::::note[Migrating from the Application extension?]
 
 See the migration guide [here](/docs/systeminfo/migrating-from-application)
 
-:::tip License
+:::tip[License]
 If you currently have a license for the Application extension, please contact us for access to this new extension.
 :::
 
-:::
+::::
 
 License available [here](https://airnativeextensions.com/extension/com.distriqt.SystemInfo) and install via apm:
 

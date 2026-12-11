@@ -148,7 +148,7 @@ service.channels.push(
 );
 ```
 
-:::caution
+:::warning
 You must add at least one channel.
 :::
 

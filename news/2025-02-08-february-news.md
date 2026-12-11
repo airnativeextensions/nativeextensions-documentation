@@ -39,7 +39,7 @@ Got questions? We’re here to help! [Let’s build better, faster, and smarter 
 The best and simplest approach to updating your extensions is to use `apm`. 
 If you are yet to start using `apm`, we highly recommend installing this tool and integrating it into your project.
 
-:::info AIR Package Manager
+:::info[AIR Package Manager]
 The AIR Package Manager (`apm`) is the AIR SDK package manager and allows management of AIR libraries and extensions along with a range of utilities that assist in creation of an AIR application.
 
 To download and install the AIR SDK Manager, check the [Install APM](https://airsdk.dev/docs/basics/install-apm) guide.

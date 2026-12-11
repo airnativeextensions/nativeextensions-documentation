@@ -3,8 +3,8 @@ title: Facebook Application
 sidebar_label: Facebook Application
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Setup your Facebook Application

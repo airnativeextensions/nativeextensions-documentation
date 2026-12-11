@@ -26,7 +26,7 @@ if (Exceptions.service.hasPendingException())
 }
 ```
 
-:::note 
+:::note
 You can generally only have **one** exception handler in an application.
  
 So if you are using another library that tracks exceptions (Google Analytics or a bug tracker) then the functionality provided here may not work or may stop the library from working.

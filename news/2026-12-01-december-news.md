@@ -17,7 +17,7 @@ Key focus:
 - Updated Firebase SDKs to Android BOM v35.2.0 and iOS v13.2.0.
 - Updated Adverts Mediation network SDKs including AppLovin, IronSource, Meta, and Unity Ads.
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [PushNotifications v17.3.0](https://github.com/airnativeextensions/ANE-PushNotifications/releases/tag/v17.3.0) - Public macOS push notification support, Android image-loading fixes, and OneSignal iOS crash resolution
 - [Core v7.9.0](https://github.com/airnativeextensions/ANE-Core/releases/tag/v7.9.0) - macOS application delegate and notification events forwarding, alongside Windows HWND helpers
 - [GooglePlayServices v32.5.0](https://github.com/airnativeextensions/ANE-GooglePlayServices/releases/tag/v32.5.0) - Firebase Android SDK BOM v35.2.0 and iOS SDK v13.2.0 updates
@@ -29,7 +29,7 @@ Key focus:
 
 ## Important Notices
 
-:::info Dependency & SDK Requirements
+:::info[Dependency & SDK Requirements]
 - **apm v2.3+**: Required to handle the application descriptor additions and APNs environment entitlements for macOS push notifications.
 - **Core v7.9+**: Required dependency for Push Notifications to support the centralised notification system and delegates on macOS.
 - **Minimum Target SDKs**: Firebase and major ad mediation networks now require a minimum of **Android API 24** and **iOS 15.0** (or iOS 13.0 depending on the specific ad network).

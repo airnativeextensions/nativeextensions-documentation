@@ -34,7 +34,7 @@ Firstly you will need to enable delayed loading of your extensions by editing yo
 
 
 
-:::caution 
+:::warning
 With this attribute enabled the extension symbols will not be loaded automatically at startup. 
 
 If you attempt to use a definition (a class or an interface) from within an extension before it is loaded then you will encounter a runtime error. 

@@ -6,7 +6,7 @@ With Android additional files and static content are defined as **resources**, t
 
 Sometimes you will need to include resources with your AIR application either to configure a service (such as Firebase) or to provide visual assets for system interactions (such as notification icons).
 
-:::tip Note
+:::tip[Note]
 AIR in the past has not had a direct method for including these resources and instead you have had to build a native extension to package these resources with your application.
 
 However, with AIR 33.1.1.406, Harman has now introduced several options to simply include resources with your application.

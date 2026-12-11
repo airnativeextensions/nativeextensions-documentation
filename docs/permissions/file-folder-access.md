@@ -32,7 +32,7 @@ Permissions.instance.addEventListener(
 );
 ```
 
-:::note Path
+:::note[Path]
 Please note the path will likely be an Android content uri and not a file path, for example:
 
 ```

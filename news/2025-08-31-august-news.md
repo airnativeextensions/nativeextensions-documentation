@@ -20,7 +20,7 @@ If you're using any of these extensions, now is the time to update your projects
 
 Here's a quick look at the most important updates this month across distriqt extensions:  
 
-:::note Extension Updates
+:::note[Extension Updates]
 - **Firebase v11.0.0** – Major update: Dynamic Links removed (deprecated by Google). Migration required for email link authentication.  
 - **Game Services v11.0.0** – Updated to Google Play Games v2 SDK (v21.0.0). [Migration guide](https://docs.airnativeextensions.com/docs/gameservices/migrating-to-v11.0) available.  
 - **Push Notifications v17.0.0** – Latest Firebase Messaging SDKs (Android v25.0.0 / iOS v12.1.0).  

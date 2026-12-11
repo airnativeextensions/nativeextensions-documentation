@@ -17,7 +17,7 @@ Key focus:
 - Automatic render process recovery and state restoration in NativeWebView on Android
 - Updated SDK dependencies and mediation adapters for AdMob v25.4.0 (Android) and v13.6.0 (iOS)
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Adverts v17.1.2](https://github.com/airnativeextensions/ANE-Adverts/releases/tag/v17.1.2) - Updated SDK dependencies, added AdMob preloader functionality, and age restriction settings
 - [Adverts Mediation v11.1.0](https://github.com/airnativeextensions/ANE-Adverts-Mediation/releases/tag/v11.1.0) - Updated mediation network adapters for compatibility with Adverts v17.1.0
 - [Core v7.8.0](https://github.com/airnativeextensions/ANE-Core/releases/tag/v7.8.0) - Centralised cross-platform native logging pipeline and shared Windows DLL architecture

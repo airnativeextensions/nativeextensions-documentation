@@ -104,8 +104,8 @@ The AdRequest object collects targeting information to be sent with an ad reques
 
 ### Consent from European Users
 
-:::caution
-This is legacy information, you should look into the [User Messaging Platform](user-messaging-platform) for the current approach that automatically applies this information
+:::warning
+This is legacy information, you should look into the [User Messaging Platform](./user-messaging-platform.md) for the current approach that automatically applies this information
 :::
 
 Under the Google [EU User Consent Policy](https://www.google.com/about/company/user-consent-policy.html), you must make certain disclosures to your users in the European Economic Area (EEA) and obtain their consent to use cookies or other local storage, where legally required, and to use personal data (such as AdID) to serve ads. This policy reflects the requirements of the EU ePrivacy Directive and the General Data Protection Regulation (GDPR). To support publishers in meeting their duties under this policy, Google offers a Consent SDK.

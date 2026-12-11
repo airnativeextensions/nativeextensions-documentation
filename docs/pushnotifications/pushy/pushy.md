@@ -4,7 +4,7 @@ sidebar_label: Pushy
 ---
 
 
-:::warning Unmaintained
+:::warning[Unmaintained]
 The pushy implementation is currently unmaintained, if you require an update to this service please contact our support and we will look into it for you.
 :::
 

@@ -49,12 +49,12 @@ Getting access to the native device logs often yields additional information whe
 
 On Android it is relatively simple to get the device logs. The debugger command line utility (`adb`/`adb.exe`) can be used to output the logs along with installing your application and is packaged as part of AIR at `AIRSDK/lib/android/bin`. If you have installed the Android SDK you can also use the version from there.
 
-:::caution
+:::warning
 It is important you have set your device into debug mode. See [Android Device Debugging](android-device-debugging.md).
 :::
 
 
-:::info 
+:::info
 If we ask you to supply logs for debugging please provide an unfiltered log. Filtering can accidentally remove entries of interest.
 :::
 

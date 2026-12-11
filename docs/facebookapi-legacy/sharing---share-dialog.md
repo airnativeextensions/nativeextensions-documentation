@@ -3,8 +3,8 @@ title: Sharing - Share Dialog
 sidebar_label: Sharing - Share Dialog
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Share Dialog

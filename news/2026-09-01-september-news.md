@@ -16,7 +16,7 @@ Key focus:
 - **AdMob SDK Upgrade**: Updating Google Play Services to target AdMob SDK v25.4.0 on Android.
 - **iOS Linkage Fixes**: Resolving SwiftUI linkage conflicts within the Firebase Core dependency.
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [GooglePlayServices v32.2.0](https://github.com/airnativeextensions/ANE-GooglePlayServices/releases/tag/v32.2.0) - Updated Android AdMob SDK to v25.4.0 and resolved SwiftUI linking conflicts on iOS.
 :::
 

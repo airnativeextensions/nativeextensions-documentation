@@ -25,7 +25,7 @@ The following should be added to your `extensions` node in your application desc
 
 The IronSource ANE requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest additions. 
 
-:::caution
+:::warning
 Ensure you:
 - replace `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options
 - replace `APPLOVIN_SDK_KEY` with your App Lovin SDK Key
@@ -106,7 +106,7 @@ Add the following to your `InfoAdditions` node updating the usage description st
 > The `NSAllowsArbitraryLoads` exception is required to make sure your ads are not impacted by ATS on iOS 9 devices, while `NSAllowsArbitraryLoadsForMedia` and `NSAllowsAribtraryLoadsInWebContent` are required to make sure your ads are not impacted by ATS on iOS 10 devices.
 >
 
-:::caution
+:::warning
 Ensure you:
 - replace `APPLOVIN_SDK_KEY` with your App Lovin SDK Key
 :::

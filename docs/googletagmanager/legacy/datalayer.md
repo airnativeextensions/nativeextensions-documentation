@@ -3,7 +3,7 @@ title: DataLayer
 sidebar_label: DataLayer
 ---
 
-:::caution
+:::warning
 This documentation is for the legacy SDK and is no longer supported.
 :::
 

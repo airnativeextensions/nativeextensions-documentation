@@ -26,7 +26,7 @@ or
 var request:AssetRequest = new AssetRequest( 400, 400, AssetRequest.RESIZE_FILL );
 ```
 
-:::note 
+:::note
 The width and height requested may not exactly be the size of the image returned. The native system may opimise the request and provide a slightly smaller image in order to improve the speed of the request. You should make sure to correctly handle the size of the returned image and not rely on the request size.
 :::
 

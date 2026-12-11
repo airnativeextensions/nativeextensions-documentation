@@ -143,7 +143,7 @@ Summary:
 
 The following methods have been used in the past prior to the ability of using the resources directory. 
 
-:::caution
+:::warning
 Do not use these approaches unless you cannot move to the new resources directory approach. These are deprecated and are no longer recommended.
 :::
 

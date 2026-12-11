@@ -17,7 +17,7 @@ The following should be added to your `extensions` node in your application desc
 
 The following additions are for the `InfoAdditions` node of the iPhone section in your application descriptor.
 
-:::caution
+:::warning
 Ensure you replace:
 
 - `YOUR_IOS_BUGSNAG_API_KEY` with your Bugsnag iOS API key for this application;
@@ -57,7 +57,7 @@ Bugsnag.framework
 
 The BugSnag extension requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest.
 
-:::caution
+:::warning
 Ensure you replace:
 
 - `YOUR_ANDROID_BUGSNAG_API_KEY` with your Bugsnag Android API key for this application;

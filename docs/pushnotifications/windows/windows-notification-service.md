@@ -30,7 +30,7 @@ These credentials are used when sending notifications and not needed in your app
 **Each app has its own set of credentials for its cloud service. These credentials cannot be used to send notifications to any other app.**
 
 
-See the [WNS message section](windows-wns-message) for an example usage.
+See the [WNS message section](./windows-wns-message.md) for an example usage.
 
 
 ## AppxManifest

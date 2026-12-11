@@ -51,10 +51,10 @@ Your extensions node should now contain:
 
 ## Application Descriptor
 
-We suggest removing all your manifest additions and info additions and checking the [add the extension](core/add-the-extension) guide to ensure you have the latest.
+We suggest removing all your manifest additions and info additions and checking the [add the extension](./core/add-the-extension.mdx) guide to ensure you have the latest.
 
 
-Note there is a small additional manifest entry for the Share extension [here](share/add-the-extension#manifest-additions)
+Note there is a small additional manifest entry for the Share extension [here](./share/add-the-extension.mdx#manifest-additions)
 
 
 ## Imports 
@@ -81,7 +81,7 @@ Change this to:
 Facebook.instance.initialise();
 ```
 
-More on initialisation [here](core/initialise-the-extension)
+More on initialisation [here](./core/initialise-the-extension.mdx)
 
 
 ## App Events
@@ -120,7 +120,7 @@ var event:AppEvent =
 Facebook.instance.appEventsLogger.logEvent( event );
 ```
 
-More on app events [here](core/app-events/overview)
+More on app events [here](./core/app-events/overview.md)
 
 
 
@@ -154,7 +154,7 @@ var request:GraphRequest = new GraphRequestBuilder()
 Facebook.instance.graphAPI.makeRequest( request );
 ```
 
-More on the graph API [here](core/graph-api/overview)
+More on the graph API [here](./core/graph-api/overview.md)
 
 
 
@@ -200,7 +200,7 @@ function errorHandler( event:FacebookLoginErrorEvent ):void
 }
 ```
 
-More on the login process [here](login/facebook-login)
+More on the login process [here](./login/facebook-login.md)
 
 
 
@@ -223,6 +223,6 @@ FacebookShare.instance.shareDialog.show( builder.build() );
 ```
 
 
-More on the share dialog [here](share/share-dialog)
+More on the share dialog [here](./share/share-dialog.md)
 
 

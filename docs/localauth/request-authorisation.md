@@ -13,7 +13,7 @@ On iOS when the first attempt to use biometric authorisation is performed the us
 You set these values through adding the usage description keys to your info additions or simply by setting up your configuration options in your `apm` project. 
 
 
-:::caution
+:::warning
 If you don't set this value your application may be terminated by the OS when you attempt to authenticate.
 :::
 

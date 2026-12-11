@@ -81,7 +81,7 @@ if (InAppBilling.Instance.isShowManageSubscriptionsSupported)
 Where subscription groups are supported (iOS AppStore) the dialog will display all subscriptions in the group, otherwise it will only display the subscription for the product you passed to the method.
 
 
-:::note Supported Platforms
+:::note[Supported Platforms]
 The subscription management dialog is supported on both iOS and Android using the following services:
 - iOS StoreKit
 - Google Play Billing
@@ -161,7 +161,7 @@ InAppBilling.Instance.Events.OnProductViewLoaded += Instance_OnProductViewLoaded
 </Tabs>
 
 
-:::note Supported Platforms
+:::note[Supported Platforms]
 The product view is supported on both iOS and Android using the following services:
 - iOS StoreKit
 - Google Play Billing
@@ -251,7 +251,7 @@ InAppBilling.Instance.Events.OnProductOverlayLoaded += Instance_OnProductOverlay
 </TabItem>
 </Tabs>
 
-:::note Supported Platforms
+:::note[Supported Platforms]
 The product overlay is only supported on iOS.
 
 You can check if the product overlay is supported by calling the `isProductOverlaySupported` method before attempting to show the overlay.

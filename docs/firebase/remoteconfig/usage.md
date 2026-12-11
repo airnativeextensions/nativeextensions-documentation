@@ -123,7 +123,7 @@ FirebaseRemoteConfig.service.setConfigSettings( settings );
 
 > This value is in seconds so the above would allow updates to fetch calls every 5 seconds.
 
-:::caution
+:::warning
 Keep in mind that this setting should be used for development only, not for an app running in production. If you're just testing your app with a small 10-person development team, you are unlikely to hit the hourly service-side quota limits. But if you pushed your app out to thousands of test users with a very low minimum fetch interval, your app would probably hit this quota.
 :::
 
@@ -150,7 +150,7 @@ function remoteConfigUpdateHandler( event:FirebaseRemoteConfigEvent ):void
 }
 ```
 
-:::note Activation
+:::note[Activation]
 After receiving this event you will need to call `activate()` to make the new configuration available to your application. This separation has been done to ensure the values are only activated at a time in your app where you are updating the UI. 
 :::
 

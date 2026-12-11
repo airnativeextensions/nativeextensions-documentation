@@ -18,7 +18,7 @@ See more on adding these [configuration files here](/docs/firebase/setup/configu
 ### iOS 
 
 Firebase on iOS uses APNS certificates and APNS notifications to deliver messages. 
-So you'll need to go through the process of setting up your [APNS certificates and enabling APNS](../apple/apple-push-notification-service) for your application. 
+So you'll need to go through the process of setting up your [APNS certificates and enabling APNS](../apple/apple-push-notification-service.mdx) for your application. 
 
 Once you have setup your APNS certificates you must add them to your Firebase application. 
 Navigate to your application and click on settings, then the "Cloud Messaging" tab and upload your certificates.

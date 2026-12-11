@@ -56,9 +56,9 @@ bool success = InAppBilling.Instance.MakePurchase( request );
 </Tabs>
 
 
-:::note Subscriptions
+:::note[Subscriptions]
 If you are purchasing a subscription you must provide an offer as part of the `PurchaseRequest`. 
-See [Subscription Offers](subscription-offers) for more information.
+See [Subscription Offers](./subscription-offers.mdx) for more information.
 
 Failure to supply an offer will result in an error being thrown.
 :::
@@ -152,7 +152,7 @@ else
 </TabItem>
 </Tabs>
 
-:::note Events
+:::note[Events]
 The process of checking a purchase request may dispatch purchases updated event if there are pending purchases
 matching the request. Make sure you are listening for this event before checking the purchase request.
 :::
@@ -169,7 +169,7 @@ One of the most common situations that this will occur on is when the product is
 by the user on Android. This case you should check for the `ErrorCodes.ITEM_ALREADY_OWNED` error code and 
 then load the purchases to retrieve the purchase.
 
-See the section on [Get Purchases](get-purchases) for more information on this process of retrieving purchases.
+See the section on [Get Purchases](./get-purchases.mdx) for more information on this process of retrieving purchases.
 
 <Tabs groupId="framework" defaultValue="air" values={[
     {label: 'AIR', value: 'air'},
@@ -307,7 +307,7 @@ private void OnFinishPurchaseFailed(PurchaseEvent e)
 </TabItem>
 </Tabs>
 
-:::note Important
+:::note[Important]
 You must call finish a purchase and confirm by receiving the success event 
 before attempting any other operation such as consuming the purchase. 
 
@@ -330,7 +330,7 @@ You should perform any verification of the purchase before finishing the purchas
 With Google Play Billing finishing a purchase performs the *acknowledgement of the purchase*.
 Purchases that aren't acknowledged will be returned in the pending purchases list and **may be refunded if you do not acknowledge them**.
 
-:::note 
+:::note
 Google Play supports purchasing products from inside of your app (in-app) or outside of your app (out-of-app). 
 In order for Google Play to ensure a consistent purchase experience regardless of where the user purchases your product, 
 you must acknowledge all purchases received through the Google Play Billing Library as soon as possible after 

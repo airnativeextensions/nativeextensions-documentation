@@ -3,8 +3,8 @@ title: App Events - Overview
 sidebar_label: App Events - Overview
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## App Events

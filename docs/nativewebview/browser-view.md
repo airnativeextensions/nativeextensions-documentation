@@ -76,7 +76,7 @@ function browserView_readyHandler( event:BrowserViewEvent ):void
 }
 ```
 
-:::info 
+:::info
 This is not 100% required however if you don't do this before opening a url you may 
 find you don't receive any of the `BrowserViewEvent`s. If you don't need those 
 events then you can skip this process.

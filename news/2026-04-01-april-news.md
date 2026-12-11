@@ -22,7 +22,7 @@ Key focus:
 As always, we recommend updating to the latest versions to ensure compatibility, stability, and access to the newest platform features.
 
 
-:::tip Repository Migration Notice
+:::tip[Repository Migration Notice]
 We are migrating our GitHub repositories for native extensions from the [**distriqt**](https://github.com/distriqt) organisation to [**airnativeextensions**](https://github.com/airnativeextensions).
 
 During this migration, existing users may receive invitations to the new repositories.
@@ -59,7 +59,7 @@ Please feel free to reach out if you have any questions or concerns about this m
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [InAppBilling v18.1.0](https://github.com/distriqt/ANE-InAppBilling/releases/tag/v18.1.0) - Play Billing SDK v8.3.0 and `countryCode` support in `getUserData`
 - [FacebookAPI v18.1.1](https://github.com/distriqt/ANE-FacebookAPI/releases/tag/v18.1.1) - iOS SDK update to v18.0.3
 - [NativeWebView v8.0.5](https://github.com/distriqt/ANE-NativeWebView/releases/tag/v8.0.5) - macOS focus-loss crash fix

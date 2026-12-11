@@ -8,7 +8,7 @@ There are several events that can be dispatched by a notification.
 The most important is the `NotificationEvent.NOTIFICATION` event. This event is dispatched as soon as possible after a notification is received. 
 The exact timing of this event depends on the platform, the application settings (such as background modes) and the application state. 
 
-:::note macOS
+:::note[macOS]
 The  `NotificationEvent.NOTIFICATION` will only be dispatched when the application is in the foreground. 
 :::
 
@@ -22,7 +22,7 @@ each of the individual events contained in the group.
 
 The `NotificationEvent.ACTION` is dispatched when a user clicks an action on a notification. 
 
-:::note iOS
+:::note[iOS]
 The `NotificationEvent.ACTION` currently is missed on iOS when the application is not running (background, suspended and foreground states operate correctly). This is due to an issue with AIR not allowing AIR application to launch into the background.
 :::
 

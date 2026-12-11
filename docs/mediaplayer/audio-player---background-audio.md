@@ -45,7 +45,7 @@ See [Add the Extension](add-the-extension.mdx#background-audio)
 
 Secondly you will have to inform the ANE to change the audio session to support background audio. This is done by enabling the background audio in the `AudioPlayerOptions` as above. This will change the audio session mode to support background audio. 
 
-:::caution
+:::warning
 Be aware that this mode change will affect your entire application not just this player. 
 :::
 

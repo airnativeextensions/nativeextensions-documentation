@@ -3,7 +3,7 @@ title: DynamicLinks - Introduction
 sidebar_label: Introduction
 ---
 
-:::warning Shutdown Notice
+:::warning[Shutdown Notice]
 Google is planning on shutting down the Firebase Dynamic Links service on August 25, 2025. 
 
 On August 25, 2025, all links served by Firebase Dynamic Links (both those hosted on custom domains or on page.link subdomains) will stop working. Your new and existing links will continue to work until the Firebase Dynamic Links service is shut down.

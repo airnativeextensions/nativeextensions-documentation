@@ -3,8 +3,8 @@ title: Graph API - Examples
 sidebar_label: Graph API - Examples
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 Some examples of using the Graph API

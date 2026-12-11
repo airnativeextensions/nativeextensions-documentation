@@ -5,7 +5,7 @@ sidebar_label: Sending Notifications
 
 The extension handles receiving notifications and registering the device with OneSignal, but it does not include functionality to send notifications. To send a notification you use the [OneSignal REST API](https://documentation.onesignal.com/reference/create-message).
 
-:::caution
+:::warning
 The REST API requires your OneSignal REST API key. You should not embed this key in client application code. The recommended approach is to send your request from a server that acts as a "middle-man" between your app and OneSignal.
 :::
 

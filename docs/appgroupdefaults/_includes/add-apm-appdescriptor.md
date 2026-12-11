@@ -10,7 +10,7 @@ apm generate app-descriptor src/MyApp-app.xml
 
 Change the path (`src/MyApp-app.xml`) to point to your application descriptor.
 
-:::caution
+:::warning
 This will modify your application descriptor replacing the manifest additions and info additions with the ones generated from `apm`. 
 
 You should backup your application descriptor before running this command to ensure you don't lose any information.
@@ -20,7 +20,7 @@ If you need to insert custom data into these sections see the guides for [Androi
 
 
 
-:::note 
+:::note
 `apm` does not support the legacy file provider method without some additional configuration. If you need to use this legacy method please contact our support and we will guide you through the usage.
 ::: 
 

@@ -22,7 +22,7 @@ Key focus:
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [MediaPlayer v6.0.3](https://github.com/airnativeextensions/ANE-MediaPlayer/releases/tag/v6.0.3) - Android background thread support, iOS logging improvements, and iOS 26 crash fix
 - [Firebase v12.0.3](https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v12.0.3) - iOS core fix for missing `setDefaultEventParameters` function call
 - [Firebase v12.0.2](https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v12.0.2) - iOS core callback and missing function call fixes

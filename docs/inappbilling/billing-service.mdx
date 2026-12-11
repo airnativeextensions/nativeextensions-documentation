@@ -57,7 +57,7 @@ We suggest you listen to the following four events before calling setup:
 - `InAppBillingEvent.SETUP_SUCCESS`: Dispatched when setup is successfully completed;
 - `InAppBillingEvent.SETUP_FAILURE`: Dispatched when there was an error during setup;
 - `PurchaseEvent.PURCHASES_UPDATED`: Dispatched if there are pending purchases needing to be processed;
-- `PurchaseRequestEvent.SHOULD_ADD_PURCHASE`: Dispatched if the app was launched from an AppStore promotional purchase (see [Promotions](promotions)).
+- `PurchaseRequestEvent.SHOULD_ADD_PURCHASE`: Dispatched if the app was launched from an AppStore promotional purchase (see [Promotions](./promotions.mdx)).
 
 
 ```actionscript
@@ -76,7 +76,7 @@ InAppBilling.service.setup(
 We suggest you listen to the following four events before calling setup:
 
 - `InAppBilling.Instance.Events.OnPurchasesUpdated`: Dispatched if there are pending purchases needing to be processed;
-- `InAppBilling.Instance.Events.OnShouldAddPurchase`: Dispatched if the app was launched from an AppStore promotional purchase (see [Promotions](promotions));
+- `InAppBilling.Instance.Events.OnShouldAddPurchase`: Dispatched if the app was launched from an AppStore promotional purchase (see [Promotions](./promotions.mdx));
 
 ```csharp
 InAppBilling.Instance.Events.OnPurchasesUpdated += OnPurchasesUpdated;
@@ -124,7 +124,7 @@ InAppBilling.Instance.Setup( service );
 </Tabs>
 
 
-:::note 
+:::note
 You do not need to call `setServiceType()`. 
 If you do not call it then the default for the current platform will be used, 
 i.e. Apple InApp Purchases on iOS and Google's Play InApp Billing on Android.

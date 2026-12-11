@@ -34,7 +34,7 @@ https://support.google.com/admob/answer/9905175
 
 #### Invalid GAD Identifier 
 
-If you encounter a crash on launch, ensure you have added the [InfoAdditions](add-the-extension) correctly. The AdMob SDK will terminate your application if you haven't provided your Google AdMob application identifier in the info additions.
+If you encounter a crash on launch, ensure you have added the [InfoAdditions](./add-the-extension.md) correctly. The AdMob SDK will terminate your application if you haven't provided your Google AdMob application identifier in the info additions.
 
 
 
@@ -144,3 +144,4 @@ function adInspector_closedHandler( event:AdInspectorEvent ):void
 
 :::note
 You will need to have at least called `setup()` on the extension before using the Ad Inspector. Additionally Google recommend initialising the platform (i.e. calling `initialise()`) before using the Ad Inspector.
+:::

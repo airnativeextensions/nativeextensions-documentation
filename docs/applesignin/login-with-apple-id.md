@@ -100,7 +100,7 @@ function errorHandler( event:AppleSignInErrorEvent ):void
 You can access the "nonce" used to initiate this authorisation request in the success handler via the `event.rawNonce` property. This can be used to further authenticate with services such as Firebase. 
 
 
-:::info Encoding
+:::info[Encoding]
 
 **Please note that the `identityToken` and `authorizationCode` are Base64 encoded.** 
 

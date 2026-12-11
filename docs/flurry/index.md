@@ -10,7 +10,7 @@ slug: /flurry
 
 # Flurry
 
-:::caution Deprecated
+:::warning[Deprecated]
 The Flurry SDK has been deprecated.
 
 While this extension will still be available please be aware that the services will eventually stop working, and we will wind down support and development on the ANE to coincide. 

@@ -37,7 +37,7 @@ The plugin will be added to your project and you can now use the plugins functio
 
 ### Android
 
-:::note Proguard
+:::note[Proguard]
 If you are using a custom proguard configuration you may need to add the following line to ensure the interface class for the plugin is accessible to unity at runtime.
 
 ```

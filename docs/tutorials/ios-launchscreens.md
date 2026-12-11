@@ -22,7 +22,7 @@ Contents:
 
 ## Method 1
 
-:::tip Recommended Approach
+:::tip[Recommended Approach]
 :::
 
 This simple method uses a script we have written that builds upon a prebuilt storyboard to show an image from your `Assets.car` and fill the screen keeping the aspect ratio (your image may be cropped on some devices depending on the resolution and the image). 

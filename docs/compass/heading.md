@@ -49,7 +49,7 @@ On iOS you can access the true heading of the device, however this requires acce
 
 For more information on this see the section on [request authorisation](request-authorisation.md)
 
-:::note Android
+:::note[Android]
 True Heading is not supported on Android
 :::
 

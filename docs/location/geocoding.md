@@ -47,7 +47,7 @@ For Windows (Azure Maps):
 - In the left menu, click "Authentication" under Settings
 - Copy the Primary Key. This is your subscription key
 
-:::info Pricing
+:::info[Pricing]
 At the time of publishing:
 - Free tier (Gen1 S0) includes 250,000 transactions/month. 
 - Gen2 pay-as-you-go includes 1,000 free transactions/month, then around $0.50 per 1,000 transactions.

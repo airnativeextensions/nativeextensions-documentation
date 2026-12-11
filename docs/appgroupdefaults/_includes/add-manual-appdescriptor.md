@@ -44,7 +44,7 @@ Update the iPhone node to be as below:
 </iPhone>
 ```
 
-- Update the `group.application.group.identifier` with your App Group identifier you created during the [iOS setup](ios).
+- Update the `group.application.group.identifier` with your App Group identifier you created during the [iOS setup](/docs/appgroupdefaults/ios/).
 
 
 
@@ -144,7 +144,7 @@ Alternatively you can add the `QUERY_ALL_PACKAGES` permission, however this is d
 
 #### File Method
 
-:::caution Deprecated
+:::warning[Deprecated]
 The File Method has been deprecated as it is no longer supported on the latest releases of Android. 
 Android has limited file access between applications making this approach impossible.
 We suggest you use the content provider method and this documentation is left here only as 

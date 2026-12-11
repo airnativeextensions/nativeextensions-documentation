@@ -3,8 +3,8 @@ title: App Events - User Properties
 sidebar_label: App Events - User Properties
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## User Properties

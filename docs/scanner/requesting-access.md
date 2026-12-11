@@ -3,7 +3,7 @@ title: Requesting Access
 sidebar_label: Requesting Access
 ---
 
-:::info Authorisation
+:::info[Authorisation]
 If you are going to be using one of the camera methods then you need to ensure you have 
 requested authorisation before using the scanning functionality.
 

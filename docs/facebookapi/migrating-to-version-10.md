@@ -6,7 +6,7 @@ Version 10 of the FacebookAPI brings a major update to version 13 of the Faceboo
 
 This update also brings the Facebook API extension inline with the latest androidx libraries and support for Android 12 (API 31).
 
-:::info Client Token
+:::info[Client Token]
 There is a new configuration item required called the "client token". It is required for making certain graph queries and will cause the extension to fail if you do not add this new configuration item.
 :::
 

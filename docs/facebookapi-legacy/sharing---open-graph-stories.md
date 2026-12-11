@@ -3,8 +3,8 @@ title: Sharing - Open Graph Stories
 sidebar_label: Sharing - Open Graph Stories
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 Available in v5.5

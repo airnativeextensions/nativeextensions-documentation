@@ -3,8 +3,8 @@ title: Initialise Facebook App
 sidebar_label: Initialise Facebook App
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Initialise the Facebook Application

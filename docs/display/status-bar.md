@@ -64,7 +64,7 @@ Display.instance.setNavigationBarStyle( NavigationBarStyle.LIGHT );
 | ![](images/navbar-light.png) | ![](images/navbar-dark.png) |
 
 
-:::note 
+:::note
 The navigation bar style is only relevant when the user has selected to use button navigation rather than gesture navigation on their device.
 Gesture navigation displays a small bar at the bottom of the screen which reflects the system dark mode theme setting.
 :::

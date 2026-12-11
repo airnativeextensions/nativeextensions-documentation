@@ -3,8 +3,8 @@ title: Sharing - Message Dialog
 sidebar_label: Sharing - Message Dialog
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 ## Message Dialog

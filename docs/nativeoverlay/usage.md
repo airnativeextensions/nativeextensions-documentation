@@ -56,7 +56,7 @@ overlay.width = 600;
 overlay.height = 300;
 ```
 
-:::caution Coordinate System
+:::warning[Coordinate System]
 The view position and size dimensions are in the native coordinate system of the device. If you are using any AIR scaling or alignment methods the position and size will likely not correlate to the native position and size. 
 
 They will align if you are using standard stage alignment and scale modes:

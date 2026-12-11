@@ -10,7 +10,7 @@ apm generate app-descriptor src/MyApp-app.xml
 
 Change the path (`src/MyApp-app.xml`) to point to your application descriptor.
 
-:::note Build Types
+:::note[Build Types]
 If you setup a development build type you can update your app descriptor with this configuration by using :
 
 ```
@@ -24,7 +24,7 @@ apm -b development generate app-descriptor src/MyApp-dev-app.xml
 ```
 :::
 
-:::caution
+:::warning
 This will modify your application descriptor replacing the manifest additions and info additions with the ones generated from `apm`. 
 
 You should backup your application descriptor before running this command to ensure you don't lose any information.

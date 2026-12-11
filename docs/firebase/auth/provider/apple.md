@@ -8,7 +8,7 @@ sidebar_label: Apple
 You can let your users authenticate with Firebase using their Apple ID by using the Firebase SDK and the Apple Sign In extension to carry out the end-to-end OAuth 2.0 sign-in flow.
 
 
-:::info Important
+:::info[Important]
 To sign in with an Apple account, users must:
  
  - Have an Apple ID with two-factor authentication (2FA) enabled.

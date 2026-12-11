@@ -146,7 +146,7 @@ Instead of waiting until 7am tomorrow this alarm would immediately start occurri
 
 Please be aware of this limitation if you are combining delays and repeat intervals. 
 
-:::caution
+:::warning
 If you are wanting to have consistent repeating notifications across platforms we suggest considering the repeat interval as the priority and the fire date and specifying the time components of the interval smaller than the repeat interval. 
 
 For example, create:
@@ -185,11 +185,11 @@ Notifications.service.notify(
 );
 ```
 
-:::info Availability
+:::info[Availability]
 Currently the `ScheduledMode.EXACT` mode is only supported on Android.
 :::
 
-:::caution Repeating notifications
+:::warning[Repeating notifications]
 Repeating notifications **always** use inexact alarms, so the system may vary their delivery time to optimise battery use. 
 :::
 

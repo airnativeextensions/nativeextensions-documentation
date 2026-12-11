@@ -17,7 +17,7 @@ Select "In-App Items" and add all your products making sure to correctly set the
 
 Ensure the status of your items is "Live" in order to correctly access the products through your application and take note of all your product identifiers (SKUs).
 
-While you are in this section after setting up all your products it is useful to download the IAP exported JSON file to use when testing. See [Testing Amazon In-App Purchasing](testing) for more.
+While you are in this section after setting up all your products it is useful to download the IAP exported JSON file to use when testing. See [Testing Amazon In-App Purchasing](./testing.md) for more.
 
 
 ### Types of Purchasable Items
@@ -44,7 +44,7 @@ Subscriptions will have a "parent SKU" which is the main subscription IAP in the
 
 Unfortunately there is no functionality in the SDK to retrieve the parent subscription currently so you must understand the relationship between your subscriptions and the subscription terms.
 
-:::note Recommendation
+:::note[Recommendation]
 We recommend you use a convention on naming these subscriptions so you can easily determine which is the parent subscription and ensure you deliver the correct content. 
 
 For example, if your parent subscription has an SKU of `com.application.subscription1`, then make your term SKUs extend this identifier, eg : `com.application.subscription1.monthly`, `com.application.subscription1.annually` etc. 

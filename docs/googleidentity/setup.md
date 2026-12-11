@@ -49,7 +49,7 @@ The means your user may be presented a view showing something like "signing you 
 ![](images/silent-sign-in-ui.png)
 
 
-:::note 
+:::note
 You can disable this functionality by changing the `attemptSilentSignIn` value in the options:
 
 ```actionscript
@@ -74,7 +74,7 @@ More information on how to [sign in silently](signing-in.md#sign-in-silently).
 
 ## Games Signin
 
-:::danger 
+:::danger
 This process is no longer supported. Please reach out to us if you require this integration.
 :::
 
@@ -97,7 +97,7 @@ You will most likely want to request the profile so you can retrieve the player 
 Utilising this method automatically adds the required scopes and permissions for games sign in along with any other options you add to the builder.
 
 
-:::info iOS
+:::info[iOS]
 As Play Games is no longer supported on iOS this addition does nothing on iOS and you will simply get the normal Google signin on iOS.
 :::
 

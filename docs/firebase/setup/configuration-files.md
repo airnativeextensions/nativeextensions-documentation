@@ -101,7 +101,7 @@ If you are using a recent version of AIR then you can specify a directory to add
 If you are using an older version of AIR you must create an custom resources ANE and add that extension to your application:
 - see details in the [Custom Resources ANE tutorial](https://github.com/distriqt/ANE-CustomResources)
 
-:::note Location
+:::note[Location]
 Whichever method you use it is important that the `values.xml` file is places at `values/values.xml` in your resources directory. 
 :::
 
@@ -118,7 +118,7 @@ See the notes on the manual configuration below as all the points there apply to
 
 ## Manual Configuration
 
-:::caution
+:::warning
 This method while appearing simple is not advised.
 
 Firebase has issues with some aspects of it's functionality when initialised in this manner. Particularly it seems that Analytics will fail and you will get error messages about a missing `google_app_id`. This appears to be well known and no current solution is available.

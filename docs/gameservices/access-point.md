@@ -59,7 +59,7 @@ GameServices.service.accessPoint.deactivate();
 This is useful during game intros or places where you don't want the screen obstructed.
 
 
-:::info Game Center
+:::info[Game Center]
 To give your players a consistent experience, see [Access Point](https://developer.apple.com/design/human-interface-guidelines/game-center/overview/access-point/) in the Human Interface Guidelines.
 :::
 

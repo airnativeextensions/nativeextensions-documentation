@@ -100,7 +100,7 @@ Complete the APNs key configuration if prompted, then continue to review and reg
 
 Download the `.p8` key and record its Key ID. Also record your Team ID from the Apple Developer account. The test sender uses the key, Key ID, and Team ID to create an ES256 bearer token. APNs keys can be used for multiple apps in the team, but each request must still specify the correct app topic (bundle identifier).
 
-:::caution
+:::warning
 The `.p8` file is only available to download once. Store it securely on the provider server and never include it in the app, source control, or a client download.
 :::
 

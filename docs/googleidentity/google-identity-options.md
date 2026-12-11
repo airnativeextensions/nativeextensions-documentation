@@ -20,7 +20,7 @@ Take note of the following identifiers from the *OAuth 2.0 client IDs*:
 - The *Client ID* for the **Web client**. This is the `serverClientID`. 
     - If you have different servers and hence ids for applications you may have 2 different server client IDs 
 
-:::note 
+:::note
 YOU DO NOT NEED TO USE THE *ANDROID CLIENT*. Android applications are identified through their package name and certificate signature so ensure those properties match the configuration of your application in the console.
 :::
 

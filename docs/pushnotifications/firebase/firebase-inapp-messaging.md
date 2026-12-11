@@ -9,5 +9,5 @@ sidebar_label: Firebase InApp Messaging
 
 
 
-This is now included in the main [Firebase Cloud Messaging guide](add-the-extension).
+This is now included in the main [Firebase Cloud Messaging guide](./add-the-extension.mdx).
 

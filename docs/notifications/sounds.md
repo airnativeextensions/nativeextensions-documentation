@@ -64,7 +64,7 @@ new NotificationBuilder()
 
 The channel you specify controls the sound that will be played for notifications on Android 8 and higher.
 
-You create the channels along with your service (see [Channels](setup-your-service#channels) for more information).
+You create the channels along with your service (see [Channels](./setup-your-service.md#channels) for more information).
 
 *If you don't specify a channel when creating a notification it will default to the first channel in your service.*
 

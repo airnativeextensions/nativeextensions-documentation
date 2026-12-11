@@ -3,8 +3,8 @@ title: Consent
 sidebar_label: Consent
 ---
 
-:::caution
-**AdMob users must migrate to the [User Messaging Platform](user-messaging-platform) to ensure you have access to the latest consent gathering tools. The consent sdk has been removed due to app rejections when it was included.**
+:::warning
+**AdMob users must migrate to the [User Messaging Platform](./user-messaging-platform.md) to ensure you have access to the latest consent gathering tools. The consent sdk has been removed due to app rejections when it was included.**
 
 Huawei still utilises this consent SDK.
 :::
@@ -151,7 +151,7 @@ To enable easier testing of your app both inside and outside the EEA, the Consen
 > I/ConsentInformation: Use ConsentInformation.getInstance(context).addTestDevice("33BE2250B43518CCDA7DE426D04EE231") to get test ads on this device.
 > ```
 
-- On iOS get the value of the [Advertising identifier](advertising-identifier).
+- On iOS get the value of the [Advertising identifier](./advertising-identifier.md).
 
 2. Whitelist your device to be a debug device using the advertising ID:
 
@@ -169,4 +169,4 @@ After completing these steps, calls to update consent status will take into acco
 
 ## Forward consent to the SDK
 
-Once you have gathered consent you must set the appropriate information on an ad request. See the [Targeting section](targeting) for more information.
+Once you have gathered consent you must set the appropriate information on an ad request. See the [Targeting section](./targeting.md) for more information.

@@ -105,7 +105,7 @@ Or for iOS:
 - Apple Declared Age Range 
 
 
-:::info 
+:::info
 This is unused on iOS as there is only one available service there (i.e. Apple's Declared Age Range framework)
 
 If you are solely developing for iOS you can skip the initialise call or you can include it for consistency.
@@ -430,11 +430,11 @@ AgeRange.instance.setFakeAgeRangeResult( fakeResult );
 
 Then when you make an age range request the details in this fake result will be returned.
 
-:::note Google Age Signals
+:::note[Google Age Signals]
 On Android we construct a `FakeAgeSignalsManager` and pass in the parameters from your specified `AgeRangeResult` (as described in the [testing documentation](https://developer.android.com/google/play/age-signals/test-age-signals-api))
 :::
 
-:::note Apple and Amazon
+:::note[Apple and Amazon]
 With Apple's Declared Age Range and Amazon's User Age Verification services, there is no method in the service to set a test result. 
 
 Instead the specified `AgeRangeResult` will simply be returned in the success callback or event, which means you will not see any UI that would be presented during a normal operation.

@@ -3,8 +3,8 @@ title: App Invites - Dialog
 sidebar_label: App Invites - Dialog
 ---
 
-:::caution
-This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
+:::warning
+This is the legacy extension documentation. Find the new documentation [here](../facebookapi/index.md)
 :::
 
 >
@@ -12,7 +12,7 @@ This is the legacy extension documentation. Find the new documentation [here](..
 >
 > See the notice [here](https://developers.facebook.com/blog/post/2017/11/07/changes-developer-offerings/)
 >
-> For an alternative see the [Game Request Dialog](games---game-request-dialog)
+> For an alternative see the [Game Request Dialog](./games---game-request-dialog.md)
 >
 
 ## App Invite Dialog

@@ -12,10 +12,10 @@ More details can be found in the official Apple documentation here:
 
 The process is divided into 4 key steps:
 
-- [Enable App ID](setup-application#enable-app-id)
-- [Create Key](setup-application#create-key)
-- [Create Service ID for Web Authentication](setup-application#create-service-id-for-web-authentication)
-- [Register Email Sources for Communication](setup-application#register-email-sources-for-communication)
+- [Enable App ID](#enable-app-id)
+- [Create Key](#create-key)
+- [Create Service ID for Web Authentication](#create-service-id-for-web-authentication)
+- [Register Email Sources for Communication](#register-email-sources-for-communication)
 
 
 ## Enable App ID
