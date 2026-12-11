@@ -1,77 +1,592 @@
-/* stylelint-disable docusaurus/copyright-header */
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Shared Design Language for AIR Native Extensions
+ * Color palette & typography aligned with airnativeextensions.com.next
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #00b4d0;
-  --ifm-color-primary-dark: #00a2bb;
-  --ifm-color-primary-darker: #0099b1;
-  --ifm-color-primary-darkest: #007e92;
-  --ifm-color-primary-light: #00c6e5;
-  --ifm-color-primary-lighter: #00cfef;
-  --ifm-color-primary-lightest: #0fdfff;
-  --ifm-code-font-size: 85%;
+  color-scheme: light;
+  accent-color: #3366FF;
 
+  /* Brand Palette (from airnativeextensions.com.next/src/styles/themes/theme/colors.ts) */
+  --ane-primary: #3366FF;
+  --ane-primary-light: #84A9FF;
+  --ane-primary-lighter: #D6E4FF;
+  --ane-primary-dark: #1E4FCC;
+  --ane-primary-darker: #163B99;
+  --ane-primary-deep: #091A7A;
+
+  --ane-secondary: #21C7DF;
+  --ane-secondary-light: #7DDDEA;
+  --ane-secondary-lighter: #D5F6FB;
+  --ane-secondary-dark: #1798AB;
+  --ane-secondary-darker: #0E6A78;
+
+  --ane-navy: #101D42;
+  --ane-warning: #F9C80E;
+  --ane-warning-dark: #C79D0B;
+  --ane-error: #EF4444;
+  --ane-error-dark: #B91C1C;
+  --ane-teal: #2CD9C5;
+
+  /* Neutral Slate Scale (GREY 0..900) */
+  --ane-grey-0: #FFFFFF;
+  --ane-grey-100: #F9FAFB;
+  --ane-grey-200: #F4F6F8;
+  --ane-grey-300: #DFE3E8;
+  --ane-grey-400: #C4CDD5;
+  --ane-grey-500: #919EAB;
+  --ane-grey-600: #637381;
+  --ane-grey-700: #454F5B;
+  --ane-grey-800: #212B36;
+  --ane-grey-900: #161C24;
+
+  /* Semantic Surface Tokens (Light) */
+  --ane-canvas: #F9FAFB;
+  --ane-surface: #FFFFFF;
+  --ane-surface-subtle: #F4F6F8;
+  --ane-border: #DFE3E8;
+  --ane-border-strong: #C4CDD5;
+  --ane-text-primary: #212B36;
+  --ane-text-secondary: #637381;
+  --ane-text-muted: #919EAB;
+  --ane-nav-active-bg: rgba(51, 102, 255, 0.08);
+  --ane-nav-hover-bg: rgba(145, 158, 171, 0.1);
+  --ane-shadow-sm: 0 1px 2px rgba(22, 28, 36, 0.05);
+  --ane-shadow-card: 0 1px 3px rgba(22, 28, 36, 0.04), 0 8px 24px -4px rgba(22, 28, 36, 0.06);
+  --ane-shadow-card-hover: 0 4px 12px rgba(22, 28, 36, 0.06), 0 16px 32px -8px rgba(51, 102, 255, 0.14);
+
+  /* Infima / Docusaurus Theme Overrides */
+  --ifm-color-primary: #3366FF;
+  --ifm-color-primary-dark: #1E4FCC;
+  --ifm-color-primary-darker: #163B99;
+  --ifm-color-primary-darkest: #091A7A;
+  --ifm-color-primary-light: #5C85FF;
+  --ifm-color-primary-lighter: #84A9FF;
+  --ifm-color-primary-lightest: #D6E4FF;
+
+  --ifm-background-color: #F9FAFB;
+  --ifm-background-surface-color: #FFFFFF;
+  --ifm-font-color-base: #212B36;
+  --ifm-font-color-secondary: #637381;
+  --ifm-heading-color: #212B36;
+  --ifm-link-color: #3366FF;
+  --ifm-link-hover-color: #1E4FCC;
+
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-monospace: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ifm-code-font-size: 87.5%;
+
+  --ifm-global-radius: 8px;
   --ifm-button-border-radius: 8px;
+  --ifm-card-border-radius: 16px;
+  --ifm-code-border-radius: 6px;
+  --ifm-alert-border-radius: 12px;
+
+  --ifm-navbar-height: 64px;
+  --ifm-navbar-background-color: #FFFFFF;
+  --ifm-navbar-shadow: 0 1px 2px rgba(22, 28, 36, 0.04);
+  --ifm-navbar-link-color: #212B36;
+  --ifm-navbar-link-hover-color: #3366FF;
+
+  --ifm-toc-border-color: #DFE3E8;
+  --ifm-hr-border-color: #DFE3E8;
+  --ifm-table-border-color: #DFE3E8;
+  --ifm-table-stripe-background: #F4F6F8;
+  --ifm-code-background: #F4F6F8;
+  --ifm-menu-color: #454F5B;
+  --ifm-menu-color-active: #3366FF;
+  --ifm-menu-color-background-active: rgba(51, 102, 255, 0.08);
+  --ifm-menu-color-background-hover: rgba(145, 158, 171, 0.1);
 
   --image-alignment-padding: 40px;
-  
-  /* --ifm-pagination-nav-border-radius: 0; */
 }
 
+/* Dark Mode Palette (from airnativeextensions.com.next/src/styles/themes/theme/palette.dark.ts) */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  accent-color: #84A9FF;
+
+  --ane-canvas: #161C24;
+  --ane-surface: #212B36;
+  --ane-surface-subtle: #1C252E;
+  --ane-border: rgba(145, 158, 171, 0.2);
+  --ane-border-strong: rgba(145, 158, 171, 0.32);
+  --ane-text-primary: #F9FAFB;
+  --ane-text-secondary: #C4CDD5;
+  --ane-text-muted: #919EAB;
+  --ane-nav-active-bg: rgba(132, 169, 255, 0.14);
+  --ane-nav-hover-bg: rgba(145, 158, 171, 0.12);
+  --ane-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --ane-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25), 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+  --ane-shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.35), 0 16px 32px -8px rgba(51, 102, 255, 0.28);
+
+  --ifm-color-primary: #84A9FF;
+  --ifm-color-primary-dark: #5C85FF;
+  --ifm-color-primary-darker: #3366FF;
+  --ifm-color-primary-darkest: #1E4FCC;
+  --ifm-color-primary-light: #A6C1FF;
+  --ifm-color-primary-lighter: #C2D5FF;
+  --ifm-color-primary-lightest: #D6E4FF;
+
+  --ifm-background-color: #161C24;
+  --ifm-background-surface-color: #212B36;
+  --ifm-font-color-base: #F9FAFB;
+  --ifm-font-color-secondary: #C4CDD5;
+  --ifm-heading-color: #FFFFFF;
+  --ifm-link-color: #84A9FF;
+  --ifm-link-hover-color: #A6C1FF;
+
+  --ifm-navbar-background-color: #161C24;
+  --ifm-navbar-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ifm-navbar-link-color: #F9FAFB;
+  --ifm-navbar-link-hover-color: #84A9FF;
+
+  --ifm-toc-border-color: rgba(145, 158, 171, 0.2);
+  --ifm-hr-border-color: rgba(145, 158, 171, 0.2);
+  --ifm-table-border-color: rgba(145, 158, 171, 0.2);
+  --ifm-table-stripe-background: rgba(145, 158, 171, 0.06);
+  --ifm-code-background: rgba(145, 158, 171, 0.14);
+  --ifm-menu-color: #C4CDD5;
+  --ifm-menu-color-active: #84A9FF;
+  --ifm-menu-color-background-active: rgba(132, 169, 255, 0.14);
+  --ifm-menu-color-background-hover: rgba(145, 158, 171, 0.12);
+}
+
+/* Base Typography & Smoothing */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Unified Navbar (mirrors airnativeextensions.com.next)
+   ========================================================================== */
+
+.navbar {
+  border-bottom: 1px solid var(--ane-border);
+  padding-inline: 1.5rem;
+}
+
+.navbar__inner {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+}
+
+@media screen and (max-width: 996px) {
+  .navbar {
+    padding-inline: 1rem;
+  }
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: 1.5rem;
+}
+
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #212B36;
+  padding: 6px;
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+html[data-theme='dark'] .navbar__logo {
+  background-color: #2C3846;
+  border: 1px solid rgba(145, 158, 171, 0.22);
+}
+
+.navbar__brand:hover .navbar__logo {
+  background-color: var(--ane-primary);
+  box-shadow: 0 4px 12px rgba(51, 102, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.navbar__logo img {
+  height: 22px;
+  width: auto;
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: var(--ane-text-primary);
+}
+
+.navbar__items {
+  gap: 0.25rem;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navbar__link:hover {
+  background-color: var(--ane-nav-hover-bg);
+  color: var(--ifm-color-primary);
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+  background-color: var(--ane-nav-active-bg);
+  font-weight: 600;
+}
+
+/* Navbar Dropdowns */
+.dropdown__menu {
+  background-color: var(--ane-surface);
+  border: 1px solid var(--ane-border);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 210px;
+  box-shadow: 0 4px 12px rgba(22, 28, 36, 0.08), 0 16px 32px -8px rgba(22, 28, 36, 0.14);
+}
+
+.dropdown__link {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  margin-top: 2px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  background-color: var(--ane-nav-active-bg);
+  color: var(--ifm-color-primary);
+}
+
+/* Hide external link icon inside top navbar for seamless cross-site feel */
+.navbar__link svg[class*='iconExternalLink'] {
+  display: none;
+}
+
+/* Algolia DocSearch Button aligned with Sales SearchField */
+.DocSearch-Button {
+  background-color: var(--ane-surface-subtle) !important;
+  border: 1px solid var(--ane-border) !important;
+  border-radius: 8px !important;
+  height: 38px !important;
+  padding-inline: 12px !important;
+  color: var(--ane-text-secondary) !important;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+.DocSearch-Button:hover {
+  background-color: var(--ane-surface) !important;
+  border-color: var(--ane-border-strong) !important;
+  box-shadow: none !important;
+  color: var(--ane-text-primary) !important;
+}
+
+.DocSearch-Button:focus-visible {
+  border-color: var(--ifm-color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.18) !important;
+}
+
+.DocSearch-Button-Key {
+  background: var(--ane-surface) !important;
+  border: 1px solid var(--ane-border) !important;
+  box-shadow: none !important;
+  color: var(--ane-text-secondary) !important;
+}
+
+/* ==========================================================================
+   Docs Sidebar, TOC, & Content
+   ========================================================================== */
+
+.theme-doc-sidebar-container {
+  background-color: var(--ane-surface);
+  border-inline-end: 1px solid var(--ane-border) !important;
+}
+
+.menu {
+  padding: 0.75rem !important;
+}
 
 .menu__list-item {
-  margin-top: 0rem;
-  margin-bottom: 0rem;
-  font-size: 0.8rem;
-  /* line-height: 10px; */
+  margin-top: 1px;
+  margin-bottom: 1px;
+  font-size: 0.85rem;
 }
 
 .menu__link {
-  line-height: 18px;
-  padding-top: 4px;
-  padding-bottom: 4px;
+  line-height: 1.4;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
 
+.table-of-contents {
+  border-inline-start: 1px solid var(--ane-border);
+  font-size: 0.82rem;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.breadcrumbs__link {
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Buttons (aligned with sales MUI Button overrides)
+   ========================================================================== */
+
+.button {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  border-radius: 8px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.button--primary:not(.button--outline) {
+  background-color: var(--ane-primary);
+  border-color: var(--ane-primary);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(51, 102, 255, 0.2);
+}
+
+.button--primary:not(.button--outline):hover {
+  background-color: var(--ane-primary-dark);
+  border-color: var(--ane-primary-dark);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(51, 102, 255, 0.42);
+}
+
+.button--secondary:not(.button--outline) {
+  background-color: var(--ane-secondary);
+  border-color: var(--ane-secondary);
+  color: #FFFFFF;
+}
+
+.button--secondary:not(.button--outline):hover {
+  background-color: var(--ane-secondary-dark);
+  border-color: var(--ane-secondary-dark);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Code Blocks, Tabs, Admonitions, Tables & Pagination
+   ========================================================================== */
 
 .docusaurus-highlight-code-line {
-  background-color: rgb(72, 77, 91);
+  background-color: rgba(51, 102, 255, 0.18);
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
+  border-inline-start: 3px solid var(--ane-primary);
 }
 
-html[data-theme='dark'] .ane__logo  { content: url(/img/ane-icon-white.png) }
-
-
-html, body { 
-  font-family: 'Montserrat-Regular', sans-serif;
+.theme-code-block {
+  border-radius: 12px !important;
+  border: 1px solid var(--ane-border);
+  box-shadow: var(--ane-shadow-sm) !important;
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: 'Montserrat-Bold';
+code {
+  border: 1px solid var(--ane-border);
+  padding: 0.12rem 0.35rem;
 }
 
-.hero--primary {
-  background: url(/img/promo-background.png) center top no-repeat;
-  background-size: cover;
+pre code {
+  border: none;
+  padding: 0;
 }
 
-@font-face {
-	font-family: 'Montserrat-Regular';
-	src: url('/fonts/montserrat/Montserrat-Regular.ttf') format('truetype');
-}
-@font-face {
-	font-family: 'Montserrat-Light';
-	src: url('/fonts/montserrat/Montserrat-Light.ttf') format('truetype');
-}
-@font-face {
-	font-family: 'Montserrat-Bold';
-	src: url('/fonts/montserrat/Montserrat-Bold.ttf') format('truetype');
+.tabs {
+  border-bottom: 1px solid var(--ane-border);
+  gap: 0.25rem;
 }
 
+.tabs__item {
+  border-radius: 8px 8px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  color: var(--ane-text-secondary);
+}
+
+.tabs__item--active {
+  color: var(--ifm-color-primary);
+  border-bottom-color: var(--ifm-color-primary);
+}
+
+/* Admonitions mapped to brand palette */
+.alert {
+  border-radius: 12px;
+  border: 1px solid var(--ane-border);
+  border-inline-start-width: 4px;
+  box-shadow: var(--ane-shadow-sm);
+}
+
+.alert--info {
+  --ifm-alert-border-color: var(--ane-secondary);
+  --ifm-alert-background-color: rgba(33, 199, 223, 0.08);
+}
+
+.alert--secondary {
+  --ifm-alert-border-color: var(--ane-primary);
+  --ifm-alert-background-color: rgba(51, 102, 255, 0.06);
+}
+
+.alert--warning {
+  --ifm-alert-border-color: var(--ane-warning-dark);
+  --ifm-alert-background-color: rgba(249, 200, 14, 0.12);
+}
+
+.alert--danger {
+  --ifm-alert-border-color: var(--ane-error);
+  --ifm-alert-background-color: rgba(239, 68, 68, 0.09);
+}
+
+/* Pagination cards */
+.pagination-nav__link {
+  background-color: var(--ane-surface);
+  border: 1px solid var(--ane-border);
+  border-radius: 12px;
+  box-shadow: var(--ane-shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ane-shadow-card);
+  transform: translateY(-1px);
+}
+
+/* Tables */
+table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table thead tr {
+  background-color: var(--ane-surface-subtle);
+  border-bottom: 1px solid var(--ane-border);
+}
+
+/* Blog / News Articles */
+article.margin-bottom--xl {
+  background-color: var(--ane-surface);
+  border: 1px solid var(--ane-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--ane-shadow-card);
+}
+
+/* ==========================================================================
+   Docs Landing Extension Cards (used by docs/index.mdx)
+   ========================================================================== */
+
+.ane-extension-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem 2.25rem;
+}
+
+.ane-extension-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ane-surface);
+  border: 1px solid var(--ane-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  text-decoration: none !important;
+  color: var(--ane-text-primary);
+  box-shadow: var(--ane-shadow-card);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ane-extension-card:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ane-shadow-card-hover);
+  transform: translateY(-2px);
+  color: var(--ane-text-primary);
+}
+
+.ane-extension-card__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ane-text-primary);
+  text-align: center;
+}
+
+.ane-extension-card__image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 0.85rem;
+  display: block;
+}
+
+.ane-extension-card__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ane-text-secondary);
+  text-align: center;
+}
+
+/* Legacy class compatibility */
+html[data-theme='dark'] .ane__logo {
+  content: url(/img/ane-icon-white.png);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .navbar__logo,
+  .pagination-nav__link,
+  .ane-extension-card,
+  .button {
+    transition-property: color, background-color, border-color;
+  }
+
+  .navbar__brand:hover .navbar__logo,
+  .pagination-nav__link:hover,
+  .ane-extension-card:hover {
+    transform: none;
+  }
+}

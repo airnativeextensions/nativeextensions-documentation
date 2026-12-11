@@ -1,5 +1,31 @@
+const fs = require("fs");
+const path = require("path");
+const { themes: prismThemes } = require("prism-react-renderer");
+
+// Load local env overrides in development (.env.development.local, .env.local)
+if (process.env.NODE_ENV === "development") {
+  for (const envFile of [".env.development.local", ".env.local"]) {
+    const filePath = path.join(__dirname, envFile);
+    if (fs.existsSync(filePath)) {
+      for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
+        const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+        if (match && !process.env[match[1]]) {
+          process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, "");
+        }
+      }
+    }
+  }
+}
+
+const rawMainSiteUrl =
+  process.env.MAIN_SITE_URL ||
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://airnativeextensions.com");
+const mainSiteUrl = rawMainSiteUrl.replace(/\/+$/, "");
+
 module.exports = {
-  title: "air native extensions",
+  title: "AIR Native Extensions",
   tagline: "Documentation for distriqt's Native Extensions",
   url: "https://docs.airnativeextensions.com",
   baseUrl: "/",
@@ -8,36 +34,54 @@ module.exports = {
   favicon: "img/favicon.ico",
   organizationName: "airnativeextensions", // Usually your GitHub org/user name.
   projectName: "nativeextensions-documentation", // Usually your repo name.
+  customFields: {
+    mainSiteUrl,
+  },
+  headTags: [
+    {
+      tagName: "meta",
+      attributes: {
+        name: "color-scheme",
+        content: "light dark",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossorigin: "anonymous",
+      },
+    },
+  ],
+  stylesheets: [
+    "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap",
+  ],
   themeConfig: {
-    // announcementBar: {
-    //   id: 'development', // Any value that will identify this message.
-    //   content:
-    //     'This is the new airnativeextensions documentation site and is currently under development. <a href="https://github.com/airnativeextensions/nativeextensions-documentation/issues">Please let us know if you find any issues.</a>',
-    //   backgroundColor: '#880000', // Defaults to `#fff`.
-    //   textColor: '#FFF', // Defaults to `#000`.
-    //   isCloseable: false, // Defaults to `true`.
-    // },
-
     image: "img/ane-icon-black.png",
     colorMode: {
+      defaultMode: "light",
       disableSwitch: false,
-      // switchConfig: {
-      //   darkIcon: " ",
-      //   lightIcon: " ",
-      // },
+      respectPrefersColorScheme: true,
     },
 
     prism: {
-      // theme: require("prism-react-renderer/themes/github"),
-      // darkTheme: require("prism-react-renderer/themes/vsDark"),
+      theme: prismThemes.github,
+      darkTheme: prismThemes.oneDark,
       additionalLanguages: ["actionscript", "csharp"],
-      // defaultLanguage: 'actionscript'
     },
     algolia: {
       appId: "WGX2M70X7C",
       apiKey: "f971c0416d41b295925d2ce7350e386d",
       indexName: "airnativeextensions",
-      placeholder: "Search...",
+      placeholder: "Search docs...",
       // Keep false unless the Algolia Crawler config indexes `docusaurus_tag`
       contextualSearch: false,
       searchParameters: {
@@ -48,10 +92,18 @@ module.exports = {
       title: "AIR Native Extensions",
       logo: {
         alt: "AIR Native Extensions",
-        src: "img/ane-icon-black.png",
+        src: "img/ane-icon-white.png",
         srcDark: "img/ane-icon-white.png",
+        href: mainSiteUrl,
+        target: "_self",
       },
       items: [
+        {
+          href: `${mainSiteUrl}/extensions`,
+          label: "Extensions",
+          position: "left",
+          target: "_self",
+        },
         {
           to: "docs/",
           activeBasePath: "docs",
@@ -60,63 +112,36 @@ module.exports = {
         },
         {
           to: "news/",
+          activeBasePath: "news",
           label: "News",
           position: "left",
+        },
+        {
+          type: "dropdown",
+          label: "Support",
+          position: "left",
+          items: [
+            {
+              label: "Tutorials",
+              to: "/docs/tutorials/",
+            },
+            {
+              label: "FAQs",
+              to: "/docs/faqs/",
+            },
+            {
+              label: "Contact Us",
+              href: `${mainSiteUrl}/contact`,
+              target: "_self",
+            },
+          ],
         },
       ],
     },
     footer: {
       style: "dark",
-      links: [
-        {
-          title: "Docs",
-          items: [
-            {
-              label: "tutorials",
-              to: "/docs/tutorials/",
-            },
-          ],
-        },
-        {
-          title: "Community",
-          items: [
-            {
-              label: "twitter",
-              href: "https://twitter.com/distriqt",
-            },
-            {
-              label: "AIR discussions",
-              href: "https://github.com/Gamua/Adobe-Runtime-Support/discussions",
-            },
-            {
-              label: "starling",
-              href: "https://forum.starling-framework.org/",
-            },
-            {
-              label: "stack overflow",
-              href: "https://stackoverflow.com/questions/tagged/distriqt",
-            },
-          ],
-        },
-        {
-          title: "More",
-          items: [
-            {
-              label: "news",
-              to: "news",
-            },
-            {
-              label: "privacy",
-              href: "https://airnativeextensions.com/privacy",
-            },
-            {
-              label: "license",
-              href: "https://airnativeextensions.com/license",
-            },
-          ],
-        },
-      ],
-      copyright: `<br/><a href="https://airnativeextensions.com">airnativeextensions.com</a> copyright © ${new Date().getFullYear()} <br/><br/><a href="https://distriqt.com"><img src="/img/logo.png" alt="distriqt" /></a>`,
+      links: [],
+      copyright: `© ${new Date().getFullYear()} distriqt consulting Pty Ltd`,
     },
   },
   presets: [
@@ -126,7 +151,6 @@ module.exports = {
         docs: {
           sidebarPath: require.resolve("./sidebars.js"),
           routeBasePath: "/docs",
-          // editUrl: 'https://github.com/airnativeextensions/nativeextensions-documentation/',
         },
         blog: {
           blogDescription: "distriqt // Native Extension News",
@@ -137,16 +161,11 @@ module.exports = {
           path: "./news",
           feedOptions: {
             type: "all",
-            copyright: `Copyright © ${new Date().getFullYear()} distriqt Pty Ltd`,
+            copyright: `Copyright © ${new Date().getFullYear()} distriqt consulting Pty Ltd`,
           },
-          // editUrl: 'https://github.com/airnativeextensions/nativeextensions-documentation/edit/master/website/blog/',
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
-        },
-        googleAnalytics: {
-          trackingID: "UA-188619114-3",
-          anonymizeIP: true,
         },
       },
     ],

@@ -1,8 +1,8 @@
 module.exports = {
   someSidebar: [
     { type: "doc", id: "index" },
-    { type: "ref", id: "tutorials/index" },
-    { type: "ref", id: "faqs/index" },
+    // { type: "ref", id: "tutorials/index" },
+    // { type: "ref", id: "faqs/index" },
     {
       type: "category",
       label: "Extensions",
@@ -109,12 +109,12 @@ module.exports = {
         "adverts/add-the-extension",
         {
           Platforms: [
-            { 
+            {
               type: 'category',
               label: "Google Ad Mob",
               link: { type: 'doc', id: 'adverts/platform/admob/index' },
               items: [
-                "adverts/platform/admob/privacy-sandbox",  
+                "adverts/platform/admob/privacy-sandbox",
               ],
             },
             "adverts/platform/huawei/index",
@@ -432,7 +432,7 @@ module.exports = {
     {
       "Get Started": ["applifecycle/add-the-extension"],
     },
-   {
+    {
       Usage: [
         "applifecycle/app-lifecycle-events",
       ],
@@ -2152,7 +2152,7 @@ module.exports = {
     },
     {
       Help: [
-        "idfa/migrating", 
+        "idfa/migrating",
         "idfa/migrating-to-androidx"
       ],
     },
@@ -2192,9 +2192,9 @@ module.exports = {
 
     {
       Help: [
-        "image/migrating-to-v7.1", 
-        "image/migrating-to-v6.0", 
-        "image/migrating-to-v5.2", 
+        "image/migrating-to-v7.1",
+        "image/migrating-to-v6.0",
+        "image/migrating-to-v5.2",
         "image/migrating-to-androidx"
       ],
     },
@@ -2303,12 +2303,12 @@ module.exports = {
     },
     {
       Help: [
-        "inappbilling/migration-v19.0", 
-        "inappbilling/migration-v17.0", 
-        "inappbilling/migration-v16.0", 
-        "inappbilling/migration-v15.4", 
-        "inappbilling/migration-v15", 
-        "inappbilling/migration-v14", 
+        "inappbilling/migration-v19.0",
+        "inappbilling/migration-v17.0",
+        "inappbilling/migration-v16.0",
+        "inappbilling/migration-v15.4",
+        "inappbilling/migration-v15",
+        "inappbilling/migration-v14",
         "inappbilling/migration"
       ],
     },
@@ -3000,8 +3000,8 @@ module.exports = {
     {
       Usage: [
         "permissions/set-permissions",
-        "permissions/requesting-access", 
-        "permissions/file-folder-access", 
+        "permissions/requesting-access",
+        "permissions/file-folder-access",
         "permissions/system-settings",
         "permissions/device-settings"
       ],
@@ -3660,8 +3660,10 @@ module.exports = {
     },
   ],
 
+
+
   faqs: [
-    { type: "ref", id: "index" },
+    // { type: "ref", id: "index" },
     { type: "doc", id: "faqs/index" },
     "faqs/updates",
     "faqs/ld-unknown-option",
@@ -3672,7 +3674,7 @@ module.exports = {
   ],
 
   tutorials: [
-    { type: "ref", id: "index" },
+    // { type: "ref", id: "index" },
     { type: "doc", id: "tutorials/index" },
     {
       "Getting Started": [

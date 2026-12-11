@@ -1,0 +1,220 @@
+/* Mini APM Terminal Preview inside DocsHome Hero */
+.terminal {
+  background: linear-gradient(160deg, #11161D 0%, #1B2430 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(9, 26, 122, 0.35);
+}
+
+.terminalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminalDots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dotRed,
+.dotYellow,
+.dotGreen {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dotRed { background-color: #FF5F56; }
+.dotYellow { background-color: #FFBD2E; }
+.dotGreen { background-color: #27C93F; }
+
+.terminalTitle {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  color: #919EAB;
+}
+
+.terminalBody {
+  padding: 1rem 1.1rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: #DFE3E8;
+}
+
+.cmdLine {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmdPrompt {
+  color: #21C7DF;
+  margin-right: 0.45rem;
+  user-select: none;
+}
+
+.cmdComment {
+  display: block;
+  color: #919EAB;
+  font-size: 0.74rem;
+}
+
+.cmdSuccess {
+  display: block;
+  color: #2CD9C5;
+  margin-top: 0.2rem;
+}
+
+/* Extension Promo Image Cards */
+.extGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+@media screen and (max-width: 1100px) {
+  .extGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .extGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.extCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ane-surface);
+  border: 1px solid var(--ane-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--ane-shadow-card);
+  transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.extCard:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ane-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.extMediaLink {
+  display: block;
+  position: relative;
+  background-color: var(--ane-surface-subtle);
+  border-bottom: 1px solid var(--ane-border);
+  overflow: hidden;
+}
+
+.extMedia {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.extTag {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.extTagPopular {
+  background-color: rgba(16, 29, 66, 0.82);
+  color: #FFFFFF;
+}
+
+.extTagFree {
+  background-color: rgba(23, 152, 171, 0.92);
+  color: #FFFFFF;
+}
+
+.extBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.15rem 1.1rem;
+}
+
+.extTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.extTitle a {
+  color: var(--ane-text-primary);
+  text-decoration: none;
+}
+
+.extTitle a:hover {
+  color: var(--ifm-color-primary);
+}
+
+.extDesc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ane-text-secondary);
+  margin: 0 0 0.95rem;
+  flex: 1;
+}
+
+.extFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ane-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.extGuideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.extGuideLink:hover {
+  text-decoration: underline;
+}
+
+.extApiLink {
+  color: var(--ane-text-secondary);
+  text-decoration: none;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+}
+
+.extApiLink:hover {
+  color: var(--ifm-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extCard {
+    transition-property: color, background-color, border-color;
+  }
+
+  .extCard:hover {
+    transform: none;
+  }
+}
