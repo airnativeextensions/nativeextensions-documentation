@@ -3,7 +3,7 @@ title: Sharing - Share API
 sidebar_label: Sharing - Share API
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

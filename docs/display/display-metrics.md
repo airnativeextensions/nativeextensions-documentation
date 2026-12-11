@@ -31,7 +31,7 @@ These values are taken from the underlying APIs, in particular:
 
 The iOS screen density is determined from a lookup and is not provided by the API.
 
-:::note iOS
+:::note[iOS]
 If you encounter an issue with a newer device not reporting information correctly, firstly check if there is an update available and otherwise please let us know. 
 We need to update the lookup data with each new device Apple manufactures.
 :::

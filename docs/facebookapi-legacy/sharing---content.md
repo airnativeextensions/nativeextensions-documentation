@@ -3,7 +3,7 @@ title: Sharing - Content
 sidebar_label: Sharing - Content
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

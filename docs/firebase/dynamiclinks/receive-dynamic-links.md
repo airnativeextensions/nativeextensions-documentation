@@ -3,7 +3,7 @@ title: DynamicLinks - Receive Dynamic Links
 sidebar_label: Receive Dynamic Links
 ---
 
-:::warning Shutdown Notice
+:::warning[Shutdown Notice]
 Please note this service will shutdown on August 25, 2025 [More information](introduction)
 :::
 

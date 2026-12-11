@@ -17,7 +17,7 @@ We have managed to hide any major implementation changes within the native code 
 
 ## Payload
 
-:::caution Payload
+:::warning[Payload]
 The payload structure has changed due to a change in the data returned by OneSignal for a notification. Rather than reformatting to matching a legacy structure we have taken the approach to return the data as per OneSignal's design.
 
 Importantly you will need to update any code you have that relies on the structure of the OneSignal notification payload.

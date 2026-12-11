@@ -3,7 +3,7 @@ title: Offerwall
 sidebar_label: Offerwall
 ---
 
-:::danger Deprecated
+:::danger[Deprecated]
 ironSource no longer provide the offerwall functionality. Since they acquired Tapjoy they are now directing developers to use Tapjoy's offerwall.
 
 The following documentation is deprecated and will be removed in an upcoming release.

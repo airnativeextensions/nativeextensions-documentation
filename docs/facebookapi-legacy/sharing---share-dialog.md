@@ -3,7 +3,7 @@ title: Sharing - Share Dialog
 sidebar_label: Sharing - Share Dialog
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

@@ -16,7 +16,7 @@ Samsung have created a [guide here](https://developer.samsung.com/iap/programmin
 
 Setup an new application with an **identifier different from the app registered in other app stores**.
 
-:::caution
+:::warning
 If package names are not different, app update malfunctions and problems with marketing and promotional support may occur.
 :::
 

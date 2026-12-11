@@ -3,7 +3,7 @@ title: Azure Notifications
 sidebar_label: Azure Notifications
 ---
 
-:::warning Unmaintained
+:::warning[Unmaintained]
 The Azure implementation is currently unmaintained, if you require an update to this service please contact our support and we will look into it for you.
 :::
 

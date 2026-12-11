@@ -7,7 +7,7 @@ The orientation of the device is sometimes important to applications, irrespecti
 
 This can be useful in situations when you have locked your UI to an aspect ratio but still want to react to the user rotating their device. 
 
-:::note Support
+:::note[Support]
 Orientation events are only supported on devices with an orientation sensor, generally this excludes macOS machines and most Windows machines. 
 :::
 

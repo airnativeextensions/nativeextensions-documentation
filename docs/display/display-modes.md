@@ -21,7 +21,7 @@ Display.instance.setDisplayMode( DisplayMode.FULLSCREEN );
 ```
 
 
-:::info Recommendation
+:::info[Recommendation]
 We recommend you set the `fullscreen` flag in your application descriptor to `false` in order to disable the AIR fullscreen mode and allow the native code to work correctly. Without this AIR will affect the display mode and keyboard information. 
 ```xml 
 <initialWindow>
@@ -34,7 +34,7 @@ If you set this to true then we cannot guarantee the display modes will work cor
 :::
 
 
-:::note iOS
+:::note[iOS]
 On iOS the differences between the display modes is less impactful. The modes basically control the visibility of the status bar. 
 Fullscreen and immersive are basically the same with the status bar hidden, while the normal mode shows the status bar.
 :::
@@ -44,7 +44,7 @@ Fullscreen and immersive are basically the same with the status bar hidden, whil
 
 ## Layout Modes
 
-:::caution Android 15 (API v35)
+:::warning[Android 15 (API v35)]
 With Android 15 apps are edge-to-edge by default on devices running Android 15 if the app is targeting Android 15 (API level 35). This means that layout modes are ignored and SHORT_EDGES, NEVER, and DEFAULT are interpreted as ALWAYS so that users don't see a black bar caused by the display cutout and appear edge-to-edge.
 :::
 
@@ -180,7 +180,7 @@ Ensure you place this within the `application` tag eg:
 ```
 
 
-:::info iOS
+:::info[iOS]
 If you encounter this on iOS then most likely you are missing the launch storyboard or a "Default.png" matching the resolution of the device.
 :::
 

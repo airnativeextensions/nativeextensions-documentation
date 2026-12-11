@@ -3,7 +3,7 @@ title: Add the Extension
 sidebar_label: Add the Extension
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

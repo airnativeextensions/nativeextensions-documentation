@@ -3,7 +3,7 @@ title: Facebook iOS App
 sidebar_label: Facebook iOS App
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

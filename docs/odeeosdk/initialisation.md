@@ -27,7 +27,7 @@ OdeeoSDK.service.setLogLevel( LogLevel.DEBUG );
 
 ## Initialise
 
-:::caution
+:::warning
 This should be done once, when your app starts.
 :::
 

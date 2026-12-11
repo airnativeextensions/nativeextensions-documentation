@@ -52,7 +52,7 @@ function changedHandler( event:AppConfigEvent ):void
 }
 ```
 
-:::caution
+:::warning
 On iOS this may be triggered when any of the NSUserDefaults values are changed, not just values in the managed config. 
 So you should use this event to refresh your values, but just be aware that it may not have been the managed config that changed.
 :::

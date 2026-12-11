@@ -16,7 +16,7 @@ This update is essential for developers with apps available in **Brazil**, ensur
 
 <!--truncate-->
 
-:::info What's happening
+:::info[What's happening]
 Brazil has passed a law, the [Digital Child and Adolescent Statute (Digital ECA)](https://c.gle/AEJ26qsqEtQ_vzcVWYjaNpFvnx5m9-bNkzSx4ZmRCyXZLi8ATvucJiHEhL8E7JQo0lONUoKPGIXSKvdK-wqDuYWmJu3N7AiAbI0XkY7KBGJxP9O6ugQqajPumjCNOYH5EkOoBIsqrxfQ2FsUE7vgzbon8qdTskETVduy4B1uCQQdiqyh85VV1nk3TnZcisOKo9yc6BUo2QRA46P2cfdqZARy7D37ZSKdCVhTkpHn02sHuHOu0XIwBOS6LSCS2S0), outlining new obligations for app developers. Key provisions include:
 
 - Requiring developers of apps aimed at children and adolescents or likely to be accessed by them to ingest age range data from app stores; and

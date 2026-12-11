@@ -23,7 +23,7 @@ Importantly this month Harman have released a beta of the new **AIR SDK Manager*
 
 This is an application you can use to manage your AIR SDK installations and update them as new releases are available. Additionally you can configure your SDKs without having to manually edit the `adt.cfg` file and import a license file. This looks to be a great tool and we are excited to see how you find it.
 
-:::info From Andrew at Harman
+:::info[From Andrew at Harman]
 We would value any feedback/comments/ideas of how to improve this. The idea is that you can update SDK versions where there are bug fixes but then each feature-based update can be managed separately. It also allows you to sort out the configuration settings, hopefully meaning you no longer need to bother with adt.cfg files.
 :::
 

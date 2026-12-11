@@ -25,7 +25,7 @@ For detailed instructions and guidance on these topics we suggest you read the g
 
 ## Dependencies
 
-:::caution Ad Identifier
+:::warning[Ad Identifier]
 UMP requires additional dependencies that aren't installed by default with the Adverts extension.
 If you don't add the advertising identifier library the UMP calls will fail.
 :::

@@ -224,7 +224,7 @@ The seed id should be a unique ten character string and the identifier should be
 similar to your AIR application id.
 
 
-:::note 
+:::note
 Note the difference between a development and production / adhoc entitlements. The `get-task-allow` and `aps-environment` must be set correctly for your build.
 
 These values **must** match the values in your provisioning profile, ie you must have setup push notifications for the matching environment.

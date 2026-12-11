@@ -26,7 +26,7 @@ The following should be added to your `extensions` node in your application desc
 The Google Play Game Services require a few additions to the manifest to be able to start certain 
 activities and set certain information. You should make sure your manifest contains the entries in the listing below.
 
-:::caution
+:::warning
 Ensure you replace:
 - `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
 - Make sure you add the `com.google.android.gms.games.APP_ID` `meta-data` tag replacing the `XXXXXXXXXXXX` with your application ID that you took note of when enabling Game Services in the console. (Note you must leave the `\u003` before your application id).

@@ -9,7 +9,7 @@ sidebar_label: Analytics
 
 If you have integrated Braze using `BrazeConfig.setSessionHandlingEnabled(true)`, `openSession()` and `closeSession()` will be called automatically for your app.
 
-:::note Android
+:::note[Android]
 By default, sessions on Android are opened upon the first call to openSession() and are closed after an app has been out of the foreground for longer than 10 seconds. Note that calling closeSession() does not close a session immediately. Rather, it closes a session in 10 seconds if the user doesn’t call openSession() (e.g., by navigating to another activity) in the interim.
 
 An Android session times out after 10 seconds without any communication from the host application. This means if a user backgrounds the app and returns 9 seconds later, the same session will be continued. Note that if a session closes while the user has the app backgrounded, that data may not be flushed to the server until the app is opened again.
@@ -65,7 +65,7 @@ You should make the following call as soon as the user is identified (generally 
 Braze.instance.changeUser( YOUR_USER_ID_STRING );
 ```
 
-:::caution
+:::warning
 Do not call `changeUser()` when a user logs out. `changeUser()` should only be called when the user logs into the application. Setting `changeUser()` to a static default value will associate ALL user activity with that default "user" until the user logs in again.
 :::
 
@@ -143,7 +143,7 @@ To set up a subscription for your users (either email or push), call the functio
 | `NotificationSubscriptionType.SUBSCRIBED`   | Subscribed, but not explicitly opted in  |
 | `NotificationSubscriptionType.UNSUBSCRIBED` | Unsubscribed and/or explicitly opted out |
 
-:::note Important
+:::note[Important]
 No explicit opt-in is required by Android to send users push notifications. When a user is registered for push, they are set to `SUBSCRIBED` rather than `OPTED_IN` by default. Refer to managing user subscriptions for more information on implementing subscriptions and explicit opt-ins.
 :::
 
@@ -214,7 +214,7 @@ Braze.instance.logPurchase(
 );
 ```
 
-:::note Tip
+:::note[Tip]
 If you pass in a value of 10 USD and a quantity of 3, that will log to the user’s profile as three purchases of 10 dollars for a total of 30 dollars. Quantities must be less than or equal to 100. Values of purchases can be negative.
 :::
 

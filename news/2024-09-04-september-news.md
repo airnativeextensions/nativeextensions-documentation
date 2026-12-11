@@ -58,7 +58,7 @@ The extension has made this process seemless so you shouldn't need to change any
 
 **Note:** With this update screen recording is no longer supported as it isn't available in the v2 SDK and you cannot trigger a sign out from with in your application.
 
-:::info Google Play Games on PC
+:::info[Google Play Games on PC]
 With this update comes support for Google Play Games on PC. 
 
 *Google Play Games is a PC application that lets you browse, download and play selected mobile games on a Windows desktop or laptop. Besides enjoying your favourite Android games on a PC, you’ll have keyboard and mouse access, seamless sync across devices and integration with Google Play Points.*
@@ -103,7 +103,7 @@ apm generate app-descriptor
 
 If you are still managing your dependencies and app descriptor manually, have a look at the [migration guide](https://docs.airnativeextensions.com/docs/inappbilling/migration-v15.4). 
 
-:::caution
+:::warning
 Please be aware if you are still manually updating your manifest that some developers have been missing a critical entry when updating this extension. Play Billing version is included in the manifest and needs to be updated with each release. Failing to update it may mean you get an error when attempting to release your application to the Play Store.
 
 The entry of concern is:
@@ -157,7 +157,7 @@ We have also updated all the supported mediation networks to their latest releas
 - Pangle: android v6.1.0.7, ios v6.1.0.6
 - UnityAds: android v4.12.2, ios v4.12.2
 
-:::note 
+:::note
 With this release it seems there is an issue with the iOS SDK included with the AIR SDK which can cause a crash on launch of your iOS application. 
 We have found that some versions of AIR seem to fail if you don't supply a version of the iOS SDK. 
 You can do this via the adt `platformsdk` command line option:

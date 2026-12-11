@@ -11,7 +11,7 @@ tags: [newsletter, cutouts, inappbilling, google-play-billing, adverts, permissi
 
 This month a series of smaller updates have been released including updates for Application, Adverts and Permissions extensions to address some minor issues that were found in the extensions and to add some features.
 
-:::info Community announcement 
+:::info[Community announcement]
 The AS3 reference has finally been updated to reflect the latest changes in the AIR SDK since harman took over development. We have been able to host it on the air sdk developer portal, so if you need access to the latest actionscript reference you will find it here: [https://airsdk.dev/reference](https://airsdk.dev/reference). 
 
 Additionally if you have any tutorials or guides that may be useful for the AIR community please reach out to us and we can help you get them hosted on the airsdk.dev site.

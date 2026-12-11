@@ -104,7 +104,7 @@ The AdRequest object collects targeting information to be sent with an ad reques
 
 ### Consent from European Users
 
-:::caution
+:::warning
 This is legacy information, you should look into the [User Messaging Platform](user-messaging-platform) for the current approach that automatically applies this information
 :::
 

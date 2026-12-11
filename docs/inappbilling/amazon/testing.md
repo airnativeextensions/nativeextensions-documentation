@@ -83,13 +83,13 @@ D/Kiwi    (11971): AppstoreSDK: Production Mode: Release build or debug.amazon.s
 
 
 
-:::caution Packaging Target
+:::warning[Packaging Target]
 It is important the you use a debug build target when testing Amazon applications, ie. you must use `-target apk-debug`. This ensures AIR produces a debug build of your application that allows the Amazon AppstoreSDK to enter debug mode.
 
 If you use a release target eg `apk-captive-runtime` then you will always see the "Production mode" warning and won't be able to test.
 :::
 
-:::note AIR Version
+:::note[AIR Version]
 You must be using a recent release of AIR, version 33.1.1.889 or higher. APK's produced in older versions of AIR are always packaged as release builds. You can work around this by using the AndroidStudioProject output if required however we recommend updating the AIR SDK and using the debug target.
 :::
 

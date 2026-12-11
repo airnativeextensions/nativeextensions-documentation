@@ -8,7 +8,7 @@ slug: /message/
 
 # Message
 
-:::caution Deprecated
+:::warning[Deprecated]
 The Message extension has been deprecated.
 
 The [Share](../share) extension has all of this functionality available plus access to other sharing methods (such as via other apps).

@@ -4,7 +4,7 @@ sidebar_label: Ecommerce
 ---
 
 
-:::warning Deprecated
+:::warning[Deprecated]
 Warning: Ecommerce SDK is deprecated. You still can use this functionality however it is suggested to use **Enhanced Ecommerce**.
 ::: 
 

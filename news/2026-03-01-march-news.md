@@ -25,7 +25,7 @@ As always, we recommend updating to the latest versions to ensure compliance, st
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Dialog v9.1.0](https://github.com/distriqt/ANE-Dialog/releases/tag/v9.1.0) - Added native Colour Picker
 - [Adverts v17.0.0](https://github.com/distriqt/ANE-Adverts/releases/tag/v17.0.0) - AdMob v24.9.0 + Consent Sync
 - [Firebase v12.0.0](https://github.com/distriqt/ANE-Firebase/releases/tag/v12.0.0) - SDK v12.9.0 (iOS) / BOM v34.9.0 (Android).

@@ -9,11 +9,11 @@ sidebar_label: Migration v15.4
 
 Version 15.4 implemented Google Play Billing client library v6.2.1.
 
-:::note Android only
+:::note[Android only]
 These changes only apply to Android and Google Play
 :::
 
-:::note apm
+:::note[apm]
 If you are using apm then all these changes will be handled for you. This only applies if you are manually updating your manifest additions.
 :::
 

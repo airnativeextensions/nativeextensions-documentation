@@ -1,7 +1,7 @@
 
 
 
-:::info 
+:::info
 Note: All of the commands below should be run in a terminal / command prompt in the root directory of your application, generally the level above your source directory.
 :::
 

@@ -3,7 +3,7 @@ title: Advanced Facebook Settings
 sidebar_label: Advanced Facebook Settings
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

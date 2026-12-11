@@ -6,7 +6,7 @@ sidebar_label: Testing
 
 ## Users
 
-:::caution Important
+:::warning[Important]
 
 Testers must be registered as a License Tester in the seller's Seller Portal profile. If you do not do this you will experience issues when testing your implementation.
 
@@ -40,7 +40,7 @@ The type of responses from the store is determined by the state of the applicati
 | Production Closed Beta | No charge or Charge (depends on type of tester) | `OPERATION_MODE_PRODUCTION` | Beta Deployed |
 
 
-:::caution
+:::warning
 
 Do not test when the IAP operating mode is `OPERATION_MODE_PRODUCTION` and the app status is **Registering**. 
 IAP functionality is not supported under these conditions.

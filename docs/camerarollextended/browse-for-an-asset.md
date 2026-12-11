@@ -124,7 +124,7 @@ CameraRollExtended.service.permissionlessPicker.browse( options );
 Once the user selects the image you will be able to load it using the `assets` functionality for a period of time after the selection. I.e. don't hold onto a reference to the selected items and expect to be able to load them at a subsequent launch of your application. The browse operation in this process will give you the ability to access it for a reasonable amount of time after the selection. 
 
 
-:::note Variant
+:::note[Variant]
 If the permissionless picker or adding images are the only actions you need from this extension we suggest you use the `permissionless` variant of the extension. This variant removes the additional permissions from the manifest and allows you less scrutiny when going through the app review process.
 
 ```

@@ -144,3 +144,4 @@ function adInspector_closedHandler( event:AdInspectorEvent ):void
 
 :::note
 You will need to have at least called `setup()` on the extension before using the Ad Inspector. Additionally Google recommend initialising the platform (i.e. calling `initialise()`) before using the Ad Inspector.
+:::

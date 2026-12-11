@@ -11,7 +11,7 @@ All the debug information for your iOS application is contained in a `dSYM` file
 
 Firebase Crashlytics automatically processes your debug symbol (`.dSYM`) files to give you deobfuscated, human-readable crash reports. You can no longer manually upload dSYMs through the [console](https://console.firebase.google.com/) and instead have to upload them using a script.
 
-:::caution
+:::warning
 If you don't upload a `dSYM` for each version of your application there will be a warning displayed about missing dSYMs in the console and detailed information for any crashes of that version will not be shown in the console.
 :::
 

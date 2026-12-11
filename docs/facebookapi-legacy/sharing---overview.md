@@ -3,7 +3,7 @@ title: Sharing - Overview
 sidebar_label: Sharing - Overview
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

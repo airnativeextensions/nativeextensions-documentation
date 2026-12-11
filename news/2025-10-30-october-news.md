@@ -20,7 +20,7 @@ These updates continue our commitment to keeping all ANEs stable, modern, and al
 
 Here's a quick overview of our latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [GameServices v11.0.2](https://github.com/distriqt/ANE-GameServices/releases/tag/v11.0.2) - Fixed macOS compatibility issue
 - [InAppBilling v18.0.3](https://github.com/distriqt/ANE-InAppBilling/releases/tag/v18.0.3) - Fixed macOS compatibility issue
 - [Adverts v16.5.0](https://github.com/distriqt/ANE-Adverts/releases/tag/v16.5.0) - Android 15 & iOS 26 compatibility updates

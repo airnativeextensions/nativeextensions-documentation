@@ -24,7 +24,7 @@ The following should be added to your `extensions` node in your application desc
 
 ### Dynamic Frameworks
 
-:::note 
+:::note
 Singular is now based on a static framework so you no longer need to include the `Frameworks` directory in your application and you should remove any legacy versions of the `Singular.framework` from that folder.
 :::
 
@@ -53,7 +53,7 @@ The following additions are for the `InfoAdditions` node of the iPhone section i
 
 The Singular extension requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest.
 
-:::caution
+:::warning
 Ensure you replace:
 -  `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
 :::

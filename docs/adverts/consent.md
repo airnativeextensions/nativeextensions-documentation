@@ -3,7 +3,7 @@ title: Consent
 sidebar_label: Consent
 ---
 
-:::caution
+:::warning
 **AdMob users must migrate to the [User Messaging Platform](user-messaging-platform) to ensure you have access to the latest consent gathering tools. The consent sdk has been removed due to app rejections when it was included.**
 
 Huawei still utilises this consent SDK.

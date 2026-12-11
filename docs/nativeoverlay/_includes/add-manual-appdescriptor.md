@@ -40,7 +40,7 @@ Make sure you set the `requestedDisplayResolution` to `high` to ensure the coord
 
 The NativeOverlay extension requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest.
 
-:::caution
+:::warning
 Ensure you replace:
 -  `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
 :::

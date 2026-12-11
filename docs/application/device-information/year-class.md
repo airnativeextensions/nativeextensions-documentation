@@ -14,7 +14,7 @@ To retrieve this value use the `yearClass` property on the `Device` instance:
 var year:int = Application.service.device.yearClass;
 ```
 
-:::info 
+:::info
 If the extension cannot determine the year of the device `-1` will be returned.
 Generally this indicates that the device is newer than our algorithm allows for, so you can use your top performance level, however you may choose to use other methods to determine it yourself.
 :::

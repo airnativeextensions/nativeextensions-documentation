@@ -17,7 +17,7 @@ We'd also like to take a moment to thank everyone who has migrated to our new pa
 
 Here's everything you need to know.
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [InAppBilling](#inappbilling) v17.1.0 - Major Overhaul for Google Play + Samsung IAP
 - [Adverts](#adverts)  v16.2.0 - AdMob SDK Update + Audio Fix
 - [GoogleIdentity](#googleidentity)  v7.1.1 - Smarter, Seamless Sign-In

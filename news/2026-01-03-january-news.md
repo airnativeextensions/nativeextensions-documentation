@@ -8,7 +8,7 @@ tags: [newsletter, image, nativewebview, agerange, display ]
 ---
 
 
-:::tip Welcome to 2026! 
+:::tip[Welcome to 2026!]
 
 As we step into the new year, I'd like to warmly thank all of my clients and the community for your support throughout 2025. Your continued support makes my contribution to the AIR community possible and I really do hope it is valuable to your applications. I'm incredibly excited about what's ahead in 2026, with new extensions on the horizon and continued improvements across our extensions. 
 
@@ -27,7 +27,7 @@ Happy coding!
 
 Here's a quick overview of the latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Image v7.1.0](https://github.com/distriqt/ANE-Image/releases/tag/v7.1.0) - Screenshot capture improvements
 - [NativeWebView v8.0.2](https://github.com/distriqt/ANE-NativeWebView/releases/tag/v8.0.2) - Disable the iOS input accessory view
 - [AgeRange v0.0.4](https://github.com/airnativeextensions/ANE-AgeRange/releases/tag/v0.0.4) - Further updates to the beta release for new age related SDKs

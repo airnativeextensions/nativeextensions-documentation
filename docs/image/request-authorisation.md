@@ -4,7 +4,7 @@ sidebar_label: Authorisation
 ---
 
 
-:::warning Deprecated
+:::warning[Deprecated]
 This functionality has been deprecated and will be removed in an upcoming release. 
 
 You should migrate to the [CameraRollExtended](/docs/camerarollextended/request-authorisation/) extension for adding images to the Camera Roll.

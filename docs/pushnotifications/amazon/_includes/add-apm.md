@@ -1,7 +1,7 @@
 
 
 
-:::info 
+:::info
 Note: All of the commands below should be run in a terminal / command prompt in the root directory of your application, generally the level above your source directory.
 :::
 
@@ -50,7 +50,7 @@ You can call the following to step through the all the configuration values for 
 apm project config set com.distriqt.PushNotifications
 ```
 
-:::note Build Types
+:::note[Build Types]
 We suggest creating a [build type](https://github.com/airsdk/apm/wiki/Usage-ProjectsAndPackages#build-types) to allow you to easily switch between the production and development configurations. To do this run the following additional commands (assuming you setup the main configuration for production): 
 
 ```

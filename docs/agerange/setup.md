@@ -5,7 +5,7 @@ title: Setup
 
 There are a few things you need to do in your application configuration in order to enable the Age Range functionality. 
 
-:::warning 
+:::warning
 The Declared Age Range (Apple) and Age Signals (Google) API's are still in beta and may produce unexpected results.
 ::: 
 

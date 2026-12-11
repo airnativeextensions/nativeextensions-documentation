@@ -8,7 +8,7 @@ tags: [ airsdk, gdpr, ane, advertising, tips ]
 
 At some point in your application development when you start to store and share data you will need to handle user GDPR settings. 
 
-:::info GDPR
+:::info[GDPR]
 The General Data Protection Regulation (GDPR) is a European Union (EU) regulation that mandates how an organisation should handle personal data. 
 :::
 

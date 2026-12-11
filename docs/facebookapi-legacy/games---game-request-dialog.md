@@ -3,7 +3,7 @@ title: Games - Game Request Dialog
 sidebar_label: Games - Game Request Dialog
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

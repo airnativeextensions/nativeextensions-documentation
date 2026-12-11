@@ -3,7 +3,7 @@ title: Facebook Application
 sidebar_label: Facebook Application
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

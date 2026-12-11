@@ -49,7 +49,7 @@ For certain types it is required to define a whitelist containing possible uniqu
 
 When the SDK is being used (after initialization) only the specified values will be allowed. A maximum of 20 values are allowed for each list.
 
-:::danger Danger
+:::danger[Danger]
 Processing many unique dimension values can be taxing for our servers. A few games with a poor implementation can seriously increase our cost and affect stability. Games will be blocked if they submit too many unique dimension values. We have this configuration requirement to guide users into planning what dimension values can be used.
 :::
 
@@ -117,7 +117,7 @@ And when you need to close the session, you will have to end the current session
 GameAnaylytics.endSession();
 ```
 
-:::warning Caution
+:::warning[Caution]
 By using manual session handling you will be responsible to decide when the session begins and ends, if not setup correctly it will result in inaccurate readings.
 :::
 

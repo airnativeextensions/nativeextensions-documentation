@@ -17,7 +17,7 @@ Key focus:
 - **SDK Maintenance**: Aligned Firebase (BOM v34.19.0) and iOS Firebase (v12.19.1) across the suite.
 - **Memory Optimisations**: Enhanced memory usage on Android when loading rich notification images.
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Notifications v9.0.4](https://github.com/airnativeextensions/ANE-Notifications/releases/tag/v9.0.4) - Added macOS and Linux support, optimised Android image loading, and lock screen visibility settings.
 - [PushNotifications v17.2.0](https://github.com/airnativeextensions/ANE-PushNotifications/releases/tag/v17.2.0) - Introduced Amazon Device Messaging support and aligned Firebase SDK to Android BOM v34.19.0 / iOS v12.19.1.
 - [InAppBilling v18.1.3](https://github.com/airnativeextensions/ANE-InAppBilling/releases/tag/v18.1.3) - Clarified Target SDK documentation to prevent development ambiguities.

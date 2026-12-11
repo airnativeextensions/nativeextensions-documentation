@@ -42,7 +42,7 @@ The system automatically opts in any app linked against the iOS 13.0 or later SD
 <string>Light</string>
 ```
 
-:::note Important
+:::note[Important]
 Supporting Dark Mode is strongly encouraged. Use the `UIUserInterfaceStyle` key to opt out only temporarily while you work on improvements to your app's Dark Mode support.
 :::
 

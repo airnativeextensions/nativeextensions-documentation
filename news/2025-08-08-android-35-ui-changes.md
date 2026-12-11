@@ -90,7 +90,7 @@ this will be interpretted as "always" and your content will be drawn into cutout
 
 As a temporary workaround you can opt-out of this edge-to-edge enforcement in v35.
 
-:::caution
+:::warning
 This option to opt-out will be removed once you update to target v36, so this workaround should only be treated as temporary.
 :::
 

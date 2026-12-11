@@ -4,7 +4,7 @@ sidebar_label: Google Cloud Messaging
 ---
 
 
-:::warning 
+:::warning
 Google has deprecated GCM and it is no longer supported and is advising you use [Firebase Cloud Messaging](../firebase/firebase-cloud-messaging.md) in place of GCM.
 
 We have removed the code from the extension and it will no longer function.

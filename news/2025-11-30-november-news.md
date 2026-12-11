@@ -15,7 +15,7 @@ Welcome to this month’s extension update! We’ve been busy refining existing 
 
 Here's a quick overview of our latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [WebP v4.2.2](https://github.com/distriqt/ANE-WebP/releases/tag/v4.2.2) - WebP library update + macOS and Windows support
 - [AgeRange v0.0.1](https://github.com/airnativeextensions/ANE-AgeRange/releases/tag/v0.0.1) - Beta release for new age related SDKs
 :::

@@ -15,7 +15,7 @@ Great news for all our developers! This month brings critical updates across our
 
 Here's a quick overview of our latest extension updates:
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [Adverts v16.4.0](https://github.com/distriqt/ANE-Adverts/releases/tag/v16.4.0) - Android 15 & iOS 26 compatibility updates
 - [InAppBilling v18.0.0](https://github.com/distriqt/ANE-InAppBilling/releases/tag/v18.0.2) - **Major Update** to Play Billing v8 + macOS compatibility fix
 - [Location v6.1.0](https://github.com/distriqt/ANE-Location/releases/tag/v6.1.0) - **Major Update** with rebuilt Android implementation
@@ -57,7 +57,7 @@ This update also includes an update to the Amazon Appstore integration, bringing
 - feat(amazon): update amazon appstore sdk v3.0.8 
 - feat(macos): correct minimum macos version to 10.13
 
-:::caution
+:::warning
 **Critical change alert**: With Play Billing v8, `getPurchases` and `restorePurchases` now return only active purchases, not historical ones.
 If you require historical transactions you should now track purchase history on your backend and use server APIs for voided/cancelled purchases.
 :::

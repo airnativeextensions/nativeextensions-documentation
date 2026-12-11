@@ -3,7 +3,7 @@ title: Containers
 sidebar_label: Containers
 ---
 
-:::caution
+:::warning
 This documentation is for the legacy SDK and is no longer supported.
 :::
 

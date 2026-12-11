@@ -23,7 +23,7 @@ Additionally we have released several updates and new mediation networks for the
 
 Many of you will have received the following notice from Google over the previous months:
 
-:::info Reminder
+:::info[Reminder]
 Starting on August 2, 2022, all new apps must use Billing Library version 4 or newer. By November 1, 2022, all updates to existing apps must use Billing Library version 4 or newer.
 :::
 
@@ -52,7 +52,7 @@ We have also added several new mediation adapters for the following networks:
 Additionally some minor functionality updates to the IronSource extension included the addition of the `setMetaData` function to help set meta data for mediation networks and other non-specific configuration values.
 
 
-:::info 
+:::info
 Please note this extension is provided for free, so if you do find it useful, please consider [sponsoring](https://github.com/sponsors/marchbold) the developers involved.
 ::: 
 

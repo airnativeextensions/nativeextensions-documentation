@@ -93,7 +93,7 @@ required to fully support all the functionality in this extension:
 
 ![](images/apisconsole-createcredentials.png)
 
-:::info Create Credentials
+:::info[Create Credentials]
 1. iOS:
 	- Create credential / **OAuth client ID** / iOS 
 	- Enter your bundle id: eg: `com.distriqt.test`

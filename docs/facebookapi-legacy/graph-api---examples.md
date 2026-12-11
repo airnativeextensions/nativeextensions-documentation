@@ -3,7 +3,7 @@ title: Graph API - Examples
 sidebar_label: Graph API - Examples
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

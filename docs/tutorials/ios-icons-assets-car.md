@@ -29,7 +29,7 @@ Contents:
 
 ### Method 1: AIR-ImageScripts
 
-:::tip Recommended Approach
+:::tip[Recommended Approach]
 You will need a macOS machine with Xcode and imagemagik for this method, however the files can be transferred afterwards. 
 :::
 
@@ -142,7 +142,7 @@ Firstly you will need to open Xcode and create a new application
 
 ### Method 3: Online tool
 
-:::caution
+:::warning
 We do not recommend this approach as it can cause issues depending on your AIR developer license. This approach can miss resources required by the AIR SDK and cause your application to crash. 
 :::
 

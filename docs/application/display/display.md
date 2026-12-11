@@ -55,7 +55,7 @@ Application.service.display.setDisplayMode( DisplayMode.FULLSCREEN );
 
 ### Layout Modes
 
-:::caution Android 15 (API v35)
+:::warning[Android 15 (API v35)]
 With Android 15 apps are edge-to-edge by default on devices running Android 15 if the app is targeting Android 15 (API level 35). This means that layout modes are ignored and SHORT_EDGES, NEVER, and DEFAULT are interpreted as ALWAYS so that users don't see a black bar caused by the display cutout and appear edge-to-edge.
 :::
 
@@ -191,7 +191,7 @@ Ensure you place this within the `application` tag eg:
 ```
 
 
-:::info iOS
+:::info[iOS]
 If you encounter this on iOS then most likely you are missing the launch storyboard or a "Default.png" matching the resolution of the device.
 :::
 

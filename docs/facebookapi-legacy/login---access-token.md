@@ -3,7 +3,7 @@ title: Login - Access Token
 sidebar_label: Login - Access Token
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

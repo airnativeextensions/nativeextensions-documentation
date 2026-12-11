@@ -36,6 +36,6 @@ OCR.service.recognise( bitmapData, options );
 By default, `language` is set to `eng`.
 
 
-:::note Android
+:::note[Android]
 On Android you can specify a different location for the `tessdata` directory by changing the `OCROptions.dataPath` property to point to an alternative location. However we suggest using the same location as iOS to keep your builds inline. 
 :::

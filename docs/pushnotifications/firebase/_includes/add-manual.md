@@ -115,7 +115,7 @@ The core libraries are available in the following extensions alongside the Googl
 See the [Firebase configuration documentation](https://docs.airnativeextensions.com/docs/firebase/setup/configuration-files/) on how to configure your application.
 
 
-:::caution Note
+:::warning[Note]
 If you wish to use Firebase on iOS you must disable the "Hide ANE-Library-Symbols" option in your packaging settings.
 
 We highly discourage usage of this setting as it can increase the size of your application by not correctly identifying code that is shared between extensions. 

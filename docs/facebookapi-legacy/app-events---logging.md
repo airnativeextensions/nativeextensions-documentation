@@ -3,7 +3,7 @@ title: App Events - Logging
 sidebar_label: App Events - Logging
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

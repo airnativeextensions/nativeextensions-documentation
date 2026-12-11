@@ -3,7 +3,7 @@ title: Login - Facebook Login
 sidebar_label: Login - Facebook Login
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

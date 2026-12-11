@@ -3,7 +3,7 @@ title: Migrating to AndroidX
 sidebar_label: Migrating to AndroidX
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 

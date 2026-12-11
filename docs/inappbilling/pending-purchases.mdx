@@ -127,7 +127,7 @@ function purchases_updatedHandler( event:PurchaseEvent ):void
 }
 ```
 
-:::caution 
+:::warning
 Do not rely on the `PurchaseEvent.PURCHASES_UPDATED` event as part of your flow. 
 This event may not be dispatched if there aren't any pending purchases, or if they are available in the setup success handler.
 :::
@@ -173,7 +173,7 @@ private void PurchasesUpdatedHandler(PurchaseEvent e)
 }
 ```
 
-:::caution 
+:::warning
 Do not rely on the `OnPurchasesUpdated` event as part of your flow. 
 This event may not be dispatched if there aren't any pending purchases, or if they are available in the setup success handler.
 :::

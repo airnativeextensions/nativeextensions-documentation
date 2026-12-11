@@ -3,7 +3,7 @@ title: Graph API - Batch
 sidebar_label: Graph API - Batch
 ---
 
-:::caution
+:::warning
 This is the legacy extension documentation. Find the new documentation [here](../facebookapi/)
 :::
 
