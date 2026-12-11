@@ -3,7 +3,7 @@ module.exports = {
   tagline: "Documentation for distriqt's Native Extensions",
   url: "https://docs.airnativeextensions.com",
   baseUrl: "/",
-  // trailingSlash: true,
+  trailingSlash: true,
   onBrokenLinks: "throw",
   favicon: "img/favicon.ico",
   organizationName: "airnativeextensions", // Usually your GitHub org/user name.
@@ -38,6 +38,7 @@ module.exports = {
       apiKey: "f971c0416d41b295925d2ce7350e386d",
       indexName: "airnativeextensions",
       placeholder: "Search...",
+      // Keep false unless the Algolia Crawler config indexes `docusaurus_tag`
       contextualSearch: false,
       searchParameters: {
         facetFilters: ["language:en"],
