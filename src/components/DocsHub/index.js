@@ -107,13 +107,12 @@ export function DocsFilterPills({
   ariaLabel = 'Filter items by category',
 }) {
   return (
-    <div className={styles.filterBar} role="tablist" aria-label={ariaLabel}>
+    <div className={styles.filterBar} role="group" aria-label={ariaLabel}>
       {categories.map((cat) => (
         <button
           key={cat.id}
           type="button"
-          role="tab"
-          aria-selected={activeCategory === cat.id}
+          aria-pressed={activeCategory === cat.id}
           className={clsx(
             styles.filterPill,
             activeCategory === cat.id && styles.filterPillActive
