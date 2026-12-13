@@ -5,118 +5,288 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './styles.module.css';
-import Head from '@docusaurus/Head';
+
+function BookIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  );
+}
+
+function CompassIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </svg>
+  );
+}
+
+function HelpCircleIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function NewsIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+      <path d="M18 14h-8" />
+      <path d="M15 18h-5" />
+      <path d="M10 6h8v4h-8V6Z" />
+    </svg>
+  );
+}
+
+function CodeIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+    </svg>
+  );
+}
+
+function RefreshIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+      <path d="M16 16h5v5" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
+
+const quickLinks = [
+  {
+    title: 'Extension Guides',
+    description:
+      'Step-by-step installation, manifest setup, and API usage guides for over 60 native extensions.',
+    to: '/docs/',
+    cta: 'Browse docs',
+    icon: <BookIcon />,
+    colorClass: styles.iconBlue,
+  },
+  {
+    title: 'Tutorials',
+    description:
+      'Get started quickly with apm, IDE configuration, iOS/Android signing, and debugging walkthroughs.',
+    to: '/docs/tutorials/',
+    cta: 'Read tutorials',
+    icon: <CompassIcon />,
+    colorClass: styles.iconCyan,
+  },
+  {
+    title: 'FAQs & Troubleshooting',
+    description:
+      'Solutions for common build errors, SDK migration notes, and platform compatibility updates.',
+    to: '/docs/faqs/',
+    cta: 'Explore FAQs',
+    icon: <HelpCircleIcon />,
+    colorClass: styles.iconTeal,
+  },
+  {
+    title: 'News & Releases',
+    description:
+      'Monthly extension update newsletters, new SDK releases, and important platform announcements.',
+    to: '/news/',
+    cta: 'Latest news',
+    icon: <NewsIcon />,
+    colorClass: styles.iconViolet,
+  },
+];
 
 const features = [
   {
     title: 'Simple & Powerful',
-    imageUrl: 'img/icon-devices.png',
-    description: (
-      <>
-        Single cross-platform APIs for iOS, tvOS, Android, Windows and macOS make integration and development fast and painless for developers.
-      </>
-    ),
+    icon: <CodeIcon />,
+    colorClass: styles.iconOrange,
+    description:
+      'Single cross-platform APIs for iOS, tvOS, Android, Windows and macOS make integration and development fast and painless for developers.',
   },
   {
     title: 'Support & Updates',
-    imageUrl: 'img/icon-support.png',
-    description: (
-      <>
-        We continually update our extensions to stay up to date with platform and SDK updates so you can focus on building apps and games without worrying about compatibilty.
-      </>
-    ),
+    icon: <RefreshIcon />,
+    colorClass: styles.iconTeal,
+    description:
+      'We continually update our extensions to stay current with platform and SDK updates so you can focus on building apps and games without worrying about compatibility.',
   },
   {
     title: 'Cost Effective',
-    imageUrl: 'img/icon-heart.png',
-    description: (
-      <>
-        Our extensions are the most cost effective on the market. We don't limit developers with restrictive licenses - no profit shares, no limitations on your apps.
-      </>
-    ),
-  }
+    icon: <ShieldIcon />,
+    colorClass: styles.iconViolet,
+    description:
+      "Our extensions are the most cost effective on the market. We don't limit developers with restrictive licenses — no profit shares, no limitations on your apps.",
+  },
 ];
-
-function Feature({imageUrl, title, description}) {
-  const imgUrl = useBaseUrl(imageUrl);
-  return (
-    <div className={clsx('col col--4', styles.feature)}>
-      {imgUrl && (
-        <div className="text--center">
-          <img className={styles.featureImage} src={imgUrl} alt={title} />
-        </div>
-      )}
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
-  );
-}
 
 function Home() {
   const context = useDocusaurusContext();
-  const {siteConfig = {}} = context;
+  const { siteConfig = {} } = context;
+  const mainSiteUrl =
+    siteConfig.customFields?.mainSiteUrl || 'https://airnativeextensions.com';
+  const aneIcon = useBaseUrl('img/ane-icon-white.png');
+
   return (
     <Layout
-      title={`${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
-        <Head>
-          <script src="https://kit.fontawesome.com/61428cba37.js" crossorigin="anonymous"></script>
-        </Head>
-      <header className={clsx('hero hero--primary', styles.heroBanner)}>
-        <div className="container">
-          <img className='ane__logo' src="img/ane-icon-white.png"  />
-          <h1 className="hero__title">Native Extensions</h1>
-          <p className="hero__subtitle">Create world class applications quickly and confidently with Native Extensions for Adobe AIR, Unity and Haxe.</p>
-          
-          <div className={styles.buttons}>
+      title={siteConfig.title}
+      description="Documentation, tutorials, and API references for distriqt's Native Extensions for Adobe AIR, Unity, and Haxe."
+    >
+      {/* Hero Banner */}
+      <header className={styles.heroBanner}>
+        <div className={styles.heroInner}>
+          <div className={styles.heroBadge}>
+            <img src={aneIcon} alt="" />
+            <span>Developer Documentation</span>
+          </div>
+          <h1 className={styles.heroTitle}>
+            Build with AIR Native Extensions
+          </h1>
+          <p className={styles.heroSubtitle}>
+            Create world-class applications quickly and confidently with
+            detailed integration guides, tutorials, and API references for Adobe
+            AIR, Unity, and Haxe.
+          </p>
+          <div className={styles.heroButtons}>
+            <Link className={styles.heroPrimaryBtn} to={useBaseUrl('docs/')}>
+              <span>Browse Documentation</span>
+              <ArrowRightIcon />
+            </Link>
             <Link
-              className={clsx(
-                'button button--secondary button--lg',
-                styles.getStarted,
-                )}
-              to={useBaseUrl('docs/')}>
-              <i class="fa fa-file-alt"></i>&nbsp;&nbsp; Documentation
+              className={styles.heroSecondaryBtn}
+              to={useBaseUrl('docs/tutorials/')}
+            >
+              <span>Getting Started Tutorials</span>
             </Link>
           </div>
-
-          <br/>
-          <p>This site contains the best source of documentation for the extensions, including detailed guides on adding the extensions, 
-            tutorials on getting started, and API documentation on the usage of the extensions in your applications.</p>
-
         </div>
+        <svg
+          className={styles.heroWedge}
+          preserveAspectRatio="none"
+          viewBox="0 0 1921 273"
+          aria-hidden="true"
+        >
+          <polygon points="0,273 1921,273 1921,0" />
+        </svg>
       </header>
-      <div className={clsx('hero ', styles.heroBanner)}>
-        <div className="container">
-          <h2>Looking for our extensions?</h2>
-          <p>Our extensions are provided through a variety of sources all of which are linked through our main site. With over 60 extensions available, we are the largest provider of native extensions for AIR developers and one of the only providers of Universal Extensions.</p>
-          <p>Our mobile solutions allow developers to fast-forward development and focus on building great games and apps.</p>
-          <div className={styles.buttons}>
-            <Link
-              className={clsx(
-                'button button--primary button--outline',
-                styles.getStarted,
-                )}
-              to="https://airnativeextensions.com">
-              <img className="ane__logo" src="img/ane-icon-black.png" /> Get the extensions
-            </Link>
-          </div>
-          {/* <div className={styles.company}>
-            <a href="https://distriqt.com"><img src="img/logo.png"/></a>
-          </div> */}
-        </div>
-      </div>
+
       <main>
-        {features && features.length > 0 && (
-          <section className={styles.features}>
-            <div className="container">
-              <div className="row">
-                {features.map((props, idx) => (
-                  <Feature key={idx} {...props} />
-                ))}
-              </div>
+        {/* Quick Start Documentation Hub */}
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionEyebrow}>Documentation Hub</span>
+              <h2 className={styles.sectionTitle}>
+                Everything you need to integrate faster
+              </h2>
+              <p className={styles.sectionLead}>
+                Jump directly into extension setup guides, apm workflows,
+                troubleshooting FAQs, or the latest release announcements.
+              </p>
             </div>
-          </section>
-        )}
+            <div className={styles.quickGrid}>
+              {quickLinks.map((item) => (
+                <Link key={item.title} to={item.to} className={styles.quickCard}>
+                  <span className={clsx(styles.iconBadge, item.colorClass)}>
+                    {item.icon}
+                  </span>
+                  <h3 className={styles.quickCardTitle}>{item.title}</h3>
+                  <p className={styles.quickCardDesc}>{item.description}</p>
+                  <span className={styles.quickCardCta}>
+                    {item.cta}
+                    <ArrowRightIcon />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Signature Angled Divider */}
+        <div className={styles.angledDivider} aria-hidden="true">
+          <div className={styles.angledLinePrimary} />
+          <div className={styles.angledLineLight} />
+        </div>
+
+        {/* Why Developers Choose distriqt Extensions */}
+        <section className={clsx(styles.section, styles.sectionTint)}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionEyebrow}>Seamless Integration</span>
+              <h2 className={styles.sectionTitle}>
+                Why developers choose distriqt extensions
+              </h2>
+              <p className={styles.sectionLead}>
+                With over 60 extensions available, our mobile and desktop
+                solutions let you fast-forward development and focus on building
+                great games and apps.
+              </p>
+            </div>
+            <div className={styles.featuresGrid}>
+              {features.map((item) => (
+                <div key={item.title} className={styles.featureCard}>
+                  <span className={clsx(styles.iconBadge, item.colorClass)}>
+                    {item.icon}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Store CTA Band */}
+        <section className={styles.ctaBand}>
+          <div className={styles.container}>
+            <h2 className={styles.ctaTitle}>Looking for our extensions?</h2>
+            <p className={styles.ctaText}>
+              Explore our complete catalog of over 60 native extensions and
+              packages—including the Master Collection—on airnativeextensions.com.
+            </p>
+            <div className={styles.heroButtons}>
+              <a
+                className={styles.heroPrimaryBtn}
+                href={`${mainSiteUrl}/extensions`}
+              >
+                <span>Browse All Extensions</span>
+                <ArrowRightIcon />
+              </a>
+              <a
+                className={styles.heroSecondaryBtn}
+                href={`${mainSiteUrl}/package`}
+              >
+                <span>View Packages</span>
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
     </Layout>
   );
