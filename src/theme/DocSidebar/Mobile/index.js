@@ -35,26 +35,25 @@ const DocSidebarMobileSecondaryMenu = ({ sidebar, path }) => {
           isFiltering={isFiltering}
         />
       )}
-      {showExtensionFilter && isFiltering && matchCount === 0 ? (
+      <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
+        <DocSidebarItems
+          key={isFiltering ? 'filtering' : 'default'}
+          items={items}
+          activePath={path}
+          onItemClick={(item) => {
+            // Mobile sidebar should only be closed if the category has a link
+            if (item.type === 'category' && item.href) {
+              mobileSidebar.toggle();
+            }
+            if (item.type === 'link') {
+              mobileSidebar.toggle();
+            }
+          }}
+          level={1}
+        />
+      </ul>
+      {showExtensionFilter && isFiltering && matchCount === 0 && (
         <SidebarExtensionEmptyState query={filterQuery} onClear={() => setFilterQuery('')} />
-      ) : (
-        <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
-          <DocSidebarItems
-            key={isFiltering ? 'filtering' : 'default'}
-            items={items}
-            activePath={path}
-            onItemClick={(item) => {
-              // Mobile sidebar should only be closed if the category has a link
-              if (item.type === 'category' && item.href) {
-                mobileSidebar.toggle();
-              }
-              if (item.type === 'link') {
-                mobileSidebar.toggle();
-              }
-            }}
-            level={1}
-          />
-        </ul>
       )}
     </>
   );

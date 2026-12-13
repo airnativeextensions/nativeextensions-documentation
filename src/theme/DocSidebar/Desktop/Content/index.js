@@ -62,17 +62,16 @@ export default function DocSidebarDesktopContent({ path, sidebar, className }) {
           isFiltering={isFiltering}
         />
       )}
-      {showExtensionFilter && isFiltering && matchCount === 0 ? (
+      <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
+        <DocSidebarItems
+          key={isFiltering ? 'filtering' : 'default'}
+          items={items}
+          activePath={path}
+          level={1}
+        />
+      </ul>
+      {showExtensionFilter && isFiltering && matchCount === 0 && (
         <SidebarExtensionEmptyState query={filterQuery} onClear={() => setFilterQuery('')} />
-      ) : (
-        <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
-          <DocSidebarItems
-            key={isFiltering ? 'filtering' : 'default'}
-            items={items}
-            activePath={path}
-            level={1}
-          />
-        </ul>
       )}
     </nav>
   );
