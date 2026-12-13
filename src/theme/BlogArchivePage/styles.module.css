@@ -237,18 +237,24 @@
 }
 
 .pillActive {
-  background-color: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
+  background-color: var(--ane-primary-dark);
+  border-color: var(--ane-primary-dark);
   color: #FFFFFF;
 }
 
 .pillActive:hover {
+  background-color: var(--ane-primary-darker);
+  border-color: var(--ane-primary-darker);
   color: #FFFFFF;
 }
 
 .pillCount {
   font-size: 0.72rem;
-  opacity: 0.78;
+  opacity: 0.85;
+}
+
+.pillActive .pillCount {
+  opacity: 0.92;
 }
 
 .toggleTagsBtn {

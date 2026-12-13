@@ -81,7 +81,7 @@
 }
 
 .archiveLink:hover {
-  background-color: var(--ifm-color-primary);
+  background-color: var(--ane-primary-dark);
   color: #FFFFFF;
   text-decoration: none;
 }
