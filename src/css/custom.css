@@ -499,7 +499,7 @@ pre code {
 /* Tables */
 table {
   border-radius: 10px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 table thead tr {
