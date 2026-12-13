@@ -40,6 +40,7 @@ const DocSidebarMobileSecondaryMenu = ({ sidebar, path }) => {
       ) : (
         <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
           <DocSidebarItems
+            key={isFiltering ? 'filtering' : 'default'}
             items={items}
             activePath={path}
             onItemClick={(item) => {

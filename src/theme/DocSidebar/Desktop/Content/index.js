@@ -66,7 +66,12 @@ export default function DocSidebarDesktopContent({ path, sidebar, className }) {
         <SidebarExtensionEmptyState query={filterQuery} onClear={() => setFilterQuery('')} />
       ) : (
         <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
-          <DocSidebarItems items={items} activePath={path} level={1} />
+          <DocSidebarItems
+            key={isFiltering ? 'filtering' : 'default'}
+            items={items}
+            activePath={path}
+            level={1}
+          />
         </ul>
       )}
     </nav>
