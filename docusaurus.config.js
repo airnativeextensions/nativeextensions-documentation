@@ -155,8 +155,8 @@ module.exports = {
         blog: {
           blogDescription: "distriqt // Native Extension News",
           showReadingTime: true,
-          blogSidebarTitle: "Latest News",
-          blogSidebarCount: 10,
+          blogSidebarTitle: "All News",
+          blogSidebarCount: "ALL",
           routeBasePath: "news",
           path: "./news",
           feedOptions: {
