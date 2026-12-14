@@ -202,6 +202,37 @@ input:focus-visible {
   align-items: center;
   gap: 10px;
   margin-inline-end: 1.5rem;
+  min-width: 0;
+}
+
+.ane-brand-title--short {
+  display: none;
+}
+
+.ane-brand-title--full {
+  display: inline;
+}
+
+@media screen and (max-width: 599px) {
+  .navbar__brand {
+    margin-inline-end: 0.5rem;
+    flex-shrink: 1;
+  }
+
+  .navbar__title {
+    font-size: 0.875rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ane-brand-title--short {
+    display: inline;
+  }
+
+  .ane-brand-title--full {
+    display: none;
+  }
 }
 
 .navbar__logo {
