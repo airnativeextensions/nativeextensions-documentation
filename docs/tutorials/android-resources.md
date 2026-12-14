@@ -10,6 +10,8 @@ Sometimes you will need to include resources with your AIR application either to
 AIR in the past has not had a direct method for including these resources and instead you have had to build a native extension to package these resources with your application.
 
 However, with AIR 33.1.1.406, Harman has now introduced several options to simply include resources with your application.
+
+More information on this new process can be found on the [AIRSDK.dev site](https://airsdk.dev/docs/tutorials/platform/android/custom-resources).
 :::
 
 

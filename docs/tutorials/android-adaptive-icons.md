@@ -69,10 +69,44 @@ Additionally if you want to enable "round" icons you need to add the `android:ro
 
 Adaptive icons use a foreground image and a background image or colour to create the icon.
 
-The foreground image can contain transparency but the background image should not. 
+The foreground image can contain transparency, whereas the background image should be opaque and fill the entire canvas edge-to-edge.
 
+### Method 1: AIR-ImageScripts
 
-The simplest way to create the resources is to open up a new project in Android Studio and launch the image asset tool.
+:::tip[Recommended Approach]
+Running the script locally requires a macOS machine with Xcode and ImageMagick 7+, though the generated files can be transferred afterwards. If you develop on Windows or Linux, or want to automate icon generation in CI, see [Generating Icons using GitHub Actions](/docs/tutorials/generating-icons-using-github-actions/).
+:::
+
+The quickest way to generate your Android adaptive icons (alongside your iOS `Assets.car`, launch storyboard, and classic AIR icons) is with the `generateIcons` script from the [AIR-ImageScripts repository](https://github.com/distriqt/AIR-ImageScripts).
+
+Place your high-resolution (`1024x1024`) source layers in a directory (for example `resources/icons-src/`):
+
+- `icon-foreground.png`: a transparent foreground icon with no background. Author at full visible framing; the script automatically applies the required 18dp Android adaptive outer margin (keep key artwork inside the central circular safe zone, roughly an 8-10% inset).
+- `icon-background.png`: a filled edge-to-edge opaque background image (generally a solid colour) that covers the full 108dp layer canvas.
+- `icon-monochrome.png` (optional): a single-colour transparent icon used for Android themed icons. The 18dp adaptive margin is also applied automatically.
+
+Run `generateIcons` pointing at your source and output directories:
+
+```bash
+generateIcons -s resources/icons-src -o src
+```
+
+Alternatively, open a terminal in your source image directory and run the latest release directly with `curl`:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://github.com/distriqt/AIR-ImageScripts/releases/latest/download/generateIcons)"
+```
+
+Once complete, the output directory (`out` by default, or the directory specified with `-o`) contains a `res` folder populated with:
+
+- `mipmap-anydpi-v26/`: adaptive `icon.xml` and `icon_round.xml` definitions (including the monochrome layer)
+- `mipmap-mdpi/` through `mipmap-xxxhdpi/`: density-bucket foreground, background, monochrome, legacy (`icon.png`), and round (`icon_round.png`) icons
+
+For full dependency installation and CLI options, see [AIR-ImageScripts](ios-icons-assets-car.md#method-1-air-imagescripts). You can then package the generated `res` directory as described in the [Packaging](#packaging) section below.
+
+### Method 2: Using Android Studio
+
+If you prefer to create the Android resources manually, you can open a new project in Android Studio and launch the Image Asset tool.
 
 - Launch Android Studio;
 - Create a new project with an empty activity and fill in some dummy information for the project;

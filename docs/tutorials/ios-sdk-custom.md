@@ -64,13 +64,24 @@ The unofficial method involves downloading one of the zips we have packaged of t
 
 ## Add to your Project
 
-Adding the SDK to your project again depends on your development tool so we will go through each individually below.
+The recommended approach is to configure the iOS SDK globally via the **AIR SDK Manager**, which applies the setting across all AIR SDK installations and IDEs. Alternatively, you can configure it per project in your IDE or pass `-platformsdk` directly on the command line.
 
->
-> Note: If you’re on windows you’ll need to copy the SDK directory completely to your windows machine and use that path in the following.
->
+:::note
+If you are packaging on Windows, copy the iOS SDK directory to your Windows machine and point to that local path in the steps below.
+:::
 
+### AIR SDK Manager
 
+:::tip[Recommended Approach]
+Configuring the iOS SDK in the [AIR SDK Manager](https://airsdk.harman.com/download) saves the setting to `~/.airsdk/adt.cfg`, so it is applied automatically to all AIR SDKs without needing per-IDE configuration.
+:::
+
+1. Open the **AIR SDK Manager**.
+2. Select the **Configuration** tab on the left.
+3. Under **iOS**, set the **iOS Platform SDK** field to your iOS SDK directory (use **Locate** on macOS to detect Xcode's installed SDK automatically, or **Browse** to select it manually, e.g. `/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk`).
+4. Click **APPLY** to save the configuration.
+
+![](images/air-sdk-manager-config.png)
 
 
 ### IntelliJ
