@@ -40,6 +40,7 @@ jobs:
         env:
           USE_SSH: true
           GIT_USER: git
+          MAIN_SITE_URL: ${{ vars.MAIN_SITE_URL }}
         run: |
           git config --global user.email "actions@github.com"
           git config --global user.name "gh-actions"

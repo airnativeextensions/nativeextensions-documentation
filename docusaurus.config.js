@@ -1,28 +1,10 @@
-const fs = require("fs");
-const path = require("path");
 const { themes: prismThemes } = require("prism-react-renderer");
 
-// Load local env overrides in development (.env.development.local, .env.local)
-if (process.env.NODE_ENV === "development") {
-  for (const envFile of [".env.development.local", ".env.local"]) {
-    const filePath = path.join(__dirname, envFile);
-    if (fs.existsSync(filePath)) {
-      for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
-        const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-        if (match && !process.env[match[1]]) {
-          process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, "");
-        }
-      }
-    }
-  }
-}
-
-const rawMainSiteUrl =
-  process.env.MAIN_SITE_URL ||
-  (process.env.NODE_ENV === "development"
-    ? "http://localhost:3000"
-    : "https://airnativeextensions.com");
-const mainSiteUrl = rawMainSiteUrl.replace(/\/+$/, "");
+const configuredMainSiteUrl = (process.env.MAIN_SITE_URL || "")
+  .trim()
+  .replace(/\/+$/, "");
+const mainSiteUrl = configuredMainSiteUrl || "https://airnativeextensions.com";
+const logoHref = configuredMainSiteUrl || "/";
 
 module.exports = {
   title: "AIR Native Extensions",
@@ -36,6 +18,7 @@ module.exports = {
   projectName: "nativeextensions-documentation", // Usually your repo name.
   customFields: {
     mainSiteUrl,
+    logoHref,
   },
   headTags: [
     {
@@ -94,7 +77,7 @@ module.exports = {
         alt: "AIR Native Extensions",
         src: "img/ane-icon-white.png",
         srcDark: "img/ane-icon-white.png",
-        href: mainSiteUrl,
+        href: logoHref,
         target: "_self",
       },
       items: [
