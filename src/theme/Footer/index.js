@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { openCookiePreferences } from '@site/src/components/AnalyticsConsent';
 import styles from './styles.module.css';
 
 function HeartIcon() {
@@ -23,6 +24,10 @@ export default function Footer() {
   const mainSiteUrl =
     siteConfig.customFields?.mainSiteUrl || 'https://airnativeextensions.com';
   const brandHref = siteConfig.customFields?.logoHref || '/';
+  const hasAnalytics = Boolean(
+    typeof siteConfig.customFields?.gaMeasurementId === 'string' &&
+      siteConfig.customFields.gaMeasurementId.trim()
+  );
   const aneLogo = useBaseUrl('img/ane-icon-white.png');
   const distriqtLogo = useBaseUrl('img/logo-distriqt.png');
   const year = new Date().getFullYear();
@@ -177,6 +182,15 @@ export default function Footer() {
             <a href={`${mainSiteUrl}/privacy`}>Privacy</a>
             <a href={`${mainSiteUrl}/license`}>License</a>
             <a href={`${mainSiteUrl}/terms`}>Terms</a>
+            {hasAnalytics && (
+              <button
+                type="button"
+                className={styles.bottomLinkButton}
+                onClick={openCookiePreferences}
+              >
+                Cookie preferences
+              </button>
+            )}
           </div>
         </div>
       </div>
