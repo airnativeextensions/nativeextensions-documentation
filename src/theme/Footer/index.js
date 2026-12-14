@@ -22,6 +22,7 @@ export default function Footer() {
   const { siteConfig } = useDocusaurusContext();
   const mainSiteUrl =
     siteConfig.customFields?.mainSiteUrl || 'https://airnativeextensions.com';
+  const brandHref = siteConfig.customFields?.logoHref || '/';
   const aneLogo = useBaseUrl('img/ane-icon-white.png');
   const distriqtLogo = useBaseUrl('img/logo-distriqt.png');
   const year = new Date().getFullYear();
@@ -32,12 +33,12 @@ export default function Footer() {
         <div className={styles.grid}>
           {/* Brand Column */}
           <div className={styles.brandCol}>
-            <a href={mainSiteUrl} className={styles.brandHeader}>
+            <Link to={brandHref} className={styles.brandHeader}>
               <span className={styles.brandBadge}>
                 <img src={aneLogo} alt="AIR Native Extensions" />
               </span>
               <span className={styles.brandName}>AIR Native Extensions</span>
-            </a>
+            </Link>
             <p className={styles.tagline}>
               The widest range of quality native extensions for Adobe AIR, Unity,
               and Haxe developers.
