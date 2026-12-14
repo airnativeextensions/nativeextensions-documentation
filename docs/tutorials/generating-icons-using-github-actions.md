@@ -447,7 +447,7 @@ Temporary build files are created in the system temp directory and removed on ex
 - **`This action requires macOS with full Xcode installed`**: Ensure your job uses `runs-on: macos-latest` (or a specific macOS runner image such as `macos-15`). Linux and Windows runners cannot run `actool`.
 - **`Source and output directories must not overlap`**: Keep `source-dir` and `output-dir` separate (such as `resources/icons-src` and `src`) so source artwork is not mixed with packaged outputs.
 - **Custom Android resources in `src/res/`**: The action only overwrites generated files under `src/res/mipmap-*/` and replaces `src/LaunchScreen.storyboardc/`. Custom files such as `src/res/values/strings.xml` or `src/res/drawable/` are left untouched.
-- **Version pinning**: `@v2` automatically receives compatible `v2.x` updates. For strict reproducibility, pin to a specific release tag (such as `distriqt/AIR-ImageScripts@v2.2`) or commit SHA.
+- **Version pinning**: `@v2` automatically receives compatible `v2.x` updates. For strict reproducibility, pin to a specific release tag (such as `distriqt/AIR-ImageScripts@v2.3`) or commit SHA.
 
 ---
 

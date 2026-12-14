@@ -230,7 +230,7 @@ Prior to `<resdir>` support, you had to edit the AIR SDK's internal `styles.xml`
 </resources>
 ```
 
-and place `splash_background.xml` and `colors.xml` directly inside `AIRSDK/lib/android/lib/resources/app_entry/res/`. To revert those changes, restore `styles.xml` to its default:
+and place `splash_background.xml` in `AIRSDK/lib/android/lib/resources/app_entry/res/drawable/` and `colors.xml` in `AIRSDK/lib/android/lib/resources/app_entry/res/values/`. To revert those changes, restore `styles.xml` to its default:
 
 ```xml
 <resources>
