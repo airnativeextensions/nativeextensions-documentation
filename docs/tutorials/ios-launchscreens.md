@@ -2,13 +2,9 @@
 title: Launchscreen
 ---
 
-From iOS 13 Apple now requires a new process of adding launch / splash screens to your application, you can no longer simply package the "default.png" images in your application you have done with previous versions of iOS and AIR. 
+From iOS 13, Apple requires a launch screen storyboard for all iOS App Store submissions. You can no longer rely on legacy `Default.png` launch images.
 
->
-> Note: Apple will soon enforce launch screens with the iOS 13 requirement so this will be a prerequisite for publishing in the AppStore
->
-
-This guide shows how to create the launch storyboard directly in Xcode.
+This guide shows how to create a launch storyboard using our automated scripts or directly in Xcode.
 
 Contents:
 
@@ -23,11 +19,12 @@ Contents:
 ## Method 1
 
 :::tip[Recommended Approach]
+Use the `AIR-ImageScripts` generator (locally on macOS or via GitHub Actions) to build your `Assets.car` and `LaunchScreen.storyboardc` automatically without configuring Xcode manually.
 :::
 
-This simple method uses a script we have written that builds upon a prebuilt storyboard to show an image from your `Assets.car` and fill the screen keeping the aspect ratio (your image may be cropped on some devices depending on the resolution and the image). 
+This method uses our script and a prebuilt storyboard that displays a launch image from your `Assets.car` scaled to fill the screen while maintaining its aspect ratio (your image may be cropped on some devices depending on its resolution and aspect ratio).
 
-We have included these instructions as part of the [Icons, Launch Storyboards and the Assets Catalog](ios-icons-assets-car.md#method-1-air-imagescripts) guide.
+We have included these instructions as part of the [Icons, Launch Storyboards and the Assets Catalog](ios-icons-assets-car.md#method-1-air-imagescripts) guide. If you develop on Windows or Linux, or want to automate asset generation in CI, see [Generating Icons using GitHub Actions](/docs/tutorials/generating-icons-using-github-actions/).
 
 
 ## Method 2 
@@ -38,11 +35,11 @@ This method uses Xcode directly.
 You will need a macOS machine with Xcode for this method to generate the `Assets.car` file
 :::
 
-As this process is tightly integrated with generating the `Assets.car` (asset catalog) containing your application icons, we will go through adding the icons first.
+As this process is tightly integrated with generating the `Assets.car` (asset catalogue) containing your application icons, we will go through adding the icons first.
 
 Firstly you will need to open Xcode and create a new application
 
-- Start a new project and select the "Single View App" under the iOS section (or tvOS section if you are creating this file for a tvOS application).
+- Start a new project and select **App** under the iOS section (or tvOS section if you are creating this file for a tvOS application), and set **Interface** to **Storyboard**. (In older versions of Xcode, this template was called **Single View App**.)
 
 ![](images/ios-assets-car-xcode-1.png)
 
@@ -65,22 +62,29 @@ Firstly you will need to open Xcode and create a new application
 ![](images/ios-assets-car-xcode-5.png)
 
 
+- Include the required AIR SDK splash assets by dragging the `air_splash.imageset` folder from `AIRSDK/lib/aot/res` into the `Assets.xcassets` panel in Xcode, beneath `AppIcon`.
+
+:::note[Earlier AIR SDKs]
+If you are using an AIR SDK version prior to 51.5, drag and drop `splash_landscape.imageset` and `splash_portrait.imageset` from `AIRSDK/lib/aot/res` into the Xcode Assets panel instead.
+:::
+
+
 Now you have added the application icons we move onto adding the launch storyboard. For this we have included 2 guides:
 
-- A fullscreen image, which scales to fill the screen;
-- A centered image (such as the application icon);
+- A full-screen image, which scales to fill the screen;
+- A centred image (such as the application icon);
 
 
 
 
 ### Centered Icon 
 
-Firstly we need to add the image resource to your asset catalog. 
+Firstly we need to add the image resource to your asset catalogue. 
 
 - In the left hand panel select the `Assets.xcassets` file 
 - Right click below the `AppIcon` and select *New Image Set*: 
 
-![](images/ios-launchscreens-centered-icon-1.png) |
+![](images/ios-launchscreens-centered-icon-1.png)
 
 - Name the image set something like `LaunchIcon`
 - Populate the set with your image, here we have just used the distriqt app icon: 
@@ -109,45 +113,35 @@ Firstly we need to add the image resource to your asset catalog.
 ![](images/ios-launchscreens-centered-icon-6.png)
 
 
-- Lastly, we need to add some *constraints* to align the image to the center. Select the constraints icon in the bottom right of the main view and select "Horizontally in Container", "Vertically in Container", then click "Add Constraints" to add these constraints.
+- Lastly, we need to add some *constraints* to align the image to the centre. Select the constraints icon in the bottom right of the main view and select "Horizontally in Container", "Vertically in Container", then click "Add Constraints" to add these constraints.
 
 ![](images/ios-launchscreens-centered-icon-7.png)
 
-
-
-
-
-
-
 ### Full Screen Image
 
-Reference:
+To display a full-screen background image instead of a centred icon:
 
-https://medium.com/flawless-app-stories/change-splash-screen-in-ios-app-for-dummies-the-better-way-e385327219e
-
-
-
-
-
+- Add your launch image as a new Image Set in `Assets.xcassets` (as in the steps above, for example `LaunchImage`).
+- Open `LaunchScreen.storyboard` and add an **Image View** to the main view.
+- In the **Attributes Inspector**, set **Image** to your `LaunchImage` image set and set **Content Mode** to **Aspect Fill**.
+- Open the **Add New Constraints** menu in the bottom right, uncheck **Constrain to margins**, set top, bottom, leading, and trailing constraints to `0` against the superview, and click **Add 4 Constraints**.
 
 ### Build
 
-- Build the project ( Product -> Build).
-- Right-click on your ‘.app’ -> Show in finder.
-- Right click on your ‘.app’ -> Show package contents.
+- Build the project (Product -> Build).
+- Right-click on your `.app` -> Show in Finder.
+- Right-click on your `.app` -> Show Package Contents.
 - Locate the following:
   - `Assets.car`
   - `LaunchScreen.storyboardc`
 
->
-> `LaunchScreen.storyboardc` is a directory but will appear as a "file" (package) on macOS
->
-
-
+:::note
+`LaunchScreen.storyboardc` is a directory, though it appears as a package file on macOS.
+:::
 
 ## Adding to AIR
 
-Once you have completed your storyboard and added the application icons you can add these to your AIR applicaiton.
+Once you have completed your storyboard and added the application icons you can add these to your AIR application.
 
 - Copy `Assets.car` and `LaunchScreen.storyboardc` and package with AIR application at the root level of your application.
 

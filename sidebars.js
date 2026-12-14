@@ -134,6 +134,11 @@ const sidebars = {
       ],
     },
     {
+      "CI & Automation": [
+        "tutorials/generating-icons-using-github-actions",
+      ],
+    },
+    {
       Debugging: [
         "tutorials/device-logs",
         "tutorials/android-device-debugging",

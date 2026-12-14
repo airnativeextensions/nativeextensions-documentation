@@ -22,6 +22,7 @@ import {
 const CATEGORIES = [
   { id: 'all', label: 'All Tutorials' },
   { id: 'getting-started', label: 'Getting Started' },
+  { id: 'ci', label: 'CI & Automation' },
   { id: 'ios', label: 'iOS' },
   { id: 'android', label: 'Android' },
   { id: 'debugging', label: 'Debugging' },
@@ -48,6 +49,16 @@ const TUTORIALS = [
     to: '/docs/tutorials/getting-started/',
     description:
       'Overview of how ANEs work and step-by-step setup guides for IntelliJ, Animate, Flash Builder, and FlashDevelop.',
+  },
+  {
+    title: 'Generating Icons with GitHub Actions',
+    category: 'ci',
+    tag: 'CI / Icons',
+    tone: 'teal',
+    icon: <LayersIcon />,
+    to: '/docs/tutorials/generating-icons-using-github-actions/',
+    description:
+      'Automate iOS Assets.car, LaunchScreen, classic AIR icons, and Android adaptive icons using distriqt/AIR-ImageScripts on GitHub Actions.',
   },
   {
     title: 'Viewing Device Logs',
@@ -226,6 +237,7 @@ export default function TutorialsHome() {
         pills={[
           'Getting Started',
           'IDE Guides',
+          'CI & Automation',
           'iOS',
           'Android',
           'Debugging',
