@@ -5,6 +5,7 @@ const configuredMainSiteUrl = (process.env.MAIN_SITE_URL || "")
   .replace(/\/+$/, "");
 const mainSiteUrl = configuredMainSiteUrl || "https://airnativeextensions.com";
 const logoHref = configuredMainSiteUrl || "/";
+const gaMeasurementId = (process.env.GA_MEASUREMENT_ID || "").trim();
 
 module.exports = {
   title: "AIR Native Extensions",
@@ -19,6 +20,7 @@ module.exports = {
   customFields: {
     mainSiteUrl,
     logoHref,
+    gaMeasurementId,
   },
   headTags: [
     {
