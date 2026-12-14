@@ -1,10 +1,36 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import { useLocation } from "@docusaurus/router";
 import styles from "./styles.module.css";
 
 const CONSENT_STORAGE_KEY = "ga-consent";
 const GTAG_SCRIPT_ID = "ane-ga4-gtag-script";
+export const OPEN_COOKIE_PREFERENCES_EVENT = "ane:open-cookie-preferences";
+
+const DENIED_CONSENT = {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+  personalization_storage: "denied",
+  functionality_storage: "denied",
+  security_storage: "granted",
+};
+
+const GRANTED_CONSENT = {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "granted",
+  personalization_storage: "denied",
+  functionality_storage: "granted",
+  security_storage: "granted",
+};
+
+export function openCookiePreferences() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(OPEN_COOKIE_PREFERENCES_EVENT));
+  }
+}
 
 function readStoredConsent() {
   try {
@@ -26,11 +52,12 @@ function writeStoredConsent(value) {
   }
 }
 
-function ensureGtagInitialized(gaMeasurementId) {
+function enableGtag(gaMeasurementId) {
   if (typeof window === "undefined") {
     return;
   }
 
+  window[`ga-disable-${gaMeasurementId}`] = false;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
     window.gtag = function gtag() {
@@ -38,52 +65,49 @@ function ensureGtagInitialized(gaMeasurementId) {
     };
   }
 
-  if (window.__aneGaInitializedId === gaMeasurementId) {
+  const alreadyInitialized = window.__aneGaInitializedId === gaMeasurementId;
+  if (!alreadyInitialized) {
+    window.gtag("consent", "default", DENIED_CONSENT);
+    window.gtag("consent", "update", GRANTED_CONSENT);
+    window.gtag("js", new Date());
+    // Rely on GA4 default config + Enhanced Measurement for initial and SPA
+    // browser-history page views so navigation events are not duplicated.
+    window.gtag("config", gaMeasurementId, {
+      anonymize_ip: true,
+    });
+
+    if (!document.getElementById(GTAG_SCRIPT_ID)) {
+      const script = document.createElement("script");
+      script.id = GTAG_SCRIPT_ID;
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+        gaMeasurementId
+      )}`;
+      document.head.appendChild(script);
+    }
+
+    window.__aneGaInitializedId = gaMeasurementId;
+  } else {
+    window.gtag("consent", "update", GRANTED_CONSENT);
+    window.gtag("config", gaMeasurementId, {
+      anonymize_ip: true,
+    });
+  }
+}
+
+function disableGtag(gaMeasurementId) {
+  if (typeof window === "undefined") {
     return;
   }
 
-  window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    personalization_storage: "denied",
-    functionality_storage: "denied",
-    security_storage: "granted",
-  });
-
-  window.gtag("consent", "update", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "granted",
-    personalization_storage: "denied",
-    functionality_storage: "granted",
-    security_storage: "granted",
-  });
-
-  window.gtag("js", new Date());
-  window.gtag("config", gaMeasurementId, {
-    anonymize_ip: true,
-    send_page_view: false,
-  });
-
-  if (!document.getElementById(GTAG_SCRIPT_ID)) {
-    const script = document.createElement("script");
-    script.id = GTAG_SCRIPT_ID;
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-      gaMeasurementId
-    )}`;
-    document.head.appendChild(script);
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", DENIED_CONSENT);
   }
-
-  window.__aneGaInitializedId = gaMeasurementId;
+  window[`ga-disable-${gaMeasurementId}`] = true;
 }
 
 export default function AnalyticsConsent() {
   const { siteConfig } = useDocusaurusContext();
-  const location = useLocation();
   const customFields = siteConfig.customFields || {};
   const gaMeasurementId =
     typeof customFields.gaMeasurementId === "string"
@@ -96,65 +120,97 @@ export default function AnalyticsConsent() {
 
   // null during SSR / before hydration so initial client render matches SSR.
   const [consent, setConsent] = useState(null);
-  const lastTrackedPathRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (!gaMeasurementId) {
       return;
     }
-    setConsent(readStoredConsent());
+
+    const initialConsent = readStoredConsent();
+    setConsent(initialConsent);
+    setIsOpen(initialConsent === "unset");
+
+    const handleStorage = (event) => {
+      if (event.key !== null && event.key !== CONSENT_STORAGE_KEY) {
+        return;
+      }
+      const nextConsent = readStoredConsent();
+      setConsent(nextConsent);
+      setIsOpen(nextConsent === "unset");
+    };
+
+    const handleOpenPreferences = () => {
+      setIsOpen(true);
+    };
+
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(
+      OPEN_COOKIE_PREFERENCES_EVENT,
+      handleOpenPreferences
+    );
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(
+        OPEN_COOKIE_PREFERENCES_EVENT,
+        handleOpenPreferences
+      );
+    };
   }, [gaMeasurementId]);
 
   useEffect(() => {
-    if (!gaMeasurementId || consent !== "granted") {
+    if (!gaMeasurementId || consent === null) {
       return;
     }
 
-    ensureGtagInitialized(gaMeasurementId);
+    if (consent === "granted") {
+      enableGtag(gaMeasurementId);
+    } else if (
+      consent === "denied" ||
+      window.__aneGaInitializedId === gaMeasurementId
+    ) {
+      disableGtag(gaMeasurementId);
+    }
+  }, [gaMeasurementId, consent]);
 
-    const pagePath = `${location.pathname}${location.search}${location.hash}`;
-    if (lastTrackedPathRef.current === pagePath) {
+  const canDismiss = consent === "granted" || consent === "denied";
+
+  useEffect(() => {
+    if (!isOpen || !canDismiss) {
       return;
     }
 
-    // Wait a frame so @docusaurus/Head updates document.title after SPA navigation.
-    const frameId = window.requestAnimationFrame(() => {
-      if (lastTrackedPathRef.current === pagePath) {
-        return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
       }
-      lastTrackedPathRef.current = pagePath;
-      window.gtag("event", "page_view", {
-        page_path: pagePath,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    });
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
     };
-  }, [gaMeasurementId, consent, location.pathname, location.search, location.hash]);
 
-  if (!gaMeasurementId || consent !== "unset") {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, canDismiss]);
+
+  if (!gaMeasurementId || !isOpen) {
     return null;
   }
 
   const handleAccept = () => {
     writeStoredConsent("granted");
     setConsent("granted");
+    setIsOpen(false);
   };
 
   const handleDecline = () => {
     writeStoredConsent("denied");
     setConsent("denied");
+    setIsOpen(false);
   };
 
   return (
-    <div
-      role="region"
-      aria-label="Cookie consent"
-      className={styles.banner}
-    >
+    <div role="region" aria-label="Cookie consent" className={styles.banner}>
       <div className={styles.body}>
         <div className={styles.header}>
           <div className={styles.iconBadge} aria-hidden="true">
@@ -169,7 +225,30 @@ export default function AnalyticsConsent() {
             </svg>
           </div>
           <div className={styles.copy}>
-            <h2 className={styles.title}>Cookie preferences</h2>
+            <div className={styles.titleRow}>
+              <h2 className={styles.title}>Cookie preferences</h2>
+              {canDismiss && (
+                <button
+                  type="button"
+                  className={styles.closeButton}
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close cookie preferences"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              )}
+            </div>
             <p className={styles.description}>
               We use analytics cookies to understand site usage and improve your
               experience.{" "}
@@ -177,6 +256,14 @@ export default function AnalyticsConsent() {
                 Privacy policy
               </a>
             </p>
+            {canDismiss && (
+              <p className={styles.status}>
+                Current setting:{" "}
+                <strong>
+                  {consent === "granted" ? "Accepted" : "Declined"}
+                </strong>
+              </p>
+            )}
           </div>
         </div>
 

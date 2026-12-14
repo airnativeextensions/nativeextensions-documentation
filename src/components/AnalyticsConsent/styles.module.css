@@ -72,6 +72,14 @@
 
 .copy {
   min-width: 0;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .title {
@@ -82,11 +90,44 @@
   line-height: 1.3;
 }
 
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ane-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.closeButton:hover {
+  background-color: var(--ane-nav-hover-bg);
+  color: var(--ane-text-primary);
+}
+
 .description {
   margin: 4px 0 0;
   color: var(--ane-text-secondary);
   font-size: 0.84rem;
   line-height: 1.5;
+}
+
+.status {
+  margin: 6px 0 0;
+  color: var(--ane-text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.status strong {
+  color: var(--ane-text-primary);
+  font-weight: 600;
 }
 
 .link {
@@ -154,6 +195,7 @@
 
 .declineButton:focus-visible,
 .acceptButton:focus-visible,
+.closeButton:focus-visible,
 .link:focus-visible {
   outline: 2px solid var(--ane-primary);
   outline-offset: 2px;
@@ -161,6 +203,7 @@
 
 [data-theme="dark"] .declineButton:focus-visible,
 [data-theme="dark"] .acceptButton:focus-visible,
+[data-theme="dark"] .closeButton:focus-visible,
 [data-theme="dark"] .link:focus-visible {
   outline-color: var(--ane-primary-light);
 }
@@ -184,7 +227,8 @@
   }
 
   .declineButton,
-  .acceptButton {
+  .acceptButton,
+  .closeButton {
     transition: none;
   }
 }

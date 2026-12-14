@@ -170,6 +170,33 @@
 
 .bottomLinks {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
+}
+
+.bottomLinkButton {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #919EAB;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.bottomLinkButton:hover {
+  color: #FFFFFF;
+}
+
+.bottomLinkButton:focus-visible {
+  outline: 2px solid #84A9FF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomLinkButton {
+    transition: none;
+  }
 }
