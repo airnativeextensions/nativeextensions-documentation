@@ -101,6 +101,7 @@ We are not aiming to remove all dependency extensions, as shared native code sti
 Developers often ask whether `apm` is still needed now that Android supports Gradle dependencies. While resolving dependency extensions was one of `apm`'s original goals, it has grown into a much broader project tool for AIR developers:
 
 - **Shared dependency ANEs**: Even with Gradle integration, shared native extensions (such as `Core`, Firebase, and Play Services helpers) still require version management. Every mature ecosystem relies on a package manager once projects scale beyond a handful of libraries.
+- **Distributing extension assets**: Extensions still may need to distribute dynamic frameworks, native bundles, config files, and other platform-specific assets. `apm` provides a simple mechanism to bundle and distribute these assets as part of your extensions `airpackage`.
 - **Application dependencies**: `apm` manages more than ANEs, supporting `swc` libraries, ActionScript source packages (such as Starling, Feathers, and AS3Commons), and project templates to help you scaffold and build applications quickly.
 - **App descriptor merging**: `apm` manages your application descriptor across iOS, macOS, tvOS, and Android, automatically merging manifest additions, info additions, and entitlements.
 - **CI/CD and build consistency**: Defining your dependencies and build settings in a single project file makes it straightforward to reproduce consistent builds across developer machines and CI/CD pipelines.
