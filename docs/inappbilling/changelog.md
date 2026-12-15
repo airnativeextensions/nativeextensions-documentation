@@ -20,6 +20,31 @@ feat(ios): add lSwiftCompatSim flags for simulator builds
 feat(unity): add core native extension library for centralised logging
 feat(macos): updated macos integration with swift support
 feat(android): add one-time products retrieval and purchase flow (resolves https://github.com/airnativeextensions/ANE-InAppBilling/issues/682)
+feat(android): remove transitive android extension dependencies and move to gradle dependencies (https://docs.airnativeextensions.com/docs/faqs/packaging/dependency-extensions/)
+```
+
+### 2026.12.15 [v19.1.1]
+
+```
+This release brings major Apple platform updates: iOS Simulator support, StoreKit 2 integration with automatic fallback to StoreKit 1, and win-back offers on iOS and macOS. The macOS integration now has improved Swift support. We have also integrated the iOS simulator support so you can debug in-app purchases locally in the ios simulator. 
+
+Android implementation now includes support for One-Time Product offers allowing you to retrieve and purchase product offers (including rentals, pre-orders and product discounts). 
+
+Across Android, iOS, and macOS, updated core libraries add centralized logging and a new shared extension context. Android builds also gain ProGuard rules, and Unity now includes the core native library for centralized logging.
+
+
+## Updates 
+
+feat(ios): add support for the ios simulator
+feat(ios,macos): store kit 2 integration, with fallback to store kit 1 (resolves https://github.com/airnativeextensions/ANE-InAppBilling/issues/677)
+feat(ios,macos): win back offers (resolves https://github.com/airnativeextensions/ANE-InAppBilling/issues/645)
+feat(android,ios,macos): updates for latest core libs including centralised logging
+feat(ios,macos): move to new centralised extension context
+feat(android): add proguard rules
+feat(ios): add lSwiftCompatSim flags for simulator builds
+feat(unity): add core native extension library for centralised logging
+feat(macos): updated macos integration with swift support
+feat(android): add one-time products retrieval and purchase flow (resolves https://github.com/airnativeextensions/ANE-InAppBilling/issues/682)
 ```
 
 ### 2026.09.14 [v18.1.3]
