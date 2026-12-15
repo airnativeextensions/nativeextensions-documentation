@@ -56,5 +56,5 @@ adt -package -target ipa-app-store \
 If you package from an IDE (IntelliJ IDEA, VS Code ActionScript & MXML, Adobe Animate, or Flash Builder), set the **Apple iOS SDK** / **Platform SDK** path in your iOS packaging configuration to the same `iPhoneOS.sdk` path.
 
 :::tip[Still seeing the error after setting `-platformsdk`?]
-Verify that your installed Xcode version is recent enough for the extension's required Apple frameworks (check the extension's changelog) and that you are running a compatible HARMAN AIR SDK listed in [Build Environment](/docs/tutorials/build-environment/).
+Verify that your installed Xcode version is recent enough for the extension's required Apple frameworks (check the extension's changelog) and that you are running a compatible AIR SDK listed in [Build Environment](/docs/tutorials/build-environment/).
 :::

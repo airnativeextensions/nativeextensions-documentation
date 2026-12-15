@@ -1,5 +1,6 @@
 ---
 title: "Keeping Updated"
+slug: /faqs/updates/
 ---
 
 Keeping your development environment up to date is essential for accessing the latest features, platform compliance updates, and fixes. Below are the best ways to stay informed about new releases and check your projects for updates.

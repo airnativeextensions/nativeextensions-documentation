@@ -39,7 +39,7 @@ Making a purchase consists of several components
 
 Once a purchase is "finished" the purchase is acknowledged as being delivered to the user, any managed stores will hold onto this purchase for the user and return information about it as required.
 
-- See [Make a Purchase](make-a-purchase) for details;
+- See [Make a Purchase](make-a-purchase.mdx) for details;
 
 
 

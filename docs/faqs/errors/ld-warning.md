@@ -16,8 +16,8 @@ ld: warning: ignoring duplicate libraries: '-lc++'
 ld: warning: object file (...) was built for newer 'iOS' version (13.0) than being linked (12.0)
 ```
 
-:::info[Safe to ignore unless packaging fails]
-Linker warnings (`ld: warning:`) are informational and do not fail compilation on their own. If `adt` produces your `.ipa` without any `ld: error:` or `Compilation failed` lines, these warnings will not break your application.
+:::info[Most linker warnings do not fail packaging]
+Linker warnings (`ld: warning:`) do not stop `adt` from producing your `.ipa` when no `ld: error:` or `Compilation failed` lines are present. Optimisation and duplicate-library warnings are safe to ignore, but deployment-target warnings (`built for newer 'iOS' version`) should still be addressed by raising `MinimumOSVersion` to avoid crashes on older devices.
 :::
 
 ## Common Linker Warnings

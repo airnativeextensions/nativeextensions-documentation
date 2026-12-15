@@ -68,7 +68,7 @@ If you manage extensions manually, create a `Frameworks` directory at the root o
 
 Many Apple frameworks (such as StoreKit 2 and SwiftUI) and modern third-party iOS SDKs are written in Swift. When packaging Swift-based extensions with AIR:
 
-1. **Set `MinimumOSVersion` to `13.0` or higher**: Apple began shipping the Swift ABI runtime inside iOS starting with iOS 12.2, and most modern SDKs target iOS 13+. Setting `MinimumOSVersion` in `InfoAdditions` avoids needing legacy `libswift*.dylib` bundles and prevents runtime launch errors on older OS versions.
+1. **Set `MinimumOSVersion` to `13.0` or higher (and still follow extension library requirements)**: Apple began shipping the Swift ABI runtime inside iOS starting with iOS 12.2, and most modern SDKs target iOS 13+. Setting `MinimumOSVersion` in `InfoAdditions` avoids legacy pre-ABI-stability Swift shims and prevents runtime launch errors on older OS versions. However, targeting iOS 13+ does not remove extension-specific library requirements: always include any Swift runtime or compatibility libraries (`*.dylib` / `*.framework`) listed by an extension's setup guide (or packaged automatically into `assets/ios/Frameworks/` by `apm`) regardless of your deployment target.
 2. **Use a matching Xcode iOS SDK and AIR SDK**: Swift linking requires `-platformsdk` pointing to a recent `iPhoneOS.sdk` paired with a compatible AIR SDK. See [Recommended Build Environment](/docs/tutorials/build-environment/) and [ld: framework not found](/docs/faqs/errors/ld-framework-not-found/) for setup details.
 3. **iOS Simulator debugging**: Recent distriqt extensions include iOS Simulator Swift compatibility support so Swift-based ANEs can be debugged directly in the iOS Simulator when using a recent AIR SDK.
 

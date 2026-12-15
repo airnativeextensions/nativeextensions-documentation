@@ -22,7 +22,7 @@ This error indicates a version mismatch between:
 
 ## How to Fix It
 
-1. **Update your AIR SDK**: Install a recent HARMAN AIR SDK that matches your Xcode toolchain. Check the [Recommended Build Environment](/docs/tutorials/build-environment/) guide for compatible AIR SDK and Xcode pairings.
+1. **Update your AIR SDK**: Install a recent AIR SDK that matches your Xcode toolchain. Check the [Recommended Build Environment](/docs/tutorials/build-environment/) guide for compatible AIR SDK and Xcode pairings.
 2. **Specify a matching Xcode iOS SDK**: Ensure `-platformsdk` points to an up-to-date `iPhoneOS.sdk` rather than AIR's bundled default stubs or an outdated SDK copy. See [Custom iOS SDK Setup](/docs/tutorials/ios-sdk-custom/) for details.
 3. **Verify `MinimumOSVersion`**: Check `InfoAdditions` in your application descriptor (`-app.xml`) to confirm `MinimumOSVersion` meets the minimum iOS version required by your extensions (if you use `apm`, run `apm generate app-descriptor` to keep this aligned).
 
