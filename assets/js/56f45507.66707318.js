@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunknativeextensions_documentation=globalThis.webpackChunknativeextensions_documentation||[]).push([[52077],{53238:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/news","page":1,"postsPerPage":10,"totalPages":6,"totalCount":56,"nextPage":"/news/page/2","blogDescription":"distriqt // Native Extension News","blogTitle":"Blog"}}')}}]);
