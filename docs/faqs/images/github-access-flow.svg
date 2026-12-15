@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 500" width="1344" height="500" role="img" aria-label="Three-step process to resolve a GitHub 404 error when accessing private distriqt repositories">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#101D42" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3366FF"/>
+      <stop offset="100%" stop-color="#5C85FF"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21C7DF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="accentTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#2CD9C5"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1344" height="500" fill="#F8FAFC"/>
+
+  <!-- Card 1: Sign In to GitHub -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="54" width="356" height="392" rx="18" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.5"/>
+    <path d="M82 54 H402 Q420 54 420 60 H64 Q64 54 82 54 Z" fill="url(#accentBlue)"/>
+  </g>
+  <rect x="196" y="86" width="92" height="32" rx="16" fill="#EEF2FF"/>
+  <text x="242" y="107" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#3366FF">STEP 1</text>
+
+  <!-- User icon -->
+  <g transform="translate(206, 138)">
+    <rect width="72" height="72" rx="18" fill="#EEF2FF"/>
+    <circle cx="36" cy="27" r="10" fill="none" stroke="#3366FF" stroke-width="3"/>
+    <path d="M18 54 C18 43 26 39 36 39 C46 39 54 43 54 54" fill="none" stroke="#3366FF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <text x="242" y="254" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#101D42">Sign In to GitHub</text>
+  <text x="242" y="290" text-anchor="middle" class="sans" font-size="16" fill="#637381">Use the exact GitHub username</text>
+  <text x="242" y="314" text-anchor="middle" class="sans" font-size="16" fill="#637381">linked to your distriqt licence</text>
+
+  <rect x="124" y="362" width="236" height="40" rx="10" fill="#F4F6F8" stroke="#DFE3E8" stroke-width="1.2"/>
+  <text x="242" y="387" text-anchor="middle" class="mono" font-size="15" font-weight="500" fill="#212B36">github.com/login</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <g stroke="#3366FF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="436" y1="250" x2="478" y2="250"/>
+    <polyline points="468,240 478,250 468,260"/>
+  </g>
+
+  <!-- Card 2: Accept Org Invite -->
+  <g filter="url(#cardShadow)">
+    <rect x="494" y="54" width="356" height="392" rx="18" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.5"/>
+    <path d="M512 54 H832 Q850 54 850 60 H494 Q494 54 512 54 Z" fill="url(#accentCyan)"/>
+  </g>
+  <rect x="626" y="86" width="92" height="32" rx="16" fill="#ECFEFF"/>
+  <text x="672" y="107" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#0891B2">STEP 2</text>
+
+  <!-- Mail/Invite icon -->
+  <g transform="translate(636, 138)">
+    <rect width="72" height="72" rx="18" fill="#ECFEFF"/>
+    <rect x="16" y="22" width="40" height="28" rx="5" fill="none" stroke="#0891B2" stroke-width="3"/>
+    <polyline points="18,24 36,38 54,24" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="672" y="254" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#101D42">Accept Org Invite</text>
+  <text x="672" y="290" text-anchor="middle" class="sans" font-size="16" fill="#637381">Check your email or open the</text>
+  <text x="672" y="314" text-anchor="middle" class="sans" font-size="16" fill="#637381">organisation page to accept</text>
+
+  <rect x="554" y="362" width="236" height="40" rx="10" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.2"/>
+  <text x="672" y="387" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#0E6A78">github.com/distriqt</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <g stroke="#14B8A6" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="866" y1="250" x2="908" y2="250"/>
+    <polyline points="898,240 908,250 898,260"/>
+  </g>
+
+  <!-- Card 3: Access Repositories -->
+  <g filter="url(#cardShadow)">
+    <rect x="924" y="54" width="356" height="392" rx="18" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.5"/>
+    <path d="M942 54 H1262 Q1280 54 1280 60 H924 Q924 54 942 54 Z" fill="url(#accentTeal)"/>
+  </g>
+  <rect x="1056" y="86" width="92" height="32" rx="16" fill="#ECFDF5"/>
+  <text x="1102" y="107" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#0D9488">STEP 3</text>
+
+  <!-- Check/Repo icon -->
+  <g transform="translate(1066, 138)">
+    <rect width="72" height="72" rx="18" fill="#ECFDF5"/>
+    <circle cx="36" cy="36" r="18" fill="none" stroke="#0D9488" stroke-width="3"/>
+    <polyline points="27,36 33,42 46,29" fill="none" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="1102" y="254" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="#101D42">Access Repositories</text>
+  <text x="1102" y="290" text-anchor="middle" class="sans" font-size="16" fill="#637381">Browse private repositories,</text>
+  <text x="1102" y="314" text-anchor="middle" class="sans" font-size="16" fill="#637381">releases, and changelogs</text>
+
+  <rect x="984" y="362" width="236" height="40" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+  <text x="1102" y="387" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#065F46">distriqt / ANE-*</text>
+</svg>

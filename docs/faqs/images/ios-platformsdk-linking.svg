@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 660" width="1344" height="660" role="img" aria-label="Comparison showing default AIR iOS stubs causing ld framework not found versus specifying Xcode iPhoneOS.sdk with platformsdk">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#101D42" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="okTopBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3366FF"/>
+      <stop offset="55%" stop-color="#21C7DF"/>
+      <stop offset="100%" stop-color="#2CD9C5"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1344" height="660" fill="#F8FAFC"/>
+
+  <!-- ================= LEFT PANEL: ERROR ================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="60" y="46" width="586" height="568" rx="18" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.5"/>
+    <!-- Header tint -->
+    <path d="M78 46 H628 Q646 46 646 64 V134 H60 V64 Q60 46 78 46 Z" fill="#F8FAFC"/>
+    <line x1="60" y1="134" x2="646" y2="134" stroke="#E5E9F0" stroke-width="1.2"/>
+    <!-- Red top strip -->
+    <path d="M78 46 H628 Q646 46 646 53 H60 Q60 46 78 46 Z" fill="#EF4444"/>
+  </g>
+
+  <!-- Left header icon + text -->
+  <circle cx="204" cy="92" r="15" fill="#EF4444"/>
+  <path d="M198 86 L210 98 M210 86 L198 98" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="232" y="100" class="sans" font-size="24" font-weight="700" fill="#101D42">Default AIR iOS Stubs</text>
+
+  <!-- Left top row boxes -->
+  <rect x="96" y="172" width="244" height="114" rx="14" fill="#FFFFFF" stroke="#C4CDD5" stroke-width="1.5"/>
+  <text x="218" y="218" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#101D42">Native Extension</text>
+  <rect x="122" y="236" width="192" height="30" rx="15" fill="#F4F6F8" stroke="#DFE3E8" stroke-width="1"/>
+  <text x="218" y="256" text-anchor="middle" class="sans" font-size="13.5" fill="#637381">Uses modern Apple APIs</text>
+
+  <rect x="366" y="172" width="244" height="114" rx="14" fill="#FFF7F7" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="488" y="218" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#101D42">Bundled AIR Stubs</text>
+  <rect x="394" y="236" width="188" height="30" rx="15" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="488" y="256" text-anchor="middle" class="sans" font-size="13.5" fill="#B91C1C">Limited framework set</text>
+
+  <!-- Left converging arrows -->
+  <g stroke="#EF4444" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M218 286 V318 Q218 330 230 330 H322 Q334 330 334 342 V358"/>
+    <polyline points="326,350 334,358 342,350"/>
+    <path d="M488 286 V318 Q488 330 476 330 H384 Q372 330 372 342 V358"/>
+    <polyline points="364,350 372,358 380,350"/>
+  </g>
+
+  <!-- Left middle linker box -->
+  <rect x="216" y="364" width="274" height="58" rx="12" fill="#F8FAFC" stroke="#C4CDD5" stroke-width="1.5"/>
+  <text x="353" y="399" text-anchor="middle" class="mono" font-size="17" font-weight="600" fill="#101D42">adt / ld64 Linker</text>
+
+  <!-- Left bottom arrow -->
+  <g stroke="#EF4444" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="353" y1="422" x2="353" y2="472"/>
+    <polyline points="345,464 353,472 361,464"/>
+  </g>
+
+  <!-- Left error outcome box -->
+  <rect x="96" y="480" width="514" height="94" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="353" y="520" text-anchor="middle" class="mono" font-size="20" font-weight="700" fill="#B91C1C">ld: framework not found ...</text>
+  <text x="353" y="550" text-anchor="middle" class="sans" font-size="15.5" fill="#7F1D1D">Required Apple framework is missing from default stubs</text>
+
+  <!-- ================= RIGHT PANEL: SUCCESS ================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="698" y="46" width="586" height="568" rx="18" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.5"/>
+    <!-- Header tint -->
+    <path d="M716 46 H1266 Q1284 46 1284 64 V134 H698 V64 Q698 46 716 46 Z" fill="#F8FAFC"/>
+    <line x1="698" y1="134" x2="1284" y2="134" stroke="#E5E9F0" stroke-width="1.2"/>
+    <!-- Blue-to-teal top strip -->
+    <path d="M716 46 H1266 Q1284 46 1284 53 H698 Q698 46 716 46 Z" fill="url(#okTopBar)"/>
+  </g>
+
+  <!-- Right header icon + text -->
+  <circle cx="804" cy="92" r="15" fill="#14B8A6"/>
+  <polyline points="797,92 802,97 812,87" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="832" y="100" class="sans" font-size="24" font-weight="700" fill="#101D42">Xcode iOS SDK (-platformsdk)</text>
+
+  <!-- Right top row boxes -->
+  <rect x="734" y="172" width="244" height="114" rx="14" fill="#FFFFFF" stroke="#C4CDD5" stroke-width="1.5"/>
+  <text x="856" y="218" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#101D42">Native Extension</text>
+  <rect x="760" y="236" width="192" height="30" rx="15" fill="#F4F6F8" stroke="#DFE3E8" stroke-width="1"/>
+  <text x="856" y="256" text-anchor="middle" class="sans" font-size="13.5" fill="#637381">Uses modern Apple APIs</text>
+
+  <rect x="1004" y="172" width="244" height="114" rx="14" fill="#EEF2FF" stroke="#3366FF" stroke-width="1.8"/>
+  <text x="1126" y="216" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#101D42">Xcode iPhoneOS.sdk</text>
+  <rect x="1050" y="234" width="152" height="32" rx="16" fill="#FFFFFF" stroke="#84A9FF" stroke-width="1.2"/>
+  <text x="1126" y="255" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#1E4FCC">-platformsdk</text>
+
+  <!-- Right converging arrows -->
+  <g stroke="#3366FF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M856 286 V318 Q856 330 868 330 H960 Q972 330 972 342 V358"/>
+    <polyline points="964,350 972,358 980,350"/>
+    <path d="M1126 286 V318 Q1126 330 1114 330 H1022 Q1010 330 1010 342 V358"/>
+    <polyline points="1002,350 1010,358 1018,350"/>
+  </g>
+
+  <!-- Right middle linker box -->
+  <rect x="854" y="364" width="274" height="58" rx="12" fill="#F8FAFC" stroke="#84A9FF" stroke-width="1.5"/>
+  <text x="991" y="399" text-anchor="middle" class="mono" font-size="17" font-weight="600" fill="#101D42">adt / ld64 Linker</text>
+
+  <!-- Right bottom arrow -->
+  <g stroke="#14B8A6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="991" y1="422" x2="991" y2="472"/>
+    <polyline points="983,464 991,472 999,464"/>
+  </g>
+
+  <!-- Right success outcome box -->
+  <rect x="734" y="480" width="514" height="94" rx="14" fill="#ECFDF5" stroke="#14B8A6" stroke-width="1.8"/>
+  <text x="991" y="520" text-anchor="middle" class="sans" font-size="21" font-weight="700" fill="#065F46">IPA Packaged Successfully</text>
+  <text x="991" y="550" text-anchor="middle" class="sans" font-size="15.5" fill="#0F766E">All required Apple frameworks resolved and linked</text>
+</svg>

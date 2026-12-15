@@ -20,6 +20,7 @@ import {
 
 const CATEGORIES = [
   { id: 'all', label: 'All FAQs' },
+  { id: 'packaging', label: 'Packaging' },
   { id: 'linker', label: 'iOS Linker' },
   { id: 'runtime', label: 'Runtime & Access' },
   { id: 'updates', label: 'Updates' },
@@ -36,6 +37,18 @@ const FAQS = [
     to: '/docs/faqs/packaging/dependency-extensions/',
     description:
       'An overview of dependency extensions in AIR and the roadmap for future dependency management.',
+    ctaLabel: 'Read guide',
+  },
+  {
+    title: 'iOS Dynamic Frameworks, Swift & Privacy Manifests',
+    category: 'packaging',
+    tag: 'Packaging',
+    tone: 'cyan',
+    icon: <LockIcon />,
+    snippet: 'Frameworks/ & PrivacyInfo.xcprivacy',
+    to: '/docs/faqs/packaging/ios-frameworks-privacy/',
+    description:
+      'Package and sign iOS dynamic frameworks, configure Swift-based ANEs, and satisfy Apple privacy manifest checks.',
     ctaLabel: 'Read guide',
   },
   {
@@ -104,7 +117,7 @@ const FAQS = [
     tag: 'GitHub',
     tone: 'violet',
     icon: <LockIcon />,
-    snippet: '404 — Repository not found on GitHub',
+    snippet: '404 - Repository not found on GitHub',
     to: '/docs/faqs/account/error-404/',
     description:
       'Accept your GitHub organisation invite and verify account access for private extension repos.',
@@ -186,7 +199,7 @@ export default function FaqsHome() {
           label: 'Browse Tutorials',
           to: '/docs/tutorials/',
         }}
-        pills={['Updates', 'iOS Linker', 'Runtime Errors', 'GitHub Access']}
+        pills={['Updates', 'Packaging', 'iOS Linker', 'Runtime Errors', 'GitHub Access']}
       />
 
       <section>

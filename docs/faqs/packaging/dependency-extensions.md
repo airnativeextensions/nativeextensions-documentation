@@ -19,7 +19,7 @@ Extensions often rely on additional native libraries to function. Usually these 
 
 In the early days of Adobe AIR for Android, each Gradle dependency had to be manually traversed through the package repository, with its code, resources, and assets extracted directly into an extension.
 
-Multiple extensions using the same Android libraries quickly ran into conflicts between Java classes (duplicate class definitions) and Android resources. To solve this, we started distributing common [`androidsupport`](https://github.com/airnativeextensions/ANE-AndroidSupport) (later `androidx`) dependency extensions as a single shared source for these libraries. Similarly, we distributed dependency extensions for Google Play Services and several other popular libraries (such as Square and Bolts) used across our extensions.
+Multiple extensions using the same Android libraries quickly ran into conflicts between Java classes (duplicate class definitions) and Android resources. To solve this, we started distributing common [`androidsupport`](https://github.com/airnativeextensions/ANE-AndroidSupport) (later `androidx`) dependency extensions as a single shared source for these libraries. Similarly, we distributed dependency extensions for [Google Play Services](https://github.com/airnativeextensions/ANE-GooglePlayServices) and several other popular libraries (such as [Square](https://github.com/airnativeextensions/ANE-SquareLibs) and [Bolts](https://github.com/airnativeextensions/ANE-Bolts)) used across our extensions.
 
 All of this was built to create an ecosystem of extensions that could work together reliably.
 

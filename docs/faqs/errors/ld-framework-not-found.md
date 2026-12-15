@@ -1,33 +1,60 @@
 ---
 title: "ld: framework not found ..."
-# sidebar_label: FAQs
 ---
 
+When packaging an iOS AIR application with native extensions, you may encounter a linker error similar to:
 
-A very common error you may come across is the one shown below, a linker error:
-
-```
-ld: framework not found ... 
+```text
+Error occurred while packaging the application:
+ld: framework not found ...
 Compilation failed while executing : ld64
 ```
 
-![](../images/ld64-error.jpg)
+This error means the native extension links against an Apple framework that is not included in the default stub iOS SDK bundled with the AIR SDK, or requires a newer iOS SDK version than the one currently configured.
 
-The error is simply telling you that the native extension uses some functionality of the phone that is not found in the default SDK that AIR uses to compile against. To resolve this issue you must add in the iOS SDK path into the build packaging options of the iOS platform. Firstly you'll need to acquire the iOS SDK by going to the Apple developer site and downloading xcode.
+<figure className="ane-figure">
 
-Then in FlashBuilder you can specify the path in the Apple iOS build packaging options, as below.
+![Comparison showing default AIR iOS stub libraries failing with ld: framework not found versus specifying the Xcode iPhoneOS.sdk with -platformsdk to link all Apple frameworks successfully](../images/ios-platformsdk-linking.svg)
 
-![](../images/fb-packing-sdk-600x355.jpg)
+<figcaption>Resolving Missing Apple Frameworks with -platformsdk</figcaption>
+</figure>
 
+## How to Fix It
 
-If you are using adt to compile (which you'll need to use if you are using Windows) you'll need to specify the platformsdk argument:
+To resolve this error, point AIR's packager to a recent Xcode iOS SDK using the `-platformsdk` option.
 
+### 1. Obtain a Recent Xcode iOS SDK
+
+- **macOS**: Install or update [Xcode](https://developer.apple.com/xcode/) from the Mac App Store or the Apple Developer portal. The iOS SDK is located at:
+
+```text
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk
 ```
-adt -package -target ipa-app-store \ 
-		-provisioning-profile ./myProfile.mobileprovision \ 
-		-storetype pkcs12 -keystore ./Certificates.p12 \
-		-storepass XXX  \
-		myApp.ipa myApp-app.xml Main.swf \
-		-extdir ext/ \
-		-platformsdk /Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS5.0.sdk/
+
+- **Windows**: Copy the `iPhoneOS.sdk` directory from a macOS Xcode installation to your Windows machine and pass its local path to `-platformsdk`.
+
+See the [Custom iOS SDK Setup](/docs/tutorials/ios-sdk-custom/) and [Recommended Build Environment](/docs/tutorials/build-environment/) tutorials for full setup instructions and tested Xcode / AIR SDK versions.
+
+### 2. Pass `-platformsdk` When Packaging
+
+#### Command Line (`adt`)
+
+Include the `-platformsdk` argument pointing to your `iPhoneOS.sdk` directory:
+
+```bash
+adt -package -target ipa-app-store \
+    -provisioning-profile ./myProfile.mobileprovision \
+    -storetype pkcs12 -keystore ./Certificates.p12 \
+    -storepass XXX \
+    myApp.ipa myApp-app.xml Main.swf \
+    -extdir ext/ \
+    -platformsdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk
 ```
+
+#### IDE Packaging Settings
+
+If you package from an IDE (IntelliJ IDEA, VS Code ActionScript & MXML, Adobe Animate, or Flash Builder), set the **Apple iOS SDK** / **Platform SDK** path in your iOS packaging configuration to the same `iPhoneOS.sdk` path.
+
+:::tip[Still seeing the error after setting `-platformsdk`?]
+Verify that your installed Xcode version is recent enough for the extension's required Apple frameworks (check the extension's changelog) and that you are running a compatible HARMAN AIR SDK listed in [Build Environment](/docs/tutorials/build-environment/).
+:::
