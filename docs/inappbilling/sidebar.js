@@ -73,7 +73,8 @@ module.exports = [
         "Offers": [
           "inappbilling/subscription-offers",
           "inappbilling/introductory-prices",
-          "inappbilling/winback-offers"
+          "inappbilling/winback-offers",
+          "inappbilling/one-time-product-offers"
         ]
       },
       "inappbilling/dialogs",

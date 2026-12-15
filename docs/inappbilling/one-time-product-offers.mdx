@@ -1,0 +1,88 @@
+---
+title: One-Time Product Offers
+sidebar_label: One-Time Product Offers
+---
+
+Google Play Billing can return several purchase options and offers for a one-time product. The ActionScript API exposes them through `Product.oneTimePurchaseOffers` as a `Vector.<OneTimePurchaseOffer>`. Load products with `getProducts()` as usual, then let the user choose an available option before making the purchase.
+
+## Google Play Object Model
+
+Google Play separates the product from the ways it can be acquired:
+
+- A **one-time product** describes what the user is buying and the entitlement it represents. Each product must have at least one purchase option.
+- A **purchase option** defines how the entitlement is granted and its regional availability and price. A product can have multiple options, such as buying or renting it.
+- An **offer** is attached to a purchase option and can change its terms, for example with a discount or preorder. Preorder offers are supported only for buy options.
+
+In this API, `oneTimePurchaseOffers` contains the purchase choices Google Play makes available to the current user. The `type` distinguishes a base option (`BUY` or `RENTAL`) from an offer (`PREORDER` or `DISCOUNT`). Configure the product, options, and offers in Play Console; the returned list and prices can vary with regional availability and user eligibility.
+
+This API is currently populated by Google Play Billing on Android. Other billing services may not return one-time purchase offers.
+
+## Load Offers
+
+Call `getProducts()` with one-time product IDs and wait for `ProductEvent.PRODUCTS_LOADED`. Each loaded `Product` contains the eligible offers returned by the store:
+
+```actionscript
+InAppBilling.service.addEventListener( ProductEvent.PRODUCTS_LOADED, products_loadedHandler );
+InAppBilling.service.getProducts( [ "com.example.product" ] );
+
+function products_loadedHandler( event:ProductEvent ):void
+{
+	for each (var product:Product in event.products)
+	{
+		if (product.oneTimePurchaseOffers != null)
+		{
+			for each (var oneTimeOffer:OneTimePurchaseOffer in product.oneTimePurchaseOffers)
+			{
+				// Present this option to the user, using its price and details.
+				trace( oneTimeOffer.type + ": " + oneTimeOffer.priceString );
+			}
+		}
+	}
+}
+```
+
+The list contains offers available to the current user, such as the standard buy option, a rental, a preorder, or a discount. Availability and returned offers can depend on the user's Play country and eligibility. Use the returned list to populate your UI rather than assuming that a configured Play Console offer is available to every user.
+
+## Offer Details
+
+Each `OneTimePurchaseOffer` contains:
+
+| Property | Description |
+| --- | --- |
+| `type` | Option type: `OneTimePurchaseOffer.BUY`, `OneTimePurchaseOffer.RENTAL`, `OneTimePurchaseOffer.PREORDER`, or `OneTimePurchaseOffer.DISCOUNT`. |
+| `id` | Store purchase-option identifier, when supplied. |
+| `offerId` | Promotional offer identifier, or an empty string for a base option. |
+| `token` | Store token used to start checkout. Pass the returned offer to the purchase request; do not construct or hard-code a token. |
+| `price`, `priceString`, `currencyCode`, `currencySymbol` | Current offer price and currency. Prefer `priceString` for display. |
+| `fullPrice` | Undiscounted price, when supplied. |
+| `tags` | Store-configured offer tags. |
+| `rentalDetails` | Rental period and optional expiration period. Periods use ISO 8601 duration strings. |
+| `preorderDetails` | Release and presale-end times in milliseconds since the Unix epoch. |
+| `discountDisplayInfo` | Percentage or absolute discount details supplied by the store. |
+| `validTimeWindow` | Optional start and end times in milliseconds since the Unix epoch. |
+| `limitedQuantityInfo` | Optional maximum and remaining purchase quantities for a limited offer. |
+
+Optional nested details are `null` when they do not apply or are not supplied. A value such as `0` or an empty string in a nested detail should not be treated as proof that the store supplied that value; check whether the corresponding details object is present. When an offer combines attributes, `preorderDetails` takes precedence for `type` (`PREORDER` with `discountDisplayInfo` populated), while a discounted rental has `type` `DISCOUNT` with `rentalDetails` populated — inspect `rentalDetails` and `discountDisplayInfo` directly when both may apply.
+
+## Purchase an Offer
+
+Use the `OneTimePurchaseOffer` selected by the user in a `OneTimePurchaseOfferRequest`. The extension passes its store token to Google Play Billing when launching the purchase flow:
+
+```actionscript
+var request:PurchaseRequest = new PurchaseRequest()
+		.setProductId( product.id )
+		.setQuantity( 1 )
+		.setOneTimePurchaseOfferRequest(
+				new OneTimePurchaseOfferRequest()
+						.setOneTimePurchaseOffer( offer )
+		);
+
+var started:Boolean = InAppBilling.service.makePurchase( request );
+```
+
+Here, `product` is the loaded `Product` and `offer` is the option selected from `product.oneTimePurchaseOffers`. Listen for `PurchaseEvent.PURCHASES_UPDATED` and `PurchaseEvent.PURCHASE_FAILED` to handle the result, as with other purchases. A `true` return value indicates that the request was started, not that the purchase completed; grant entitlement only after handling the resulting purchase according to your purchase flow.
+
+Offer eligibility can change between loading product details and launching checkout. Google Play validates eligibility again during checkout, so handle a purchase failure and refresh product details when appropriate. For rental options, your application remains responsible for granting and managing the rental entitlement.
+
+For Google Play's configuration and billing-library details, see [Multiple purchase options and offers for one-time products](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers).
+
