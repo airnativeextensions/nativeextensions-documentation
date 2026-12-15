@@ -27,6 +27,18 @@ const CATEGORIES = [
 
 const FAQS = [
   {
+    title: 'Dependency Extensions',
+    category: 'packaging',
+    tag: 'Packaging',
+    tone: 'primary',
+    icon: <CodeIcon />,
+    snippet: 'Dependency Extensions',
+    to: '/docs/faqs/packaging/dependency-extensions/',
+    description:
+      'An overview of dependency extensions in AIR and the roadmap for future dependency management.',
+    ctaLabel: 'Read guide',
+  },
+  {
     title: 'Keeping Updated',
     category: 'updates',
     tag: 'Updates',
@@ -45,7 +57,7 @@ const FAQS = [
     tone: 'error',
     icon: <AlertIcon />,
     snippet: 'Error: The native extension context could not be created',
-    to: '/docs/faqs/error-context-create/',
+    to: '/docs/faqs/errors/error-context-create/',
     description:
       'Diagnose missing dependencies, incorrect descriptor IDs, or unsupported simulator/desktop targets.',
     ctaLabel: 'See solutions',
@@ -57,7 +69,7 @@ const FAQS = [
     tone: 'warning',
     icon: <CodeIcon />,
     snippet: 'ld: framework not found ...',
-    to: '/docs/faqs/ld-framework-not-found/',
+    to: '/docs/faqs/errors/ld-framework-not-found/',
     description:
       'Fix missing Apple framework linker errors by pointing AIR packaging to a recent Xcode iOS SDK.',
     ctaLabel: 'Fix linker error',
@@ -69,7 +81,7 @@ const FAQS = [
     tone: 'orange',
     icon: <CodeIcon />,
     snippet: 'ld: unknown option: ...',
-    to: '/docs/faqs/ld-unknown-option/',
+    to: '/docs/faqs/errors/ld-unknown-option/',
     description:
       'Resolve Xcode/AIR SDK linker flag mismatches when packaging iOS applications.',
     ctaLabel: 'Fix linker error',
@@ -81,7 +93,7 @@ const FAQS = [
     tone: 'cyan',
     icon: <AlertIcon />,
     snippet: 'ld: warning: ...',
-    to: '/docs/faqs/ld-warning/',
+    to: '/docs/faqs/errors/ld-warning/',
     description:
       'Understand common iOS linker warnings during compilation and when action is required.',
     ctaLabel: 'Learn more',
@@ -93,7 +105,7 @@ const FAQS = [
     tone: 'violet',
     icon: <LockIcon />,
     snippet: '404 — Repository not found on GitHub',
-    to: '/docs/faqs/error-404/',
+    to: '/docs/faqs/account/error-404/',
     description:
       'Accept your GitHub organisation invite and verify account access for private extension repos.',
     ctaLabel: 'Fix access',

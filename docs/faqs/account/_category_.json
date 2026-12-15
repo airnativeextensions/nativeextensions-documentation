@@ -1,0 +1,15 @@
+{
+  "position": 3,
+  "label": "Account",
+  "key": "faq-account",
+  "collapsible": true,
+  "collapsed": false,
+  "className": "red",
+  "link": {
+    "type": "generated-index",
+    "title": "Account related FAQs"
+  },
+  "customProps": {
+    "description": "Account related FAQs"
+  }
+}

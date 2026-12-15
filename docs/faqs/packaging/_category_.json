@@ -1,0 +1,15 @@
+{
+  "position": 4,
+  "label": "Packaging",
+  "key": "faq-packaging",
+  "collapsible": true,
+  "collapsed": false,
+  "className": "red",
+  "link": {
+    "type": "generated-index",
+    "title": "Packaging related FAQs"
+  },
+  "customProps": {
+    "description": "Packaging related FAQs"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "position": 5,
+  "label": "Updates",
+  "key": "faq-updates",
+  "collapsible": true,
+  "collapsed": false,
+  "className": "red",
+  "link": {
+    "type": "generated-index",
+    "title": "Update related FAQs"
+  },
+  "customProps": {
+    "description": "Update related FAQs"
+  }
+}
