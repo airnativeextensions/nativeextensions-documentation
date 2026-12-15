@@ -1,0 +1,15 @@
+{
+  "position": 5,
+  "label": "Errors",
+  "key": "faq-errors",
+  "collapsible": true,
+  "collapsed": false,
+  "className": "red",
+  "link": {
+    "type": "generated-index",
+    "title": "Error related FAQs"
+  },
+  "customProps": {
+    "description": "Error related FAQs"
+  }
+}

@@ -158,17 +158,17 @@ const COMMON_FAQS = [
   },
   {
     label: 'Extension Context Creation Errors',
-    to: '/docs/faqs/error-context-create/',
+    to: '/docs/faqs/errors/error-context-create/',
     meta: 'Runtime',
   },
   {
     label: 'iOS ld: framework not found',
-    to: '/docs/faqs/ld-framework-not-found/',
+    to: '/docs/faqs/errors/ld-framework-not-found/',
     meta: 'Linker',
   },
   {
     label: 'GitHub 404 Repository Access',
-    to: '/docs/faqs/error-404/',
+    to: '/docs/faqs/account/error-404/',
     meta: 'Licensing',
   },
   {
