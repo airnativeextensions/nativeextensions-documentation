@@ -3,6 +3,9 @@ title: Toast
 sidebar_label: Toast
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 
 Displaying a toast is the simplest alert you can use. A toast is a small message displayed to the 
 user with no interaction. You can use these to provide small pieces of information to your user, 
@@ -11,18 +14,50 @@ such as a background process completing.
 It is a very simple dialog and requires no builder, simply call the `toast` function with the 
 string you wish to display:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 Dialog.service.toast( "An amazing toast" );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+Dialog.Instance.Toast( "An amazing toast" );
+```
+
+  </TabItem>
+</Tabs>
 
 
 ## Length
 
 You can select either a long or short time for the toast to be displayed. A short toast will be displayed for approximately 2 seconds and a long toast approximately 4 seconds.
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 Dialog.service.toast( "An amazing toast", Dialog.LENGTH_LONG );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+Dialog.Instance.Toast( "An amazing toast", Dialog.LENGTH_LONG );
+```
+
+  </TabItem>
+</Tabs>
 
 The default is a short toast (`Dialog.LENGTH_SHORT`).
 
@@ -31,18 +66,50 @@ The default is a short toast (`Dialog.LENGTH_SHORT`).
 
 You can set the background colour of the toast by providing the third parameter to the function. This is an RGB value used for the background area of the toast.
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 Dialog.service.toast( "An amazing toast", Dialog.LENGTH_SHORT, 0xFF0000 );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+Dialog.Instance.Toast( "An amazing toast", Dialog.LENGTH_SHORT, 0xFF0000 );
+```
+
+  </TabItem>
+</Tabs>
 
 
 ### Alpha 
 
 We have added the ability to set the alpha as well as the colour of the toast background. This is now the last parameter, for example to set the alpha to `0.5`:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 Dialog.service.toast( "An amazing toast", Dialog.LENGTH_SHORT, 0xFF0000, Gravity.BOTTOM, 0.5 );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+Dialog.Instance.Toast( "An amazing toast", Dialog.LENGTH_SHORT, 0xFF0000, Gravity.BOTTOM, 0.5f );
+```
+
+  </TabItem>
+</Tabs>
 
 
 
@@ -57,7 +124,23 @@ A standard toast notification appears near the bottom of the screen, centered ho
 
 For example to display a toast in the middle of the screen:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 Dialog.service.toast( "An amazing toast", Dialog.LENGTH_SHORT, 0x333333, Gravity.MIDDLE );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+Dialog.Instance.Toast( "An amazing toast", Dialog.LENGTH_SHORT, 0x333333, Gravity.MIDDLE );
+```
+
+  </TabItem>
+</Tabs>
 

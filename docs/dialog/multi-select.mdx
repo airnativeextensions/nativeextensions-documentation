@@ -3,6 +3,9 @@ title: Multi Select
 sidebar_label: Multi Select
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 
 A multi select dialog allows you to present a series of options to a user and allow the user to 
 select or deselect several of the options. Each option is presented in the dialog with a 
@@ -13,6 +16,12 @@ specified by calling `setValues` on the builder and passing an array of possible
 or values along with an array of Boolean values indicating the selected state of each 
 corresponding value.
 
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var multiSelect:DialogView = Dialog.service.create( 
@@ -46,3 +55,42 @@ private function multiSelect_closedHandler( event:DialogViewEvent ):void
 	multiSelect.dispose();
 }
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IDialogView multiSelect = Dialog.Instance.Create(
+		new MultiSelectBuilder()
+			.SetTitle( "Options" )
+			.SetAcceptLabel( "OK" )
+			.SetCancelLabel( "Cancel" )
+			.SetValues( new[] { "Vibration", "Rotation", "Fullscreen" }, new[] { true, true, false } )
+			.Build()
+		);
+
+multiSelect.Closed += MultiSelect_ClosedHandler;
+multiSelect.Cancelled += MultiSelect_ClosedHandler;
+multiSelect.Changed += MultiSelect_ChangedHandler;
+multiSelect.Show();
+
+...
+
+private void MultiSelect_ChangedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "multiSelect changed [ " + string.Join( ",", e.Indexes ) + " ] " + string.Join( ",", e.Values ) );
+}
+
+private void MultiSelect_ClosedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "multiSelect closed (" + e.Index + ") -> [ " + string.Join( ",", e.Indexes ) + " ] " + string.Join( ",", e.Values ) );
+	IDialogView multiSelect = sender as IDialogView;
+	multiSelect.Closed -= MultiSelect_ClosedHandler;
+	multiSelect.Cancelled -= MultiSelect_ClosedHandler;
+	multiSelect.Changed -= MultiSelect_ChangedHandler;
+	multiSelect.Dispose();
+}
+```
+
+  </TabItem>
+</Tabs>

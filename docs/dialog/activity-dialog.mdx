@@ -3,6 +3,9 @@ title: Activity Dialog
 sidebar_label: Activity Dialog
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 
 ![](images/activity.png)
 
@@ -13,6 +16,12 @@ spinner.
 
 An activity dialog is created by using an `ActivityBuilder`.
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 var activityDialog:DialogView = Dialog.service.create( 
 		new ActivityBuilder()
@@ -22,11 +31,42 @@ var activityDialog:DialogView = Dialog.service.create(
 activityDialog.show();
 ```
 
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IDialogView activityDialog = Dialog.Instance.Create(
+		new ActivityBuilder()
+			.SetTheme( new DialogTheme( DialogTheme.DEVICE_DEFAULT_DARK ) )
+			.Build()
+		);
+activityDialog.Show();
+```
+
+  </TabItem>
+</Tabs>
+
 To remove the activity dialog simply call `dismiss()` as below:
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 activityDialog.dismiss();
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+activityDialog.Dismiss();
+```
+
+  </TabItem>
+</Tabs>
 
 
 
@@ -36,6 +76,12 @@ iOS allows some minor additions to the display of the activity dialog. You can e
 
 On iOS you can also add some text below the animation by using the `setTitle` function. For example:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 new ActivityBuilder()
 	.setTheme( new DialogTheme( DialogTheme.DEVICE_DEFAULT_DARK ))
@@ -43,6 +89,20 @@ new ActivityBuilder()
 	.setTitle( "Test Title" )
 	.build()
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+new ActivityBuilder()
+	.SetTheme( new DialogTheme( DialogTheme.DEVICE_DEFAULT_DARK ) )
+	.SetStyle( DialogType.STYLE_SPINNER )
+	.SetTitle( "Test Title" )
+	.Build()
+```
+
+  </TabItem>
+</Tabs>
 
 | DialogType.STYLE_ANNULAR | DialogType.STYLE_SPINNER | 
 | --- | --- | 

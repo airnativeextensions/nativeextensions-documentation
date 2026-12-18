@@ -3,6 +3,9 @@ title: Custom Picker
 sidebar_label: Custom Picker
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 ![](images/custom-picker.png)
 
 A picker dialog allows you get present a series of 'spinners' to a user to select multiple values 
@@ -12,6 +15,12 @@ A picker dialog is created by using a `PickerDialogBuilder` which will create an
 `PickerDialogView`. Each spinner or column is created by calling `addColumn` on the builder and 
 passing an array of possible values and the index of the initially selected value.
 
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var picker:PickerDialogView = Dialog.service.create(
@@ -47,13 +56,69 @@ private function picker_closedHandler( event:DialogViewEvent ):void
 }
 ```
 
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IPickerDialogView picker = Dialog.Instance.CreatePickerDialog(
+		new PickerDialogBuilder()
+			.SetTitle( "Pick a Value" )
+			.SetCancelLabel( "Cancel" )
+			.SetAcceptLabel( "Done" )
+			.AddColumn( new[] { "Item 1", "Item 2", "Item 3" }, 2 )
+			.AddColumn( new[] { "1", "2", "3", "4", "5", "6" }, 1 )
+			.Build()
+	);
+
+picker.Closed += Picker_ClosedHandler;
+picker.Cancelled += Picker_ClosedHandler;
+picker.Changed += Picker_ChangedHandler;
+picker.Show();
+
+...
+
+private void Picker_ChangedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "picker changed [ " + string.Join( ",", e.Indexes ) + " ] " + string.Join( ",", e.Values ) );
+}
+
+private void Picker_ClosedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "picker closed (" + e.Index + ") -> [ " + string.Join( ",", e.Indexes ) + " ] " + string.Join( ",", e.Values ) );
+	IPickerDialogView picker = sender as IPickerDialogView;
+	picker.Closed -= Picker_ClosedHandler;
+	picker.Cancelled -= Picker_ClosedHandler;
+	picker.Changed -= Picker_ChangedHandler;
+	picker.Dispose();
+}
+```
+
+  </TabItem>
+</Tabs>
+
 
 ### Updating the selected indices
 
 You can change the selected items in the picker by using the `setSelectedIndex` method on the `PickerDialogView`.
 For example to change the index of the second column to the fourth value (indexes are zero based):
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 picker.setSelectedIndex( 1, 3 );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+picker.SetSelectedIndex( 1, 3 );
+```
+
+  </TabItem>
+</Tabs>
 

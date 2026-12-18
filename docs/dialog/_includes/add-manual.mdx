@@ -11,13 +11,6 @@ First step is always to add the extension to your development environment. Downl
 
 ### Dependencies
 
-Many of our extensions use some common libraries, for example, the Android Support libraries.
-
-We have to separate these libraries into separate extensions in order to avoid multiple versions of the libraries being included in your application and causing packaging conflicts. This means that you need to include some additional extensions in your application along with the main extension file.
-
-You will add these extensions as you do with any other extension, and you need to ensure it is packaged with your application.
-
-
 #### Core 
 
 The Core ANE is required by this ANE. You must include and package this extension in your application.
@@ -28,28 +21,8 @@ It also includes some centralised code for some common actions that can cause is
 You can access this extension here: [https://github.com/distriqt/ANE-Core](https://github.com/distriqt/ANE-Core).
 
 
-#### Android Support
+#### Android Dependencies
 
-The Android Support libraries encompass the Android Support, Android X and common Google libraries. 
+Android library dependencies (including AndroidX, Toasty, and ColorPickerView) are packaged via AIR's Gradle dependency support (AIR SDK 50.2+). Separate `androidx.*` dependency ANEs are no longer required for this extension.
 
-These libraries are specific to Android. There are no issues including these on all platforms, they are just **required** for Android.
-
-This extension requires the following extensions:
-
-- [`androidx.appcompat`](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.appcompat.ane)
-- [`androidx.core`](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.core.ane)
-- [`androidx.emoji2`](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.emoji2.ane)
-- [`androidx.vectordrawable`](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.vectordrawable.ane)
-
-You can access these extensions here: [https://github.com/distriqt/ANE-AndroidSupport](https://github.com/distriqt/ANE-AndroidSupport).
-
-
->
-> **Note**: if you have been using the older `com.distriqt.androidsupport.*` (Android Support) extensions you should remove these extensions and replace it with the `androidx` extensions listed above. This is the new version of the android support libraries and moving forward all our extensions will require AndroidX.
->
-
-
->
-> **Note:** The Google Play Services and Android Support ANEs are only **required** on Android devices. 
-> There are no issues packaging these extensions with all platforms as there are default implementations available which will allow your code to package without errors however if you are only building an iOS application feel free to remove the Google Play Services and Android Support ANEs from your application.
->
+> **Note**: If you are upgrading from an older version and no other extensions in your application require `androidx.appcompat`, `androidx.core`, `androidx.emoji2`, or `androidx.vectordrawable`, you can remove those dependency ANEs. See [Gradle Dependency Extensions](/docs/faqs/packaging/dependency-extensions/) for more details.

@@ -3,6 +3,9 @@ title: Date Time Dialog
 sidebar_label: Date Time Dialog
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 ![](images/datetime.png)
 
 The date/time dialog allows you to request input of a date and/or time from a user. It uses 
@@ -17,6 +20,12 @@ To create a `DateTimeDialogView` you pass the result of a `DateTimeDialogBuilder
 `Dialog.service.create()` function. You can then attach listeners and set and retrieve 
 the value displayed in the dialog using the `DateTimeDialogView` interface.
 
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var dateTime:DateTimeDialogView = Dialog.service.create( 
@@ -45,10 +54,48 @@ function dateTime_closedHandler( event:DialogViewEvent ):void
 {
 	var dateTime:DateTimeDialogView = DateTimeDialogView(event.currentTarget);
 	dateTime.removeEventListener( DialogViewEvent.CLOSED, dateTime_closedHandler );
-	dateTime.removeEventListener( DialogDateTimeEvent.SELECTED, dateTime_changedHandler );
+	dateTime.removeEventListener( DialogDateTimeEvent.SELECTED, dateTime_selectedHandler );
 	dateTime.dispose();
 }
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IDateTimeDialogView dateTime = Dialog.Instance.CreateDateTimeDialog(
+					new DateTimeDialogBuilder()
+						.SetMode( DialogType.MODE_TIME )
+						.SetTitle( "Select Time" )
+						.SetAcceptLabel( "ACCEPT" )
+						.SetCancelLabel( "Cancel" )
+						.Build()
+					);
+dateTime.SetTime( 9, 30 );
+
+dateTime.Closed += DateTime_ClosedHandler;
+dateTime.Selected += DateTime_SelectedHandler;
+
+dateTime.Show();
+
+
+
+void DateTime_SelectedHandler( object sender, DialogDateTimeEvent e )
+{
+	Debug.Log( e.Date.ToString() );
+}
+
+void DateTime_ClosedHandler( object sender, DialogViewEvent e )
+{
+	IDateTimeDialogView dateTime = sender as IDateTimeDialogView;
+	dateTime.Closed -= DateTime_ClosedHandler;
+	dateTime.Selected -= DateTime_SelectedHandler;
+	dateTime.Dispose();
+}
+```
+
+  </TabItem>
+</Tabs>
 
 
 ## iOS
@@ -61,6 +108,12 @@ On iOS versions previous to 14 used a "picker" style dialog using wheels to sele
 
 If you wish to retain the legacy style utilising the picker then you can call `usePickerIfAvailable()` on your builder:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 new DateTimeDialogBuilder()
 		.setMode( DialogType.MODE_TIME )
@@ -71,6 +124,22 @@ new DateTimeDialogBuilder()
 		.build()
 ```
 
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+new DateTimeDialogBuilder()
+		.SetMode( DialogType.MODE_TIME )
+		.SetTitle( "Select Time" )
+		.SetAcceptLabel( "ACCEPT" )
+		.SetCancelLabel( "Cancel" )
+		.UsePickerIfAvailable() // Forces picker / wheels usage on iOS
+		.Build()
+```
+
+  </TabItem>
+</Tabs>
+
 
 
 ## Adding a TODAY button
@@ -78,12 +147,31 @@ new DateTimeDialogBuilder()
 You can add a button to the dialog which will allow the user to select the current day
 by using the `setTodayLabel` method on the `DateTimeDialogBuilder`.
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 var builder:DateTimeDialogBuilder = new DateTimeDialogBuilder();
 // other options...
 
 builder.setTodayLabel( "Today" );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+var builder = new DateTimeDialogBuilder();
+// other options...
+
+builder.SetTodayLabel( "Today" );
+```
+
+  </TabItem>
+</Tabs>
 
 This will add an additional button to the dialog that will set the date to the current date 
 as reported by the user's device.

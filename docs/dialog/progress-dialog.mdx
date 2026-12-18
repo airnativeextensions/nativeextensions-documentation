@@ -3,6 +3,9 @@ title: Progress Dialog
 sidebar_label: Progress Dialog
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 ![](images/progress.png)
 
 A progress dialog can be used to show the progress of a long running process, such as downloading a file. 
@@ -11,6 +14,12 @@ an annular / circular fill.
 
 A progress dialog is created by using an `ProgressDialogBuilder`. The `create` function will return a 
 progress dialog specific `DialogView` represented by the `ProgressDialogView` class.
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var progressDialog:ProgressDialogView = Dialog.service.create( 
@@ -26,10 +35,36 @@ var progressDialog:ProgressDialogView = Dialog.service.create(
 progressDialog.show();
 ```
 
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IProgressDialogView progressDialog = Dialog.Instance.CreateProgressDialog(
+		new ProgressDialogBuilder()
+			.SetTitle( "A Long Process is happening" )
+			.SetMessage( "Loading..." )
+			.SetStyle( DialogType.STYLE_HORIZONTAL )
+			.SetCancelable( false )
+			.SetTheme( new DialogTheme( DialogTheme.DEVICE_DEFAULT_LIGHT ) )
+			.Build()
+		);
+
+progressDialog.Show();
+```
+
+  </TabItem>
+</Tabs>
+
 ## Updating Progress
 
 For a determinate progress dialog you can update the displayed value by calling `update` on the 
 `ProgressDialogView` instance.
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var progressInterval:uint;
@@ -78,6 +113,58 @@ private function progressDialog_closedHandler( event:DialogViewEvent ):void
 }
 ```
 
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+private double progress = 0;
+private IProgressDialogView progressDialog;
+
+if (Dialog.isSupported)
+{
+	progressDialog = Dialog.Instance.CreateProgressDialog(
+		new ProgressDialogBuilder()
+			.SetTitle( "A Long Process is happening" )
+			.SetMessage( "Loading..." )
+			.SetStyle( DialogType.STYLE_HORIZONTAL )
+			.SetCancelable( false )
+			.SetTheme( new DialogTheme( DialogTheme.DEVICE_DEFAULT_LIGHT ) )
+			.Build()
+		);
+	progressDialog.Closed += ProgressDialog_ClosedHandler;
+	progressDialog.Show();
+
+	progress = 0;
+	progressDialog.Update( progress );
+
+	StartCoroutine( UpdateProgress() );
+}
+
+...
+
+private IEnumerator UpdateProgress()
+{
+	while (progress < 1.0)
+	{
+		yield return new WaitForSeconds( 2.0f );
+		progress += 0.1; // Change the value by some amount
+		progressDialog.Update( progress );
+	}
+
+	progressDialog.Dismiss(); // Dismiss the dialog when complete
+}
+
+private void ProgressDialog_ClosedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "progress dialog closed" );
+	progressDialog.Closed -= ProgressDialog_ClosedHandler;
+	progressDialog.Dispose();
+}
+```
+
+  </TabItem>
+</Tabs>
+
 
 ## Updating Message
 
@@ -85,10 +172,28 @@ Similarly you can update the message displayed in the progress dialog by using t
 
 For example you could update the text to represent the percentage complete of the process the progress dialog is tracking:
 
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
+
 ```actionscript
 var percent:Number = ...;
 
 progressDialog.setMessage( "Loading " + percent + "% complete"  );
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+float percent = ...;
+
+progressDialog.SetMessage( "Loading " + percent + "% complete" );
+```
+
+  </TabItem>
+</Tabs>
 
 

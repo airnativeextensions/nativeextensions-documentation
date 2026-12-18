@@ -1,3 +1,28 @@
+### 2026.12.18 [v9.2.0]
+
+```
+This release introduces initial Unity plugin support for Dialog across Android, iOS, and tvOS, packaged alongside the AIR extension.
+
+On Android, transitive AndroidX dependency extensions have been removed in favour of Gradle dependencies, native libraries including AndroidX, Toasty (`1.5.2`), and ColorPickerView (`2.5.0`) have been updated, and a UI threading issue with the number picker has been fixed.
+
+On iOS and tvOS, the extension has been updated to the latest CoreNativeExtension framework with centralised logging and improved modal dialog presentation from the topmost active view controller.
+
+> This update requires:
+> - **Android**: API level `24+` (Android 7.0+)
+> - **iOS / tvOS**: `15.0+`
+
+### Updates
+
+feat(unity): add Unity wrapper and interface classes
+feat(unity,android): add Android implementation of the Unity plugin
+feat(unity,ios): add iOS and tvOS implementation of the Unity plugin
+feat(android): update Gradle dependencies (minSdkVersion 24, Toasty 1.5.2, ColorPickerView 2.5.0, latest AndroidX)
+feat(android): remove transitive Android extension dependencies in favour of Gradle dependencies (https://docs.airnativeextensions.com/docs/faqs/packaging/dependency-extensions/)
+feat(android,ios): update to latest core libraries including centralised logging and topmost view controller presentation
+fix(android): correct UI threading issue with the number picker
+feat(docs): add Unity documentation and update minimum platform requirements
+```
+
 ### 2026.02.05 [v9.1.0]
 
 ```

@@ -10,7 +10,7 @@ slug: /dialog
 
 The [Dialog](http://airnativeextensions.com/extension/com.distriqt.Dialog) extension 
 allows developers to display and interact with native alerts, dialogs and messages 
-on both Android and iOS.
+on Android, iOS, and tvOS.
 
 The simple API allows you to quickly integrate user responses in your AIR application 
 in just a few lines of code. Identical code base can be used across all platforms 
@@ -33,6 +33,7 @@ We provide complete guides to get you up and running with dialogs quickly and ea
 - Display simple alerts, toasts and single option dialogs;
 - Show progress of long processes using native progress dialogs;
 - Picker dialogs with multiple columns of custom values;
+- Colour picker dialog with optional alpha selection;
 - Use themes to best match the native UI to your application
 
 

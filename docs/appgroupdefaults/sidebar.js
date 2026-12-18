@@ -8,7 +8,12 @@ module.exports = [
     "id": "appgroupdefaults/index"
   },
   {
-    "Get Started": [
+    label: "Get Started",
+    type: "category",
+    collapsible: true,
+    collapsed: false,
+    description: "How to add this extension to your project",
+    items: [
       {
         "type": "category",
         "label": "Setup",
@@ -20,7 +25,12 @@ module.exports = [
       },
       "appgroupdefaults/add-the-extension",
       "appgroupdefaults/add-the-plugin"
-    ]
+    ],
+    "link": {
+      "slug": "/appgroupdefaults/get-started",
+      "type": "generated-index",
+      "title": "Get Started"
+    }
   },
   {
     "Usage": [

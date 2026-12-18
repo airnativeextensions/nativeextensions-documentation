@@ -8,13 +8,24 @@ module.exports = [
     "id": "dialog/index"
   },
   {
-    "Get Started": [
+    label: "Get Started",
+    type: "category",
+    collapsible: true,
+    collapsed: false,
+    description: "How to add this extension to your project",
+    items: [
       "dialog/add-the-extension",
-      "dialog/dialog-views-and-builders"
-    ]
+      "dialog/add-the-plugin"
+    ],
+    "link": {
+      "slug": "/dialog/get-started",
+      "type": "generated-index",
+      "title": "Get Started"
+    }
   },
   {
     "Usage": [
+      "dialog/dialog-views-and-builders",
       "dialog/toast",
       "dialog/alerts",
       "dialog/text-view-alert",

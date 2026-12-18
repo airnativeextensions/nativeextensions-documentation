@@ -3,6 +3,9 @@ title: Action Sheet
 sidebar_label: Action Sheet
 ---
 
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
 ![](images/actionsheet.png)
 
 Action sheets display a set of buttons representing several alternative choices to complete a 
@@ -12,6 +15,12 @@ list of actions or to confirm / cancel an action.
 The list is presented from the bottom of the screen.
 
 An Action Sheet is created by using an `ActionSheetBuilder`.
+
+<Tabs groupId="framework" defaultValue="air" values={[
+    {label: 'AIR', value: 'air'},
+    {label: 'Unity', value: 'unity'},
+  ]}>
+  <TabItem value="air" >
 
 ```actionscript
 var actionSheet:DialogView = Dialog.service.create( 
@@ -37,3 +46,34 @@ private function actionSheet_closedHandler( event:DialogViewEvent ):void
 	actionSheet.dispose();
 }
 ```
+
+  </TabItem>
+  <TabItem value="unity" >
+
+```csharp
+IDialogView actionSheet = Dialog.Instance.Create(
+		new ActionSheetBuilder()
+			.SetTitle( "Pick an Action" )
+			.SetMessage( "Pick one of the following amazing options" )
+			.AddAction( "The first action" )
+			.AddAction( "Second thing" )
+			.AddAction( "Cancel", DialogAction.STYLE_CANCEL )
+			.Build()
+		);
+
+actionSheet.Closed += ActionSheet_ClosedHandler;
+actionSheet.Show();
+
+...
+
+private void ActionSheet_ClosedHandler( object sender, DialogViewEvent e )
+{
+	Debug.Log( "actionSheet closed " + e.Index );
+	IDialogView actionSheet = sender as IDialogView;
+	actionSheet.Closed -= ActionSheet_ClosedHandler;
+	actionSheet.Dispose();
+}
+```
+
+  </TabItem>
+</Tabs>

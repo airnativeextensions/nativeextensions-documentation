@@ -5,13 +5,35 @@ The following should be added to your `extensions` node in your application desc
 
 ```xml
 <extensions>
-    <extensionID>com.distriqt.Dialog</extensionID>
-    <extensionID>com.distriqt.Core</extensionID>
-    
-	<extensionID>androidx.appcompat</extensionID>
-	<extensionID>androidx.core</extensionID>
-	<extensionID>androidx.emoji2</extensionID>
-	<extensionID>androidx.vectordrawable</extensionID>
+	<extensionID>com.distriqt.Dialog</extensionID>
+	<extensionID>com.distriqt.Core</extensionID>
 </extensions>
+```
+
+### Android
+
+Ensure your Android manifest additions specify a minimum SDK version of at least `24`:
+
+```xml
+<android>
+	<manifestAdditions><![CDATA[
+		<manifest android:installLocation="auto">
+			<uses-sdk android:minSdkVersion="24" />
+		</manifest>
+	]]></manifestAdditions>
+</android>
+```
+
+### iOS
+
+Ensure your iOS info additions specify a minimum OS version of at least `15.0`:
+
+```xml
+<iPhone>
+	<InfoAdditions><![CDATA[
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
+	]]></InfoAdditions>
+</iPhone>
 ```
 
