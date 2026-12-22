@@ -27,6 +27,15 @@ Use the table below to identify which replacement extension(s) correspond to the
 | Defaults (`SharedPreferences` / `NSUserDefaults`), Keychain, Settings & Preferences | [`com.distriqt.AppSettings`](/docs/appsettings/) | [AppSettings](#appsettings) |
 | Application State Events (`FOREGROUND`, `BACKGROUND`, `ACTIVATE`, `DEACTIVATE`) | [`com.distriqt.AppLifecycle`](/docs/applifecycle/) | [AppLifecycle](#applifecycle) |
 
+:::tip[Licensing & Access]
+- **Free:** [AppLifecycle](https://airnativeextensions.com/extension/com.distriqt.AppLifecycle) is free to use.
+- **Paid:** [Display](https://airnativeextensions.com/extension/com.distriqt.Display), [SystemInfo](https://airnativeextensions.com/extension/com.distriqt.SystemInfo), and [AppSettings](https://airnativeextensions.com/extension/com.distriqt.AppSettings) require a licence.
+
+**Existing Application subscribers:** The best way to migrate is to upgrade to the [Master Collection](https://airnativeextensions.com/package/1), which includes all four replacement extensions along with the rest of our catalogue. If you use Application alongside other ANEs, upgrading consolidates everything into a single subscription and renewal. When you upgrade, your existing licence is automatically discounted from the package price, so you won't pay twice for the time remaining on your current subscription.
+
+Prefer to move to just the individual extensions you need? [Contact us](https://airnativeextensions.com/contact) and we can arrange a custom discount when migrating to the new extension(s).
+:::
+
 :::warning[Migrate All Features Together to Avoid Conflicts]
 Do not package `com.distriqt.Application` alongside `Display`, `SystemInfo`, `AppSettings`, or `AppLifecycle` in the same build. Because the new extensions replace shared native listeners, lifecycle hooks, display configuration, and settings components, keeping `com.distriqt.Application` installed can cause native symbol, dependency, or runtime conflicts. Uninstall `com.distriqt.Application` and migrate all features you use to the corresponding replacement extensions in one pass.
 :::
