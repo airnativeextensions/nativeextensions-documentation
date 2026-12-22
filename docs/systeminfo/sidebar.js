@@ -9,7 +9,8 @@ module.exports = [
   },
   {
     "Get Started": [
-      "systeminfo/add-the-extension"
+      "systeminfo/add-the-extension",
+      "systeminfo/migrating-from-application"
     ]
   },
   {
@@ -19,11 +20,6 @@ module.exports = [
       "systeminfo/hardware",
       "systeminfo/device-state",
       "systeminfo/device-orientation-events"
-    ]
-  },
-  {
-    "Troubleshooting": [
-      "systeminfo/migrating-from-application"
     ]
   },
   {

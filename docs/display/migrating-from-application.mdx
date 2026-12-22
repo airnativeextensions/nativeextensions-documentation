@@ -1,0 +1,258 @@
+---
+title: Migrating from the Application Extension
+sidebar_label: Migrating
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The `com.distriqt.Display` extension replaces the **Display Modes**, **Cutouts / Safe Areas**, **Status & Navigation Bars**, **Display Metrics**, **Dark Mode (User Interface Style)**, and **Soft Keyboard** functionality from the deprecated `com.distriqt.Application` extension.
+
+This guide covers replacing the extension, updating your application descriptor, and migrating your ActionScript imports and API calls to `Display`.
+
+:::warning[Migrate All Application Features Together]
+Do not package `com.distriqt.Application` alongside `com.distriqt.Display` in the same build. Uninstall `com.distriqt.Application` and migrate all other `Application` features you use (such as [SystemInfo](/docs/systeminfo/migrating-from-application/), [AppSettings](/docs/appsettings/migrating-from-application/), or [AppLifecycle](/docs/applifecycle/migrating-from-application/)) in one pass to avoid native conflicts. See the [full migration guide](/news/2026/12/22/application-extension-deprecation) for an overview.
+:::
+
+## Replace the Extension
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Uninstall `com.distriqt.Application`, install `com.distriqt.Display` (alongside any other replacement extensions you need), and regenerate your application descriptor:
+
+```shell
+apm uninstall com.distriqt.Application
+apm install com.distriqt.Display
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Remove `com.distriqt.Application.ane` and add `com.distriqt.Display.ane` and `com.distriqt.Core.ane` to your project, along with `androidx.core.ane` and `com.jetbrains.kotlin.ane` for Android builds.
+2. Replace `<extensionID>com.distriqt.Application</extensionID>` in your application descriptor `<extensions>` block with `com.distriqt.Display` and its dependencies:
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.Display</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+    <extensionID>androidx.core</extensionID>
+    <extensionID>com.jetbrains.kotlin</extensionID>
+</extensions>
+```
+
+3. Update your iOS `<InfoAdditions>` to set a minimum iOS version of `13.0` and allow status bar style control:
+
+```xml
+<iPhone>
+    <InfoAdditions><![CDATA[
+        <key>MinimumOSVersion</key>
+        <string>13.0</string>
+
+        <key>UIViewControllerBasedStatusBarAppearance</key>
+        <false/>
+    ]]></InfoAdditions>
+</iPhone>
+```
+
+  </TabItem>
+</Tabs>
+
+:::info[Disable AIR Fullscreen Mode]
+Set `<fullScreen>false</fullScreen>` in `<initialWindow>` of your application descriptor so AIR does not interfere with native display modes, window insets, and keyboard measurements.
+:::
+
+## Update Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.Display` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` / `...display.Display` | `com.distriqt.extension.display.Display` |
+| `com.distriqt.extension.application.display.DisplayMode` | `com.distriqt.extension.display.DisplayMode` |
+| `com.distriqt.extension.application.display.LayoutMode` | `com.distriqt.extension.display.LayoutMode` |
+| `com.distriqt.extension.application.StatusBarStyle` | `com.distriqt.extension.display.StatusBarStyle` |
+| `com.distriqt.extension.application.display.NavigationBarStyle` | `com.distriqt.extension.display.NavigationBarStyle` |
+| `com.distriqt.extension.application.display.UserInterfaceStyle` | `com.distriqt.extension.display.UserInterfaceStyle` |
+| `com.distriqt.extension.application.DisplayMetrics` | `com.distriqt.extension.display.DisplayMetrics` |
+| `com.distriqt.extension.application.display.DisplayCutout` | `com.distriqt.extension.display.insets.DisplayCutout` |
+| `com.distriqt.extension.application.keyboard.SoftKeyboard` | `com.distriqt.extension.display.keyboard.SoftKeyboard` |
+| *(New in Display)* | `com.distriqt.extension.display.insets.WindowInsets` |
+| *(New in Display)* | `com.distriqt.extension.display.insets.Insets` |
+| *(New in Display)* | `com.distriqt.extension.display.events.UserInterfaceStyleEvent` |
+
+Update singleton and support checks (an application key is no longer required):
+
+```actionscript title="Before"
+if (Application.isSupported)
+{
+    ...
+}
+```
+
+```actionscript title="After"
+if (Display.isSupported)
+{
+    ...
+}
+```
+
+## Migrating Display Modes and Layout Modes
+
+Replace `Application.service.display.setDisplayMode()` with `Display.instance.setDisplayMode()` (both `Display.instance` and `Display.service` return the singleton):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Application;
+import com.distriqt.extension.application.display.DisplayMode;
+import com.distriqt.extension.application.display.LayoutMode;
+
+Application.service.display.setDisplayMode(
+    DisplayMode.FULLSCREEN,
+    LayoutMode.CUTOUT_SHORT_EDGES
+);
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.DisplayMode;
+import com.distriqt.extension.display.LayoutMode;
+
+Display.instance.setDisplayMode(
+    DisplayMode.FULLSCREEN,
+    LayoutMode.CUTOUT_SHORT_EDGES
+);
+```
+
+:::warning[Android 15 (API 35) Edge-to-Edge]
+On Android 15 devices when targeting API level 35+, apps are edge-to-edge by default and layout modes are treated as `LayoutMode.CUTOUT_ALWAYS`. Use `Display.instance.windowInsets.getSafeArea()` to pad interactive UI elements away from system bars and cutouts.
+:::
+
+## Migrating Cutouts to Window Insets and Safe Area
+
+Previously, `Application` exposed `willCutoutAffectView` and `getDisplayCutout()` directly on `Application.service.display`.
+
+In `Display`, safe areas and cutouts are unified under `Display.instance.windowInsets`:
+
+- Use `Display.instance.windowInsets.getSafeArea()` to retrieve an `Insets` object (`top`, `left`, `right`, `bottom`, plus a `scale( scaleFactor )` helper) representing all padding needed to clear notches, rounded corners, status bars, and navigation bars.
+- Use `Display.instance.windowInsets.getDisplayCutout()` when you specifically need cutout `boundingRects` or cutout-only safe insets.
+
+```actionscript title="Before"
+import com.distriqt.extension.application.display.DisplayCutout;
+
+if (Application.service.display.willCutoutAffectView)
+{
+    var cutout:DisplayCutout = Application.service.display.getDisplayCutout();
+    var topInset:int = cutout.safeInsetTop;
+}
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.insets.Insets;
+import com.distriqt.extension.display.insets.DisplayCutout;
+
+// Recommended: full safe area including status bar, navigation bar, and cutouts
+var safeArea:Insets = Display.instance.windowInsets.getSafeArea();
+var topInset:Number = safeArea.top;
+
+// Optional: detailed cutout bounding rectangles
+var cutout:DisplayCutout = Display.instance.windowInsets.getDisplayCutout();
+for each (var rect:Rectangle in cutout.boundingRects)
+{
+    // Area obscured by a display cutout
+}
+```
+
+## Migrating Status and Navigation Bars
+
+Update the imports and call `setStatusBarStyle()` and `setNavigationBarStyle()` on `Display.instance`:
+
+```actionscript title="Before"
+Application.service.display.setStatusBarStyle( StatusBarStyle.LIGHT );
+Application.service.display.setNavigationBarStyle( NavigationBarStyle.LIGHT );
+```
+
+```actionscript title="After"
+Display.instance.setStatusBarStyle( StatusBarStyle.LIGHT );
+Display.instance.setNavigationBarStyle( NavigationBarStyle.LIGHT );
+```
+
+:::note[Edge-to-Edge Bar Changes]
+Modern Android and iOS edge-to-edge layouts use transparent system bars rather than solid coloured bars. Because of this, `setStatusBarColour()`, `setNavigationBarColour()`, `setStatusBarHidden()`, `getStatusBarHeight()`, and `setBrightness()` are not carried over into `Display`:
+
+- Draw your own background behind the system bars if you want a solid bar colour, using `Display.instance.windowInsets.getSafeArea()` for sizing and padding.
+- Control status bar visibility across platforms using `Display.instance.setDisplayMode()` (`DisplayMode.NORMAL` shows the status bar; `DisplayMode.FULLSCREEN` and `DisplayMode.IMMERSIVE` hide it).
+:::
+
+## Migrating Display Metrics
+
+In `Application`, `displayMetrics` was a read-only property. In `Display`, retrieve it by calling `getDisplayMetrics()`:
+
+```actionscript title="Before"
+var metrics:DisplayMetrics = Application.service.display.displayMetrics;
+trace( metrics.densityDpi, metrics.screenWidth, metrics.screenHeight, metrics.scale, metrics.nativeScale );
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.DisplayMetrics;
+
+var metrics:DisplayMetrics = Display.instance.getDisplayMetrics();
+trace( metrics.densityDpi, metrics.screenWidth, metrics.screenHeight, metrics.scale, metrics.nativeScale );
+```
+
+## Migrating Dark Mode (User Interface Style)
+
+Update `userInterfaceStyle` to use `Display.instance`. `Display` also introduces `UserInterfaceStyleEvent.CHANGED` so you can react live when the user toggles Dark Mode:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.display.UserInterfaceStyle;
+
+var style:String = Application.service.display.userInterfaceStyle;
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.UserInterfaceStyle;
+import com.distriqt.extension.display.events.UserInterfaceStyleEvent;
+
+var style:String = Display.instance.userInterfaceStyle;
+Display.instance.addEventListener( UserInterfaceStyleEvent.CHANGED, uiStyleChangedHandler );
+
+function uiStyleChangedHandler( event:UserInterfaceStyleEvent ):void
+{
+    if (event.style == UserInterfaceStyle.DARK)
+    {
+        // Switch to dark theme
+    }
+    else
+    {
+        // Switch to light theme
+    }
+}
+```
+
+## Migrating Soft Keyboard
+
+Move references from `Application.service.keyboard` to `Display.instance.keyboard`. Calling `init()` is no longer required:
+
+```actionscript title="Before"
+Application.service.keyboard.init();
+Application.service.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_ACTIVATE, keyboard_activateHandler );
+Application.service.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_DEACTIVATE, keyboard_deactivateHandler );
+var kbHeight:int = Application.service.keyboard.height;
+Application.service.keyboard.show();
+```
+
+```actionscript title="After"
+Display.instance.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_ACTIVATE, keyboard_activateHandler );
+Display.instance.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_DEACTIVATE, keyboard_deactivateHandler );
+var kbHeight:int = Display.instance.keyboard.height;
+Display.instance.keyboard.show();
+```

@@ -1,0 +1,142 @@
+---
+title: Migrating from the Application Extension
+sidebar_label: Migrating
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The `com.distriqt.AppLifecycle` extension replaces the **Application State Events** (`ACTIVATE`, `DEACTIVATE`, `FOREGROUND`, and `BACKGROUND`) from the deprecated `com.distriqt.Application` extension.
+
+This guide covers replacing the extension, updating your application descriptor, and migrating your ActionScript imports and lifecycle event listeners to `AppLifecycle`.
+
+:::warning[Migrate All Application Features Together]
+Do not package `com.distriqt.Application` alongside `com.distriqt.AppLifecycle` in the same build. Uninstall `com.distriqt.Application` and migrate all other `Application` features you use (such as [Display](/docs/display/migrating-from-application/), [SystemInfo](/docs/systeminfo/migrating-from-application/), or [AppSettings](/docs/appsettings/migrating-from-application/)) in one pass to avoid native conflicts. See the [full migration guide](/news/2026/12/22/application-extension-deprecation) for an overview.
+:::
+
+## Replace the Extension
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Uninstall `com.distriqt.Application`, install `com.distriqt.AppLifecycle` (alongside any other replacement extensions you need), and regenerate your application descriptor:
+
+```shell
+apm uninstall com.distriqt.Application
+apm install com.distriqt.AppLifecycle
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Remove `com.distriqt.Application.ane` and add `com.distriqt.AppLifecycle.ane` and `com.distriqt.Core.ane` to your project, along with `androidx.core.ane` and `com.jetbrains.kotlin.ane` for Android builds.
+2. Replace `<extensionID>com.distriqt.Application</extensionID>` in your application descriptor `<extensions>` block with `com.distriqt.AppLifecycle` and its dependencies:
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.AppLifecycle</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+    <extensionID>androidx.core</extensionID>
+    <extensionID>com.jetbrains.kotlin</extensionID>
+</extensions>
+```
+
+  </TabItem>
+</Tabs>
+
+## Update Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.AppLifecycle` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.applifecycle.AppLifecycle` |
+| `com.distriqt.extension.application.events.ApplicationStateEvent` | `com.distriqt.extension.applifecycle.events.AppLifecycleEvent` |
+
+Update singleton and support checks (an application key is no longer required):
+
+```actionscript title="Before"
+if (Application.isSupported)
+{
+    ...
+}
+```
+
+```actionscript title="After"
+if (AppLifecycle.isSupported)
+{
+    ...
+}
+```
+
+## Migrating Lifecycle Event Listeners
+
+All four event constants (`ACTIVATE`, `DEACTIVATE`, `FOREGROUND`, `BACKGROUND`) and deactivation reason codes (`CODE_HOME`, `CODE_LOCK`) map directly onto `AppLifecycleEvent`:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Application;
+import com.distriqt.extension.application.events.ApplicationStateEvent;
+
+if (Application.isSupported)
+{
+    Application.service.addEventListener( ApplicationStateEvent.ACTIVATE, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.DEACTIVATE, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.FOREGROUND, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.BACKGROUND, stateEventHandler );
+}
+
+function stateEventHandler( event:ApplicationStateEvent ):void
+{
+    if (event.type == ApplicationStateEvent.BACKGROUND)
+    {
+        // Application entered the background
+    }
+    else if (event.type == ApplicationStateEvent.FOREGROUND)
+    {
+        // Application returned to the foreground
+    }
+    else if (event.type == ApplicationStateEvent.DEACTIVATE && event.code == ApplicationStateEvent.CODE_LOCK)
+    {
+        // Screen was locked
+    }
+}
+```
+
+```actionscript title="After"
+import com.distriqt.extension.applifecycle.AppLifecycle;
+import com.distriqt.extension.applifecycle.events.AppLifecycleEvent;
+
+if (AppLifecycle.isSupported)
+{
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.ACTIVATE, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.DEACTIVATE, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.FOREGROUND, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.BACKGROUND, stateEventHandler );
+}
+
+function stateEventHandler( event:AppLifecycleEvent ):void
+{
+    if (event.type == AppLifecycleEvent.BACKGROUND)
+    {
+        // Application entered the background
+    }
+    else if (event.type == AppLifecycleEvent.FOREGROUND)
+    {
+        // Application returned to the foreground
+    }
+    else if (event.type == AppLifecycleEvent.DEACTIVATE && event.code == AppLifecycleEvent.CODE_LOCK)
+    {
+        // Screen was locked
+    }
+}
+```
+
+:::note[Event Type Strings]
+The underlying event type strings changed from `"applicationstate:*"` to `"applifecycle:*"`. Always reference the `AppLifecycleEvent` constants rather than hardcoded strings.
+:::
