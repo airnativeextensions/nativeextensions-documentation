@@ -1,0 +1,901 @@
+---
+title: Migrating from the Deprecated Application Extension
+description: A step-by-step migration guide for moving from the deprecated com.distriqt.Application extension to Display, SystemInfo, AppSettings, and AppLifecycle.
+authors: [ marchbold ]
+tags: [application, display, systeminfo, appsettings, applifecycle, migration, apm, airsdk]
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+> The `com.distriqt.Application` extension is now deprecated. Its functionality has been separated into four focused, modern extensions: **Display**, **SystemInfo**, **AppSettings**, and **AppLifecycle**.
+
+Over the years, `com.distriqt.Application` grew into a catch-all extension bundling display modes, cutouts, system information, user defaults, keychain, native settings, lifecycle events, and legacy AIR workarounds. Splitting these responsibilities into dedicated extensions keeps your builds leaner, brings APIs in line with modern iOS and Android requirements (such as edge-to-edge window insets, AndroidX Preferences, and Gradle dependencies), and expands desktop support across macOS, Windows, and tvOS.
+
+You only need to install the replacement extensions for the features your application actually uses. However, we strongly recommend migrating all of your `Application` usage in one pass and removing `com.distriqt.Application` completely, rather than keeping it packaged alongside the new extensions, to avoid native conflicts and overlapping lifecycle or display handlers.
+
+{/* truncate */}
+
+## Feature Mapping
+
+Use the table below to identify which replacement extension(s) correspond to the `com.distriqt.Application` features in your project:
+
+| Legacy `Application` Feature | Replacement Extension | Guide |
+| --- | --- | --- |
+| Display Modes, Cutouts / Safe Areas, Status & Navigation Bars, Display Metrics, Dark Mode, Soft Keyboard | [`com.distriqt.Display`](/docs/display/) | [Display](#display) |
+| Hardware Info, OS Info, Unique Device ID, Locale, TimeZone, Device State, Orientation Events, `isiOSAppOnMac` | [`com.distriqt.SystemInfo`](/docs/systeminfo/) | [SystemInfo](#systeminfo) |
+| Defaults (`SharedPreferences` / `NSUserDefaults`), Keychain, Settings & Preferences | [`com.distriqt.AppSettings`](/docs/appsettings/) | [AppSettings](#appsettings) |
+| Application State Events (`FOREGROUND`, `BACKGROUND`, `ACTIVATE`, `DEACTIVATE`) | [`com.distriqt.AppLifecycle`](/docs/applifecycle/) | [AppLifecycle](#applifecycle) |
+
+:::warning[Migrate All Features Together to Avoid Conflicts]
+Do not package `com.distriqt.Application` alongside `Display`, `SystemInfo`, `AppSettings`, or `AppLifecycle` in the same build. Because the new extensions replace shared native listeners, lifecycle hooks, display configuration, and settings components, keeping `com.distriqt.Application` installed can cause native symbol, dependency, or runtime conflicts. Uninstall `com.distriqt.Application` and migrate all features you use to the corresponding replacement extensions in one pass.
+:::
+
+:::tip[No Application Key Required]
+None of the replacement extensions require an application key. If your project still calls the legacy `Application.init( APPLICATION_KEY )` method, you can safely delete that call when migrating.
+:::
+
+---
+
+## Display
+
+The [`com.distriqt.Display`](/docs/display/) extension replaces all display, system bar, cutout, metrics, dark mode, and soft keyboard functionality from `com.distriqt.Application`, and upgrades cutout handling to modern **Window Insets / Safe Area** APIs designed for edge-to-edge Android 15+ and iOS displays.
+
+For full reference details, see the [Display Documentation](/docs/display/), the [Display Migration Guide](/docs/display/migrating-from-application/), and our [Edge-to-Edge Displays guide](/news/2025/12/16/edge-to-edge-displays).
+
+### Installation
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Uninstall `com.distriqt.Application` (alongside installing any other replacement extensions you need), install `com.distriqt.Display`, and regenerate your application descriptor:
+
+```shell
+apm uninstall com.distriqt.Application
+apm install com.distriqt.Display
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Remove `com.distriqt.Application.ane` and add `com.distriqt.Display.ane` and `com.distriqt.Core.ane` to your project, along with `androidx.core.ane` and `com.jetbrains.kotlin.ane` for Android builds.
+2. Replace `<extensionID>com.distriqt.Application</extensionID>` in your application descriptor `<extensions>` block with `com.distriqt.Display` (alongside any other replacement extensions you are migrating to):
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.Display</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+    <extensionID>androidx.core</extensionID>
+    <extensionID>com.jetbrains.kotlin</extensionID>
+</extensions>
+```
+
+3. Update your iOS `<InfoAdditions>` to set a minimum iOS version of `13.0` and allow status bar style control:
+
+```xml
+<iPhone>
+    <InfoAdditions><![CDATA[
+        <key>MinimumOSVersion</key>
+        <string>13.0</string>
+
+        <key>UIViewControllerBasedStatusBarAppearance</key>
+        <false/>
+    ]]></InfoAdditions>
+</iPhone>
+```
+
+  </TabItem>
+</Tabs>
+
+:::info[Disable AIR Fullscreen Mode]
+As with the old extension, set `<fullScreen>false</fullScreen>` in `<initialWindow>` of your application descriptor so AIR does not interfere with native display modes, window insets, and keyboard measurements.
+:::
+
+### Code Changes
+
+#### Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.Display` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` / `...display.Display` | `com.distriqt.extension.display.Display` |
+| `com.distriqt.extension.application.display.DisplayMode` | `com.distriqt.extension.display.DisplayMode` |
+| `com.distriqt.extension.application.display.LayoutMode` | `com.distriqt.extension.display.LayoutMode` |
+| `com.distriqt.extension.application.StatusBarStyle` | `com.distriqt.extension.display.StatusBarStyle` |
+| `com.distriqt.extension.application.display.NavigationBarStyle` | `com.distriqt.extension.display.NavigationBarStyle` |
+| `com.distriqt.extension.application.display.UserInterfaceStyle` | `com.distriqt.extension.display.UserInterfaceStyle` |
+| `com.distriqt.extension.application.DisplayMetrics` | `com.distriqt.extension.display.DisplayMetrics` |
+| `com.distriqt.extension.application.display.DisplayCutout` | `com.distriqt.extension.display.insets.DisplayCutout` |
+| `com.distriqt.extension.application.keyboard.SoftKeyboard` | `com.distriqt.extension.display.keyboard.SoftKeyboard` |
+| *(New in Display)* | `com.distriqt.extension.display.insets.WindowInsets` |
+| *(New in Display)* | `com.distriqt.extension.display.insets.Insets` |
+| *(New in Display)* | `com.distriqt.extension.display.events.UserInterfaceStyleEvent` |
+
+#### Display Modes and Layout Modes
+
+Replace `Application.service.display.setDisplayMode()` with `Display.instance.setDisplayMode()` (both `Display.instance` and `Display.service` return the singleton):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Application;
+import com.distriqt.extension.application.display.DisplayMode;
+import com.distriqt.extension.application.display.LayoutMode;
+
+Application.service.display.setDisplayMode(
+    DisplayMode.FULLSCREEN,
+    LayoutMode.CUTOUT_SHORT_EDGES
+);
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.DisplayMode;
+import com.distriqt.extension.display.LayoutMode;
+
+if (Display.isSupported)
+{
+    Display.instance.setDisplayMode(
+        DisplayMode.FULLSCREEN,
+        LayoutMode.CUTOUT_SHORT_EDGES
+    );
+}
+```
+
+:::warning[Android 15 (API 35) Edge-to-Edge]
+On Android 15 devices when targeting API level 35+, apps are edge-to-edge by default and layout modes are treated as `LayoutMode.CUTOUT_ALWAYS`. Use `Display.instance.windowInsets.getSafeArea()` to pad interactive UI elements away from system bars and cutouts.
+:::
+
+#### Window Insets and Safe Area
+
+Previously, `Application` exposed `willCutoutAffectView` and `getDisplayCutout()` directly on `Application.service.display`.
+
+In `Display`, safe areas and cutouts are unified under `Display.instance.windowInsets`:
+
+- Use `Display.instance.windowInsets.getSafeArea()` to retrieve an `Insets` object (`top`, `left`, `right`, `bottom`, plus a convenient `scale( scaleFactor )` helper) representing all padding needed to clear notches, rounded corners, status bars, and navigation bars.
+- Use `Display.instance.windowInsets.getDisplayCutout()` when you specifically need cutout `boundingRects` or cutout-only safe insets.
+
+```actionscript title="Before"
+import com.distriqt.extension.application.display.DisplayCutout;
+
+if (Application.service.display.willCutoutAffectView)
+{
+    var cutout:DisplayCutout = Application.service.display.getDisplayCutout();
+    var topInset:int = cutout.safeInsetTop;
+}
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.insets.Insets;
+import com.distriqt.extension.display.insets.DisplayCutout;
+
+// Recommended: full safe area including status bar, navigation bar, and cutouts
+var safeArea:Insets = Display.instance.windowInsets.getSafeArea();
+var topInset:Number = safeArea.top;
+
+// Optional: detailed cutout bounding rectangles
+var cutout:DisplayCutout = Display.instance.windowInsets.getDisplayCutout();
+for each (var rect:Rectangle in cutout.boundingRects)
+{
+    // Area obscured by a display cutout
+}
+```
+
+#### Status and Navigation Bars
+
+Update the imports and call `setStatusBarStyle()` and `setNavigationBarStyle()` on `Display.instance`:
+
+```actionscript title="Before"
+Application.service.display.setStatusBarStyle( StatusBarStyle.LIGHT );
+Application.service.display.setNavigationBarStyle( NavigationBarStyle.LIGHT );
+```
+
+```actionscript title="After"
+Display.instance.setStatusBarStyle( StatusBarStyle.LIGHT );
+Display.instance.setNavigationBarStyle( NavigationBarStyle.LIGHT );
+```
+
+:::note[Edge-to-Edge Bar Changes]
+Modern Android and iOS edge-to-edge layouts use transparent system bars rather than solid coloured bars. Because of this, `setStatusBarColour()`, `setNavigationBarColour()`, `setStatusBarHidden()`, and `getStatusBarHeight()` are not carried over into `Display`:
+
+- Draw your own background behind the system bars if you want a solid bar colour, using `Display.instance.windowInsets.getSafeArea()` for sizing and padding.
+- Control status bar visibility across platforms using `Display.instance.setDisplayMode()` (`DisplayMode.NORMAL` shows the status bar; `DisplayMode.FULLSCREEN` and `DisplayMode.IMMERSIVE` hide it).
+:::
+
+#### Display Metrics
+
+In `Application`, `displayMetrics` was a read-only property. In `Display`, retrieve it by calling `getDisplayMetrics()`:
+
+```actionscript title="Before"
+var metrics:DisplayMetrics = Application.service.display.displayMetrics;
+trace( metrics.densityDpi, metrics.screenWidth, metrics.screenHeight, metrics.scale, metrics.nativeScale );
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.DisplayMetrics;
+
+var metrics:DisplayMetrics = Display.instance.getDisplayMetrics();
+trace( metrics.densityDpi, metrics.screenWidth, metrics.screenHeight, metrics.scale, metrics.nativeScale );
+```
+
+#### Dark Mode (User Interface Style)
+
+Update `userInterfaceStyle` to use `Display.instance`. `Display` also introduces `UserInterfaceStyleEvent.CHANGED` so you can react live when the user toggles Dark Mode:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.display.UserInterfaceStyle;
+
+var style:String = Application.service.display.userInterfaceStyle;
+```
+
+```actionscript title="After"
+import com.distriqt.extension.display.Display;
+import com.distriqt.extension.display.UserInterfaceStyle;
+import com.distriqt.extension.display.events.UserInterfaceStyleEvent;
+
+var style:String = Display.instance.userInterfaceStyle;
+Display.instance.addEventListener( UserInterfaceStyleEvent.CHANGED, uiStyleChangedHandler );
+
+function uiStyleChangedHandler( event:UserInterfaceStyleEvent ):void
+{
+    if (event.style == UserInterfaceStyle.DARK)
+    {
+        // Switch to dark theme
+    }
+    else
+    {
+        // Switch to light theme
+    }
+}
+```
+
+#### Soft Keyboard
+
+Move references from `Application.service.keyboard` to `Display.instance.keyboard`. Calling `init()` is no longer required:
+
+```actionscript title="Before"
+Application.service.keyboard.init();
+Application.service.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_ACTIVATE, keyboard_activateHandler );
+Application.service.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_DEACTIVATE, keyboard_deactivateHandler );
+var kbHeight:int = Application.service.keyboard.height;
+Application.service.keyboard.show();
+```
+
+```actionscript title="After"
+Display.instance.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_ACTIVATE, keyboard_activateHandler );
+Display.instance.keyboard.addEventListener( SoftKeyboardEvent.SOFT_KEYBOARD_DEACTIVATE, keyboard_deactivateHandler );
+var kbHeight:int = Display.instance.keyboard.height;
+Display.instance.keyboard.show();
+```
+
+---
+
+## SystemInfo
+
+The [`com.distriqt.SystemInfo`](/docs/systeminfo/) extension replaces the device, hardware, operating system, unique device ID, locale, time zone, device state, and device orientation functionality from `com.distriqt.Application`. In addition to **Android** and **iOS**, `SystemInfo` adds full desktop support for **macOS** and **Windows**.
+
+For full reference details, see the [SystemInfo Documentation](/docs/systeminfo/) and the [SystemInfo Migration Guide](/docs/systeminfo/migrating-from-application/).
+
+### Installation
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Install `com.distriqt.SystemInfo`, configure any extension options, and regenerate your application descriptor:
+
+```shell
+apm install com.distriqt.SystemInfo
+apm project config set com.distriqt.SystemInfo
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Add `com.distriqt.SystemInfo.ane` and `com.distriqt.Core.ane` to your project, along with `androidx.core.ane` and `com.jetbrains.kotlin.ane` for Android builds.
+2. Add the extension IDs to your application descriptor `<extensions>` block:
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.SystemInfo</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+    <extensionID>androidx.core</extensionID>
+    <extensionID>com.jetbrains.kotlin</extensionID>
+</extensions>
+```
+
+  </TabItem>
+</Tabs>
+
+### Code Changes
+
+#### Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.SystemInfo` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.systeminfo.SystemInfo` |
+| `com.distriqt.extension.application.Device` (hardware fields & `yearClass`) | `com.distriqt.extension.systeminfo.hardware.Hardware` (`SystemInfo.instance.hardware`) |
+| `com.distriqt.extension.application.Device` (state & orientation) | `com.distriqt.extension.systeminfo.DeviceState` (`SystemInfo.instance.deviceState`) |
+| `com.distriqt.extension.application.IDType` | `com.distriqt.extension.systeminfo.UniqueIDType` |
+| `com.distriqt.extension.application.OperatingSystem` | `com.distriqt.extension.systeminfo.software.OperatingSystem` |
+| `com.distriqt.extension.application.Locale` | `com.distriqt.extension.systeminfo.time.Locale` |
+| `com.distriqt.extension.application.TimeZone` | `com.distriqt.extension.systeminfo.time.TimeZone` |
+| `com.distriqt.extension.application.DeviceOrientation` | `com.distriqt.extension.systeminfo.DeviceOrientation` |
+| `com.distriqt.extension.application.events.DeviceStateEvent` | `com.distriqt.extension.systeminfo.events.DeviceStateEvent` |
+| `com.distriqt.extension.application.events.DeviceOrientationEvent` | `com.distriqt.extension.systeminfo.events.DeviceOrientationEvent` |
+
+#### Unique Device ID
+
+Replace `Application.service.device.uniqueId()` and `IDType` with `SystemInfo.instance.uniqueId()` and `UniqueIDType`:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Application;
+import com.distriqt.extension.application.IDType;
+
+var deviceId:String = Application.service.device.uniqueId(
+    IDType.VENDOR,
+    true,
+    function ( identifier:String ):void
+    {
+        trace( "ID (VENDOR): " + identifier );
+    }
+);
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.SystemInfo;
+import com.distriqt.extension.systeminfo.UniqueIDType;
+
+if (SystemInfo.isSupported)
+{
+    var deviceId:String = SystemInfo.instance.uniqueId(
+        UniqueIDType.VENDOR,
+        true,
+        function ( identifier:String ):void
+        {
+            trace( "ID (VENDOR): " + identifier );
+        }
+    );
+}
+```
+
+:::note[Desktop Unique IDs]
+On desktop platforms, `uniqueId()` returns `IOPlatformUUID` on macOS (persisted in Keychain when `persistent = true`) and `MachineGuid` on Windows (persisted in the current user's registry when `persistent = true`).
+:::
+
+#### Hardware and Year Class
+
+Device hardware properties and `yearClass` moved from `Application.service.device` to `SystemInfo.instance.hardware` (which also adds `architecture`, such as `arm64` or `x64`):
+
+```actionscript title="Before"
+trace( Application.service.device.name );
+trace( Application.service.device.brand );
+trace( Application.service.device.manufacturer );
+trace( Application.service.device.device );
+trace( Application.service.device.model );
+trace( Application.service.device.product );
+trace( Application.service.device.yearClass );
+```
+
+```actionscript title="After"
+trace( SystemInfo.instance.hardware.name );
+trace( SystemInfo.instance.hardware.brand );
+trace( SystemInfo.instance.hardware.manufacturer );
+trace( SystemInfo.instance.hardware.device );
+trace( SystemInfo.instance.hardware.model );
+trace( SystemInfo.instance.hardware.product );
+trace( SystemInfo.instance.hardware.architecture );
+trace( SystemInfo.instance.hardware.yearClass );
+```
+
+#### Operating System Information
+
+Operating system details moved from `Application.service.device.os` to `SystemInfo.instance.os`. Note that `api_level` has been renamed to camelCase `apiLevel`:
+
+```actionscript title="Before"
+trace( Application.service.device.os.name );
+trace( Application.service.device.os.type );
+trace( Application.service.device.os.version );
+trace( Application.service.device.os.api_level );
+var onMac:Boolean = Application.service.device.isiOSAppOnMac;
+```
+
+```actionscript title="After"
+trace( SystemInfo.instance.os.name );
+trace( SystemInfo.instance.os.type );
+trace( SystemInfo.instance.os.version );
+trace( SystemInfo.instance.os.apiLevel );
+var onMac:Boolean = SystemInfo.instance.isiOSAppOnMac;
+```
+
+#### Locale and Time Zone
+
+`locale` and `localTimeZone` moved directly onto `SystemInfo.instance` (and `TimeZone` now also exposes `abbreviation` and `description`):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Locale;
+import com.distriqt.extension.application.TimeZone;
+
+var locale:Locale = Application.service.device.locale;
+var timezone:TimeZone = Application.service.device.localTimeZone;
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.time.Locale;
+import com.distriqt.extension.systeminfo.time.TimeZone;
+
+var locale:Locale = SystemInfo.instance.locale;
+var timezone:TimeZone = SystemInfo.instance.localTimeZone;
+```
+
+#### Device State
+
+Power save mode, idle mode, and automatic time checks moved to `SystemInfo.instance.deviceState`. Importantly, the four getter **methods** in `Application` are now read-only **properties** (no parentheses):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.events.DeviceStateEvent;
+
+var powerSave:Boolean = Application.service.device.isPowerSaveMode();
+var idleMode:Boolean = Application.service.device.isDeviceIdleMode();
+var autoTime:Boolean = Application.service.device.isAutoTimeEnabled();
+var autoTZ:Boolean = Application.service.device.isAutoTimeZoneEnabled();
+
+Application.service.device.addEventListener( DeviceStateEvent.POWER_SAVE_MODE_CHANGED, powerSaveHandler );
+Application.service.device.addEventListener( DeviceStateEvent.IDLE_MODE_CHANGED, idleModeHandler );
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.events.DeviceStateEvent;
+
+var powerSave:Boolean = SystemInfo.instance.deviceState.isPowerSaveMode;
+var idleMode:Boolean = SystemInfo.instance.deviceState.isDeviceIdleMode;
+var autoTime:Boolean = SystemInfo.instance.deviceState.isAutoTimeEnabled;
+var autoTZ:Boolean = SystemInfo.instance.deviceState.isAutoTimeZoneEnabled;
+
+SystemInfo.instance.deviceState.addEventListener( DeviceStateEvent.POWER_SAVE_MODE_CHANGED, powerSaveHandler );
+SystemInfo.instance.deviceState.addEventListener( DeviceStateEvent.IDLE_MODE_CHANGED, idleModeHandler );
+```
+
+#### Device Orientation Events
+
+Orientation queries and listeners moved from `Application.service.device` to `SystemInfo.instance.deviceState`:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.DeviceOrientation;
+import com.distriqt.extension.application.events.DeviceOrientationEvent;
+
+var orientation:String = Application.service.device.deviceOrientation;
+Application.service.device.addEventListener( DeviceOrientationEvent.CHANGED, orientationChangedHandler );
+Application.service.device.startGeneratingDeviceOrientationEvents();
+// ...
+Application.service.device.stopGeneratingDeviceOrientationEvents();
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.DeviceOrientation;
+import com.distriqt.extension.systeminfo.events.DeviceOrientationEvent;
+
+var orientation:String = SystemInfo.instance.deviceState.deviceOrientation;
+SystemInfo.instance.deviceState.addEventListener( DeviceOrientationEvent.CHANGED, orientationChangedHandler );
+SystemInfo.instance.deviceState.startGeneratingDeviceOrientationEvents();
+// ...
+SystemInfo.instance.deviceState.stopGeneratingDeviceOrientationEvents();
+```
+
+#### Desktop Integration (macOS & Windows)
+
+One of the primary reasons for migrating to `SystemInfo` is expanded desktop support, with native implementations now available for **macOS** and **Windows** alongside Android and iOS. If you are bringing a mobile project to Desktop:
+
+- Ensure you package the native extensions for Windows and macOS.
+- Note that `uniqueId()` on desktop behaves differently from mobile (relying on hardware UUIDs such as `IOPlatformUUID` on macOS and `MachineGuid` on Windows rather than vendor IDs), so test your licensing or analytics logic accordingly.
+- Thoroughly test your application on all target platforms, paying special attention to platform-specific functionality such as orientation events (which require an orientation sensor).
+
+---
+
+## AppSettings
+
+The [`com.distriqt.AppSettings`](/docs/appsettings/) extension replaces the **Defaults**, **Keychain**, and **Settings & Preferences** functionality from `com.distriqt.Application`. It also adds support for **tvOS** and **macOS** (for `defaults`, `scopedDefaults`, and `keychain`) and uses `SharedObject` as a fallback on unsupported platforms.
+
+For full reference details, see the [AppSettings Documentation](/docs/appsettings/) and the dedicated [AppSettings Migration Guide](/docs/appsettings/migrating-from-application/).
+
+### Installation
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Install `com.distriqt.AppSettings` and regenerate your application descriptor:
+
+```shell
+apm install com.distriqt.AppSettings
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Add `com.distriqt.AppSettings.ane` to your project and ensure `com.distriqt.Core.ane` is included. (AndroidX dependencies for `AppSettings` are handled via AIR's Gradle dependency support on AIR SDK 50.2+, so separate `androidx.*` dependency ANEs are not required for this extension; see [Dependency Extensions](/docs/faqs/packaging/dependency-extensions/).)
+2. Add the extension IDs to your application descriptor `<extensions>` block:
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.AppSettings</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+</extensions>
+```
+
+3. Ensure your minimum OS versions meet the requirements:
+   - **Android:** `<uses-sdk android:minSdkVersion="23" />`
+   - **iOS / tvOS:** `<key>MinimumOSVersion</key><string>15.0</string>`
+   - **macOS:** `12.0`
+4. **Android Settings manifest update:** If you use `settings`, replace the old `SettingsActivity` entry in `<manifestAdditions>`:
+
+```xml title="Before"
+<activity
+    android:name="com.distriqt.extension.application.settings.SettingsActivity"
+    android:label="Settings"
+    android:exported="false" />
+```
+
+```xml title="After"
+<activity
+    android:name="com.distriqt.extension.appsettings.settings.SettingsActivity"
+    android:theme="@style/Theme.AppCompat.DayNight"
+    android:label="Settings" />
+```
+
+:::important[AppCompat Theme Required]
+The new Android `SettingsActivity` extends `AppCompatActivity` and hosts an AndroidX `PreferenceFragmentCompat`. Setting `android:theme="@style/Theme.AppCompat.DayNight"` (or another `Theme.AppCompat` theme) is required to prevent a runtime crash when opening the settings screen.
+:::
+
+  </TabItem>
+</Tabs>
+
+### Code Changes
+
+#### Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.AppSettings` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.appsettings.AppSettings` |
+| `com.distriqt.extension.application.Defaults` | `com.distriqt.extension.appsettings.KeyValueStore` |
+| `com.distriqt.extension.application.Keychain` | `com.distriqt.extension.appsettings.Keychain` |
+| `com.distriqt.extension.application.Settings` | `com.distriqt.extension.appsettings.Settings` |
+| `com.distriqt.extension.application.events.DefaultsEvent` | `com.distriqt.extension.appsettings.events.KeyValueStoreEvent` |
+| `com.distriqt.extension.application.events.SettingsEvent` | `com.distriqt.extension.appsettings.events.SettingsEvent` |
+
+```actionscript title="Before"
+if (Application.isSupported)
+{
+    ...
+}
+```
+
+```actionscript title="After"
+if (AppSettings.isSupported)
+{
+    ...
+}
+```
+
+:::note[Default Platform Support]
+Unlike `Application.isSupported`, `AppSettings.isSupported` returns `true` on default platforms (Windows, Linux, `adl`) because `defaults` and `scopedDefaults` fall back to AIR `SharedObject`. Check `AppSettings.service.keychain.isSupported` and `AppSettings.service.settings.isSupported` directly for feature-specific availability.
+:::
+
+#### Defaults
+
+In `Application`, a single `Application.service.defaults` instance exposed a `useSharedDefaults` flag (defaulting to `false` on Android).
+
+In `AppSettings`, `useSharedDefaults` has been removed and replaced by two dedicated `KeyValueStore` accessors:
+
+- `AppSettings.service.defaults`: **Shared** application defaults (`PreferenceManager.getDefaultSharedPreferences` on Android, `NSUserDefaults.standardUserDefaults` on Apple platforms).
+- `AppSettings.service.scopedDefaults`: **Scoped** defaults isolated from other libraries (`"dt_application_defaults"` `SharedPreferences` on Android, `dt_application_defaults.`-prefixed keys in `NSUserDefaults.standardUserDefaults` on Apple platforms).
+
+**Existing User Data Compatibility**
+
+| Previous `Application` Usage | Platform | Existing Data Location in `AppSettings` |
+| --- | --- | --- |
+| `Application.service.defaults` (`useSharedDefaults = false`, default) | Android | `AppSettings.service.scopedDefaults` |
+| `Application.service.defaults` (`useSharedDefaults = true`) | Android | `AppSettings.service.defaults` |
+| `Application.service.defaults` (any `useSharedDefaults`) | iOS | `AppSettings.service.defaults` |
+
+**If you previously set `useSharedDefaults = true` (for example, to read GDPR / IABTCF values):**
+
+```actionscript title="Before"
+Application.service.defaults.useSharedDefaults = true;
+var tcString:String = Application.service.defaults.getString( "IABTCF_TCString" );
+```
+
+```actionscript title="After"
+var tcString:String = AppSettings.service.defaults.getString( "IABTCF_TCString" );
+```
+
+**If you previously used `Application.service.defaults` with the default (`useSharedDefaults = false`):**
+
+- On **Android**, existing keys are already stored in `AppSettings.service.scopedDefaults`.
+- On **iOS**, `Application` wrote directly to `NSUserDefaults.standardUserDefaults`, so existing keys are in `AppSettings.service.defaults`.
+
+To standardise on `AppSettings.service.scopedDefaults` across all platforms while preserving existing iOS user data (or vice versa for Android), run a one-time startup migration for your known keys:
+
+```actionscript
+private static const MIGRATED_KEY:String = "myapp_scoped_defaults_migrated";
+
+if (!AppSettings.service.scopedDefaults.getBoolean( MIGRATED_KEY ))
+{
+    var legacyValue:String = AppSettings.service.defaults.getString( "my_setting" );
+    var scopedValue:String = AppSettings.service.scopedDefaults.getString( "my_setting" );
+    if (legacyValue != null && legacyValue.length > 0 &&
+        (scopedValue == null || scopedValue.length == 0))
+    {
+        AppSettings.service.scopedDefaults.setString( "my_setting", legacyValue );
+    }
+
+    AppSettings.service.scopedDefaults.setBoolean( MIGRATED_KEY, true );
+    AppSettings.service.scopedDefaults.save();
+}
+```
+
+**Defaults Change Events**
+
+Replace `DefaultsEvent.CHANGED` with `KeyValueStoreEvent.CHANGED` (the event type string is now `"keyvalue:changed"`, so always use the constant):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.events.DefaultsEvent;
+Application.service.defaults.addEventListener( DefaultsEvent.CHANGED, defaults_changedHandler );
+```
+
+```actionscript title="After"
+import com.distriqt.extension.appsettings.events.KeyValueStoreEvent;
+AppSettings.service.defaults.addEventListener( KeyValueStoreEvent.CHANGED, defaults_changedHandler );
+// or on scopedDefaults:
+AppSettings.service.scopedDefaults.addEventListener( KeyValueStoreEvent.CHANGED, scopedDefaults_changedHandler );
+```
+
+#### Keychain
+
+Existing iOS Keychain items are **100% compatible**. `AppSettings` uses the same `Security.framework` generic-password query (`kSecAttrService` and optional `kSecAttrAccessGroup`), so no data migration is required. Keychain is now also supported on **tvOS** and **macOS**.
+
+```actionscript title="Before"
+if (Application.service.keychain.isSupported)
+{
+    Application.service.keychain.set( "token", value );
+    var token:String = Application.service.keychain.get( "token" );
+    Application.service.keychain.remove( "token" );
+}
+```
+
+```actionscript title="After"
+if (AppSettings.service.keychain.isSupported)
+{
+    AppSettings.service.keychain.set( "token", value );
+    var token:String = AppSettings.service.keychain.get( "token" );
+    AppSettings.service.keychain.remove( "token" );
+}
+```
+
+#### Settings and Preferences
+
+Existing user preference values are **100% compatible** on both iOS (`NSUserDefaults.standardUserDefaults`) and Android (`PreferenceManager.getDefaultSharedPreferences`).
+
+- **iOS:** Keep your existing `Settings.bundle` packaged at the application root with no changes.
+- **Android:** Register `com.distriqt.extension.appsettings.settings.SettingsActivity` with `@style/Theme.AppCompat.DayNight` (see step 1) and keep `res/xml/settings.xml` packaged as an AIR custom resource using AndroidX-compatible preference tags (`EditTextPreference`, `SwitchPreference`, `CheckBoxPreference`, `ListPreference`, `MultiSelectListPreference`).
+- **ActionScript:** Replace `Application.service.settings` with `AppSettings.service.settings` and update the `SettingsEvent` import. `Settings` now extends `KeyValueStore`, so `getObject()`, `setObject()`, `remove()`, and `save()` are also available directly on `settings`.
+
+```actionscript title="Before"
+import com.distriqt.extension.application.events.SettingsEvent;
+
+if (Application.service.settings.isSupported)
+{
+    Application.service.settings.addEventListener( SettingsEvent.CHANGED, settings_changedHandler );
+    Application.service.settings.openSettingsScreen();
+}
+```
+
+```actionscript title="After"
+import com.distriqt.extension.appsettings.events.SettingsEvent;
+
+if (AppSettings.service.settings.isSupported)
+{
+    AppSettings.service.settings.addEventListener( SettingsEvent.CHANGED, settings_changedHandler );
+    AppSettings.service.settings.openSettingsScreen();
+}
+```
+
+---
+
+## AppLifecycle
+
+The [`com.distriqt.AppLifecycle`](/docs/applifecycle/) extension replaces the **Application State Events** (`ACTIVATE`, `DEACTIVATE`, `FOREGROUND`, and `BACKGROUND`) from `com.distriqt.Application`, giving you reliable foreground/background detection without false triggers from overlays, dialogs, or system control centres.
+
+For full reference details, see the [AppLifecycle Documentation](/docs/applifecycle/) and the [AppLifecycle Migration Guide](/docs/applifecycle/migrating-from-application/).
+
+### Installation
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Install `com.distriqt.AppLifecycle` and regenerate your application descriptor:
+
+```shell
+apm install com.distriqt.AppLifecycle
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Add `com.distriqt.AppLifecycle.ane` and `com.distriqt.Core.ane` to your project.
+2. For Android builds, ensure the required dependency ANEs (`androidx.core.ane`, `com.jetbrains.kotlin.ane`) are included alongside `com.distriqt.Core.ane`.
+3. Update your `<extensions>` block in your application descriptor:
+
+```xml
+<extensions>
+    <extensionID>com.distriqt.AppLifecycle</extensionID>
+    <extensionID>com.distriqt.Core</extensionID>
+    <extensionID>androidx.core</extensionID>
+    <extensionID>com.jetbrains.kotlin</extensionID>
+</extensions>
+```
+
+  </TabItem>
+</Tabs>
+
+### Code Changes
+
+#### Imports and Class References
+
+| `com.distriqt.Application` | `com.distriqt.AppLifecycle` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.applifecycle.AppLifecycle` |
+| `com.distriqt.extension.application.events.ApplicationStateEvent` | `com.distriqt.extension.applifecycle.events.AppLifecycleEvent` |
+
+#### Lifecycle Event Listeners
+
+All four event constants (`ACTIVATE`, `DEACTIVATE`, `FOREGROUND`, `BACKGROUND`) and deactivation reason codes (`CODE_HOME`, `CODE_LOCK`) map directly onto `AppLifecycleEvent`:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Application;
+import com.distriqt.extension.application.events.ApplicationStateEvent;
+
+if (Application.isSupported)
+{
+    Application.service.addEventListener( ApplicationStateEvent.ACTIVATE, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.DEACTIVATE, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.FOREGROUND, stateEventHandler );
+    Application.service.addEventListener( ApplicationStateEvent.BACKGROUND, stateEventHandler );
+}
+
+function stateEventHandler( event:ApplicationStateEvent ):void
+{
+    if (event.type == ApplicationStateEvent.BACKGROUND)
+    {
+        // Application entered the background
+    }
+    else if (event.type == ApplicationStateEvent.FOREGROUND)
+    {
+        // Application returned to the foreground
+    }
+    else if (event.type == ApplicationStateEvent.DEACTIVATE && event.code == ApplicationStateEvent.CODE_LOCK)
+    {
+        // Screen was locked
+    }
+}
+```
+
+```actionscript title="After"
+import com.distriqt.extension.applifecycle.AppLifecycle;
+import com.distriqt.extension.applifecycle.events.AppLifecycleEvent;
+
+if (AppLifecycle.isSupported)
+{
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.ACTIVATE, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.DEACTIVATE, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.FOREGROUND, stateEventHandler );
+    AppLifecycle.service.addEventListener( AppLifecycleEvent.BACKGROUND, stateEventHandler );
+}
+
+function stateEventHandler( event:AppLifecycleEvent ):void
+{
+    if (event.type == AppLifecycleEvent.BACKGROUND)
+    {
+        // Application entered the background
+    }
+    else if (event.type == AppLifecycleEvent.FOREGROUND)
+    {
+        // Application returned to the foreground
+    }
+    else if (event.type == AppLifecycleEvent.DEACTIVATE && event.code == AppLifecycleEvent.CODE_LOCK)
+    {
+        // Screen was locked
+    }
+}
+```
+
+:::note[Event Type Strings]
+The underlying event type strings changed from `"applicationstate:*"` to `"applifecycle:*"`. Always reference the `AppLifecycleEvent` constants rather than hardcoded strings.
+:::
+
+---
+
+## Features Not Carried Over
+
+A few older or platform-restricted features from `com.distriqt.Application` have not been carried over into the four replacement extensions:
+
+- **Legacy AIR workarounds (`blackScreenHelper()`, `backButtonHelper()`, `addBitmapOverlay()` / `removeBitmapOverlay()`):** These addressed bugs in older AIR and Android releases (Android 4.x and AIR 32 / API 28) that have long since been resolved in modern AIR SDK builds.
+- **Alarm Manager & Auto Start on Boot:** Android has progressively restricted background activity launches and exact alarms on modern OS versions. For background work or scheduled user alerts, consider [`com.distriqt.JobScheduler`](/docs/jobscheduler/) or [`com.distriqt.Notifications`](/docs/notifications/).
+- **Phone Number (`device.phone`):** Unsupported on iOS and heavily restricted on modern Android versions.
+- **Status/Navigation Bar Background Colours & Brightness (`setStatusBarColour()`, `setNavigationBarColour()`, `setBrightness()`):** Modern edge-to-edge UIs favour transparent system bars with icon styling (`setStatusBarStyle()` / `setNavigationBarStyle()`) and safe area insets via `Display`.
+- **Android Storage Paths (`getFilesDir()` / `getExternalFilesDir()`) & Accessibility (`voiceOverEnabled`):** Standard AIR `File` APIs (such as `File.applicationStorageDirectory`) cover application-private storage across platforms.
+
+---
+
+## Final Cleanup
+
+Before building and testing, make sure all references to `com.distriqt.extension.application.*` are replaced and `com.distriqt.Application` is completely removed from your project so it cannot conflict with the replacement extensions:
+
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm">
+
+Uninstall `com.distriqt.Application` and regenerate your application descriptor so any obsolete manifest entries and extension IDs are removed cleanly:
+
+```shell
+apm uninstall com.distriqt.Application
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Remove `com.distriqt.Application.ane` from your project and IDE library path.
+2. Remove `<extensionID>com.distriqt.Application</extensionID>` from your application descriptor `<extensions>` block.
+3. Remove any obsolete `com.distriqt.extension.application.*` activities or receivers (such as `SettingsActivity`, `ApplicationStartupReceiver`, `AlarmReceiver`, or `AlarmActivity`) from your Android `<manifestAdditions>`.
+
+  </TabItem>
+</Tabs>
+
+Finally, build and test on every target platform, paying special attention to existing user defaults/settings persistence on upgrade, edge-to-edge safe area layout on Android 15+ and iOS, and unique ID behaviour if you are also targeting macOS or Windows.
+
+## Further Reading
+
+- [Display Documentation](/docs/display/), [Display Migration Guide](/docs/display/migrating-from-application/), & [Edge-to-Edge Displays Guide](/news/2025/12/16/edge-to-edge-displays)
+- [SystemInfo Documentation](/docs/systeminfo/) & [SystemInfo Migration Guide](/docs/systeminfo/migrating-from-application/)
+- [AppSettings Documentation](/docs/appsettings/) & [AppSettings Migration Guide](/docs/appsettings/migrating-from-application/)
+- [AppLifecycle Documentation](/docs/applifecycle/) & [AppLifecycle Migration Guide](/docs/applifecycle/migrating-from-application/)
+
+:::info[Missing Functionality?]
+If your project relies on functionality from `com.distriqt.Application` that has not been migrated to the new extensions, please let us know. Reach out via our [Contact Us](https://airnativeextensions.com/contact) page with details of what you need and we can advise on alternatives or consider bringing that functionality across.
+:::
