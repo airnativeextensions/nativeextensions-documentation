@@ -33,6 +33,8 @@ continually improving and updating the extensions for OS updates and feature req
 
 The [documentation site](https://docs.airnativeextensions.com/docs/systeminfo) forms the best source of detailed documentation for the extension along with the [asdocs](https://docs.airnativeextensions.com/asdocs/systeminfo). 
 
+If you are upgrading from the deprecated `com.distriqt.Application` extension, see the [Migration Guide](./migrating-from-application.mdx).
+
 Quick Example: 
 
 ```actionscript title="AIR"

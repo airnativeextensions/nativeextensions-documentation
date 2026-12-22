@@ -1,94 +1,252 @@
 ---
 title: Migrating from the Application Extension
-sidebar_label: Migrating from Application
+sidebar_label: Migrating
 ---
 
-Transitioning your project from the Application ANE to the new SystemInfo ANE is straightforward, but it does require a few specific steps to ensure your cross-platform logic remains intact. 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-This guide assumes you are only using the system-related features of the Application extension. 
+The `com.distriqt.SystemInfo` extension replaces the **Unique Device ID**, **Hardware & Year Class**, **Operating System**, **Locale & Time Zone**, **Device State**, and **Device Orientation Events** functionality from the deprecated `com.distriqt.Application` extension, while expanding support to **macOS** and **Windows** alongside **Android** and **iOS**.
 
-If you are using the Application extension for display related features, consider implementing the [Display](/docs/display) extension. 
+This guide covers replacing the extension, updating your application descriptor, and migrating your ActionScript imports and API calls to `SystemInfo`.
 
-If you are using the Application extension for storing user data, consider implementing the [AppGroupDefaults](/docs/appgroupdefaults) extension.
+:::warning[Migrate All Application Features Together]
+Do not package `com.distriqt.Application` alongside `com.distriqt.SystemInfo` in the same build. Uninstall `com.distriqt.Application` and migrate all other `Application` features you use (such as [Display](/docs/display/migrating-from-application/), [AppSettings](/docs/appsettings/migrating-from-application/), or [AppLifecycle](/docs/applifecycle/migrating-from-application/)) in one pass to avoid native conflicts. See the [full migration guide](/news/2026/12/22/application-extension-deprecation) for an overview.
+:::
 
+## Replace the Extension
 
+<Tabs
+  groupId="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
 
-### Step 1: Update Extension Dependencies
+  <TabItem value="apm">
 
-First, remove the Application extension from your project dependencies and add the SystemInfo extension instead. Make sure to include the latest version of SystemInfo that supports all your target platforms (Android, iOS, macOS, Windows).
+Uninstall `com.distriqt.Application`, install `com.distriqt.SystemInfo` (alongside any other replacement extensions you need), configure any extension options, and regenerate your application descriptor:
 
-Don't forget to update your -app.xml. You'll need to add the new extension ID:
+```shell
+apm uninstall com.distriqt.Application
+apm install com.distriqt.SystemInfo
+apm project config set com.distriqt.SystemInfo
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual">
+
+1. Remove `com.distriqt.Application.ane` and add `com.distriqt.SystemInfo.ane` and `com.distriqt.Core.ane` to your project, along with `androidx.core.ane` and `com.jetbrains.kotlin.ane` for Android builds.
+2. Replace `<extensionID>com.distriqt.Application</extensionID>` in your application descriptor `<extensions>` block with `com.distriqt.SystemInfo` and its dependencies:
 
 ```xml
 <extensions>
     <extensionID>com.distriqt.SystemInfo</extensionID>
-    
-    <!-- Dependencies for SystemInfo -->
     <extensionID>com.distriqt.Core</extensionID>
     <extensionID>androidx.core</extensionID>
     <extensionID>com.jetbrains.kotlin</extensionID>
 </extensions>
 ```
 
-### Step 2: Update Import Statements
+  </TabItem>
+</Tabs>
 
-Update your ActionScript import statements to reference the SystemInfo classes instead of those from the Application extension. For example:
+## Update Imports and Class References
 
-```actionscript
-// Old import from Application extension
+| `com.distriqt.Application` | `com.distriqt.SystemInfo` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.systeminfo.SystemInfo` |
+| `com.distriqt.extension.application.Device` (hardware fields & `yearClass`) | `com.distriqt.extension.systeminfo.hardware.Hardware` (`SystemInfo.instance.hardware`) |
+| `com.distriqt.extension.application.Device` (state & orientation) | `com.distriqt.extension.systeminfo.DeviceState` (`SystemInfo.instance.deviceState`) |
+| `com.distriqt.extension.application.IDType` | `com.distriqt.extension.systeminfo.UniqueIDType` |
+| `com.distriqt.extension.application.OperatingSystem` | `com.distriqt.extension.systeminfo.software.OperatingSystem` |
+| `com.distriqt.extension.application.Locale` | `com.distriqt.extension.systeminfo.time.Locale` |
+| `com.distriqt.extension.application.TimeZone` | `com.distriqt.extension.systeminfo.time.TimeZone` |
+| `com.distriqt.extension.application.DeviceOrientation` | `com.distriqt.extension.systeminfo.DeviceOrientation` |
+| `com.distriqt.extension.application.events.DeviceStateEvent` | `com.distriqt.extension.systeminfo.events.DeviceStateEvent` |
+| `com.distriqt.extension.application.events.DeviceOrientationEvent` | `com.distriqt.extension.systeminfo.events.DeviceOrientationEvent` |
+
+Update singleton and support checks (an application key is no longer required):
+
+```actionscript title="Before"
+if (Application.isSupported)
+{
+    ...
+}
+```
+
+```actionscript title="After"
+if (SystemInfo.isSupported)
+{
+    ...
+}
+```
+
+## Migrating Unique Device ID
+
+Replace `Application.service.device.uniqueId()` and `IDType` with `SystemInfo.instance.uniqueId()` and `UniqueIDType`:
+
+```actionscript title="Before"
 import com.distriqt.extension.application.Application;
-import com.distriqt.extension.application.IDType
-```
+import com.distriqt.extension.application.IDType;
 
-```actionscript
-// New import from SystemInfo extension
-import com.distriqt.extension.systeminfo.SystemInfo;
-import com.distriqt.extension.systeminfo.UniqueIDType;
-```
-
-
-### Step 3: Replace Application Calls with SystemInfo Calls
-
-
-Next, replace any calls to the Application extension's system-related methods with their SystemInfo counterparts. Below are some common replacements:
-
-```actionscript
-var deviceId:String = Application.service.device.uniqueId( 
-    IDType.SERVICE,
-    true,
-    function ( identifier:String ):void
-    {
-        message( "ID (VENDOR): " + identifier );
-    }
- );
-
-var os:String = Application.service.device.os.name;
-``` 
-
-should be replaced with:
-
-```actionscript
-var deviceId:String = SystemInfo.instance.uniqueId( 
-    UniqueIDType.VENDOR, 
+var deviceId:String = Application.service.device.uniqueId(
+    IDType.VENDOR,
     true,
     function ( identifier:String ):void
     {
         trace( "ID (VENDOR): " + identifier );
     }
- );
-
-var os:String = SystemInfo.instance.os.name;
+);
 ```
 
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.SystemInfo;
+import com.distriqt.extension.systeminfo.UniqueIDType;
 
-### Step 4: Desktop Integration (macOS & Windows)
+var deviceId:String = SystemInfo.instance.uniqueId(
+    UniqueIDType.VENDOR,
+    true,
+    function ( identifier:String ):void
+    {
+        trace( "ID (VENDOR): " + identifier );
+    }
+);
+```
 
-One of the primary reasons for this migration is expanded support. If you are moving a mobile project to Desktop:
+:::note[Desktop Unique IDs]
+On desktop platforms, `uniqueId()` returns `IOPlatformUUID` on macOS (persisted in Keychain when `persistent = true`) and `MachineGuid` on Windows (persisted in the current user's registry when `persistent = true`). Test licensing or analytics logic if you are expanding a mobile app to desktop.
+:::
+
+## Migrating Hardware and Year Class
+
+Device hardware properties and `yearClass` moved from `Application.service.device` to `SystemInfo.instance.hardware` (which also adds `architecture`, such as `arm64` or `x64`):
+
+```actionscript title="Before"
+trace( Application.service.device.name );
+trace( Application.service.device.brand );
+trace( Application.service.device.manufacturer );
+trace( Application.service.device.device );
+trace( Application.service.device.model );
+trace( Application.service.device.product );
+trace( Application.service.device.yearClass );
+```
+
+```actionscript title="After"
+trace( SystemInfo.instance.hardware.name );
+trace( SystemInfo.instance.hardware.brand );
+trace( SystemInfo.instance.hardware.manufacturer );
+trace( SystemInfo.instance.hardware.device );
+trace( SystemInfo.instance.hardware.model );
+trace( SystemInfo.instance.hardware.product );
+trace( SystemInfo.instance.hardware.architecture );
+trace( SystemInfo.instance.hardware.yearClass );
+```
+
+## Migrating Operating System Information
+
+Operating system details moved from `Application.service.device.os` to `SystemInfo.instance.os`. Note that `api_level` has been renamed to camelCase `apiLevel`:
+
+```actionscript title="Before"
+trace( Application.service.device.os.name );
+trace( Application.service.device.os.type );
+trace( Application.service.device.os.version );
+trace( Application.service.device.os.api_level );
+var onMac:Boolean = Application.service.device.isiOSAppOnMac;
+```
+
+```actionscript title="After"
+trace( SystemInfo.instance.os.name );
+trace( SystemInfo.instance.os.type );
+trace( SystemInfo.instance.os.version );
+trace( SystemInfo.instance.os.apiLevel );
+var onMac:Boolean = SystemInfo.instance.isiOSAppOnMac;
+```
+
+## Migrating Locale and Time Zone
+
+`locale` and `localTimeZone` moved directly onto `SystemInfo.instance` (and `TimeZone` now also exposes `abbreviation` and `description`):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.Locale;
+import com.distriqt.extension.application.TimeZone;
+
+var locale:Locale = Application.service.device.locale;
+var timezone:TimeZone = Application.service.device.localTimeZone;
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.time.Locale;
+import com.distriqt.extension.systeminfo.time.TimeZone;
+
+var locale:Locale = SystemInfo.instance.locale;
+var timezone:TimeZone = SystemInfo.instance.localTimeZone;
+```
+
+## Migrating Device State
+
+Power save mode, idle mode, and automatic time checks moved to `SystemInfo.instance.deviceState`. The four getter **methods** in `Application` are now read-only **properties** (no parentheses):
+
+```actionscript title="Before"
+import com.distriqt.extension.application.events.DeviceStateEvent;
+
+var powerSave:Boolean = Application.service.device.isPowerSaveMode();
+var idleMode:Boolean = Application.service.device.isDeviceIdleMode();
+var autoTime:Boolean = Application.service.device.isAutoTimeEnabled();
+var autoTZ:Boolean = Application.service.device.isAutoTimeZoneEnabled();
+
+Application.service.device.addEventListener( DeviceStateEvent.POWER_SAVE_MODE_CHANGED, powerSaveHandler );
+Application.service.device.addEventListener( DeviceStateEvent.IDLE_MODE_CHANGED, idleModeHandler );
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.events.DeviceStateEvent;
+
+var powerSave:Boolean = SystemInfo.instance.deviceState.isPowerSaveMode;
+var idleMode:Boolean = SystemInfo.instance.deviceState.isDeviceIdleMode;
+var autoTime:Boolean = SystemInfo.instance.deviceState.isAutoTimeEnabled;
+var autoTZ:Boolean = SystemInfo.instance.deviceState.isAutoTimeZoneEnabled;
+
+SystemInfo.instance.deviceState.addEventListener( DeviceStateEvent.POWER_SAVE_MODE_CHANGED, powerSaveHandler );
+SystemInfo.instance.deviceState.addEventListener( DeviceStateEvent.IDLE_MODE_CHANGED, idleModeHandler );
+```
+
+## Migrating Device Orientation Events
+
+Orientation queries and listeners moved from `Application.service.device` to `SystemInfo.instance.deviceState`:
+
+```actionscript title="Before"
+import com.distriqt.extension.application.DeviceOrientation;
+import com.distriqt.extension.application.events.DeviceOrientationEvent;
+
+var orientation:String = Application.service.device.deviceOrientation;
+Application.service.device.addEventListener( DeviceOrientationEvent.CHANGED, orientationChangedHandler );
+Application.service.device.startGeneratingDeviceOrientationEvents();
+// ...
+Application.service.device.stopGeneratingDeviceOrientationEvents();
+```
+
+```actionscript title="After"
+import com.distriqt.extension.systeminfo.DeviceOrientation;
+import com.distriqt.extension.systeminfo.events.DeviceOrientationEvent;
+
+var orientation:String = SystemInfo.instance.deviceState.deviceOrientation;
+SystemInfo.instance.deviceState.addEventListener( DeviceOrientationEvent.CHANGED, orientationChangedHandler );
+SystemInfo.instance.deviceState.startGeneratingDeviceOrientationEvents();
+// ...
+SystemInfo.instance.deviceState.stopGeneratingDeviceOrientationEvents();
+```
+
+## Desktop Integration (macOS & Windows)
+
+One of the primary reasons for this migration is expanded platform support, with full native implementations now available for **macOS** and **Windows** alongside Android and iOS. If you are bringing a mobile project to Desktop:
 
 - Ensure you package the native extensions for Windows and macOS.
-- Note that `uniqueId` on desktop may behave differently than mobile (relying on hardware UUIDs rather than vendor IDs), so test your licensing or analytics logic accordingly.
+- Note that `uniqueId()` on desktop behaves differently from mobile (relying on hardware UUIDs such as `IOPlatformUUID` on macOS and `MachineGuid` on Windows rather than vendor IDs), so test your licensing or analytics logic accordingly.
+- Check platform-specific capabilities such as device orientation events, which are only available on devices with an orientation sensor (generally excluding macOS machines and most Windows devices).
 
+## Testing
 
-### Step 5: Testing
-
-Finally, thoroughly test your application on all target platforms to ensure that the migration has not introduced any issues. Pay special attention to any platform-specific functionality that may have been affected by the change.
+Finally, thoroughly test your application on all target platforms (Android, iOS, macOS, and Windows) to ensure that the migration has not introduced any issues. Pay special attention to any platform-specific functionality that may have been affected by the change.
