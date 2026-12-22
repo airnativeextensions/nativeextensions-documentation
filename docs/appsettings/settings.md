@@ -10,15 +10,15 @@ On iOS your settings can be added to the "Settings" app and displayed in the sec
 
 ![](images/settings_ios.png)
 
-On Android you can use the "PreferencesActivity" functionality in Android to display an activity like the following:
+On Android, the extension uses AndroidX Preferences (`PreferenceFragmentCompat` hosted in `SettingsActivity`) to display a native preferences screen like the following:
 
 ![](images/settings_android.png)
 
 
 ## Availability 
 
-This functionality is available on iOS and Android as long as you have configured your application 
-correctly. You can check if this functionality is available using the `isSupported` flag:
+This functionality is available on **iOS** and **Android** as long as you have configured your application 
+correctly (`Settings.bundle` on iOS, or `SettingsActivity` in the manifest plus `res/xml/settings.xml` on Android). It returns `false` on tvOS, macOS, and default platforms. You can check if this functionality is available using the `isSupported` flag:
 
 ```actionscript
 if (AppSettings.service.settings.isSupported)
@@ -51,12 +51,13 @@ minor differences.
 
 ### Get Values 
 
-You can use the following functions to retrieve values:
+`Settings` extends `KeyValueStore`, so you can use the following functions to retrieve values:
 
 - `getBoolean( key )`
 - `getString( key )`
 - `getNumber( key )`
 - `getInt( key )`
+- `getObject( key )`
 
 The key will be the key for the preference item defined in your configuration (see later).
 
@@ -66,17 +67,21 @@ For example:
 trace( "name_preference =    " + AppSettings.service.settings.getString( "name_preference" ) );
 trace( "enabled_preference = " + AppSettings.service.settings.getBoolean( "enabled_preference" ) );
 trace( "numeric_preference = " + AppSettings.service.settings.getNumber( "numeric_preference" ) );
+var obj:Object = AppSettings.service.settings.getObject( "object_preference" );
 ```
 
 
-### Set Values
+### Set, Remove, and Save Values
 
-Similarly you can set the values for the settings using:
+Similarly you can set, remove, or save values for the settings using:
 
 - `setBoolean( key, value )`
 - `setString( key, value )`
 - `setNumber( key, value )`
 - `setInt( key, value )`
+- `setObject( key, object )`
+- `remove( key )`
+- `save()`
 
 For example:
 
@@ -84,6 +89,9 @@ For example:
 AppSettings.service.settings.setBoolean( "enabled_preference", false );
 AppSettings.service.settings.setString( "multi_preference", "1" );
 AppSettings.service.settings.setNumber( "numeric_preference", 10 );
+AppSettings.service.settings.setObject( "object_preference", { option: "a", level: 2 } );
+AppSettings.service.settings.remove( "old_preference" );
+AppSettings.service.settings.save();
 ```
 
 
@@ -97,7 +105,7 @@ AppSettings.service.settings.addEventListener( SettingsEvent.CHANGED, settings_c
 
 function settings_changedHandler( event:SettingsEvent ):void
 {
-    message( "settings changed: " + event.key );
+    trace( "settings changed: " + event.key );
 }
 ```
 
@@ -151,10 +159,14 @@ For example the following defines a toggle switch:
 
 You can either edit this file directly or use Xcode to create your Settings bundle and then copy it into your AIR project.
 
-[Apple Documentation](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/UserDefaults/Preferences/Preferences.html)
+[Apple Documentation](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/UserDefaults/Preferences/Preferences.html)
 
 In order to package this correctly, simply make sure it is packaged at the root level of your application.
 It must be named `Settings.bundle` and contain the `Root.plist` file plus the localisation strings.
+
+:::note
+Unlike Android, iOS does **not** automatically populate `NSUserDefaults` with `DefaultValue` entries from `Settings.bundle/Root.plist` until the user opens your app's page in the iOS Settings app (or your application writes initial values directly). Always handle unset values when reading settings on first launch.
+:::
 
 
 
@@ -168,7 +180,13 @@ the items to display in the settings screen.
 
 ### Manifest Additions
 
-Settings on Android are displayed in the `SettingsActivity` (part of this extension and added through the manifest via `apm` or during setup). 
+Settings on Android are displayed in `SettingsActivity` (part of this extension and added through the manifest via `apm` or during manual setup).
+
+:::info
+- `AppSettings.service.settings.isSupported` returns `true` on Android only when **both** `SettingsActivity` is registered in the manifest **and** `res/xml/settings.xml` is packaged with your application.
+- Any `android:defaultValue` entries declared in `res/xml/settings.xml` are automatically loaded into default `SharedPreferences` on initialization (without overwriting user-modified values).
+- `SettingsActivity` sets `WindowManager.LayoutParams.FLAG_SECURE`, which prevents screenshots and screen recording while the settings screen is open.
+::: 
 
 
 ### Creating the Settings (Preferences) XML resource

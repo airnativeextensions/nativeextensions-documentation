@@ -9,7 +9,7 @@ First step is always to add the extension to your development environment. Downl
 
 
 
-## Dependencies
+### Dependencies
 
 Many of our extensions use some common libraries, for example, the Android Support libraries.
 
@@ -18,7 +18,7 @@ We have to separate these libraries into separate extensions in order to avoid m
 You will add these extensions as you do with any other extension, and you need to ensure it is packaged with your application.
 
 
-### Core 
+#### Core 
 
 The Core extension is required by this extension. You must include this extension in your application.
 
@@ -29,20 +29,10 @@ You can access this extension here: [https://github.com/distriqt/ANE-Core](https
 
 
 
-### Android Support
 
-The Android Support libraries encompass the Android Support, Android X and common Google libraries.
+#### Android Dependencies
 
-These libraries are specific to Android. There are no issues including these on all platforms, they are just **required** for Android.
+Android library dependencies (including libraries like AndroidX, and Google Play Services) are packaged via AIR's Gradle dependency support (AIR SDK 50.2+). 
+Separate `androidx.*` dependency ANEs are no longer required for this extension.
 
-This extension requires the following extensions:
-
-- [androidx.core](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.core.ane)
-- [com.jetbrains.kotlin](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/com.jetbrains.kotlin.ane)
-
-You can access these extensions here: [https://github.com/distriqt/ANE-AndroidSupport](https://github.com/distriqt/ANE-AndroidSupport).
-
-
-
-> **Note:** The Google Play Services and Android Support ANEs are only **required** on Android devices.
-> There are no issues packaging these extensions with all platforms as there are default implementations available which will allow your code to package without errors however if you are only building an iOS application feel free to remove the Google Play Services and Android Support ANEs from your application.
+> **Note**: If you are upgrading from an older version and no other extensions in your application require `androidx.appcompat`, `androidx.core`, or `com.jetbrains.kotlin`, you can remove those dependency ANEs. See [Gradle Dependency Extensions](/docs/faqs/packaging/dependency-extensions/) for more details.

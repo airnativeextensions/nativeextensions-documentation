@@ -1,5 +1,5 @@
 
-## Extension IDs
+### Extension IDs
 
 The following should be added to your `extensions` node in your application descriptor to identify all the required ANEs in your application:
 
@@ -7,17 +7,15 @@ The following should be added to your `extensions` node in your application desc
 <extensions>
 	<extensionID>com.distriqt.AppSettings</extensionID>
 	<extensionID>com.distriqt.Core</extensionID>
-	<extensionID>androidx.core</extensionID>
-	<extensionID>com.jetbrains.kotlin</extensionID>
 </extensions>
 ```
 
 
 
-## iOS 
+### iOS 
 
 
-### Info Additions 
+#### Info Additions 
 
 
 The following additions are for the `InfoAdditions` node of the iPhone section in your application descriptor:
@@ -26,7 +24,8 @@ The following additions are for the `InfoAdditions` node of the iPhone section i
 <iPhone>
 	<InfoAdditions><![CDATA[
 
-		HERE
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
 
 	]]></InfoAdditions>
 </iPhone>
@@ -34,29 +33,23 @@ The following additions are for the `InfoAdditions` node of the iPhone section i
 
 
 
-## Android 
+### Android 
 
-### Manifest Additions
+#### Manifest Additions
 
-The AppSettings extension requires a few additions to the manifest to be able to start certain activities. You should add the listing below to your manifest.
-
-:::warning
-Ensure you replace:
--  `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
-:::
-
+The AppSettings extension requires a manifest entry for `SettingsActivity` when using the native settings screen on Android, along with a minimum SDK version of `23`:
 
 ```xml
 <manifest android:installLocation="auto">
-	<uses-permission android:name="android.permission.INTERNET"/>
-	
+	<uses-sdk android:minSdkVersion="23" />
+
 	<application android:hardwareAccelerated="true">
-		
+
 		<activity
 			android:name="com.distriqt.extension.appsettings.settings.SettingsActivity"
 			android:theme="@style/Theme.AppCompat.DayNight"
 			android:label="Settings" />
-			
+
 	</application>
 </manifest>
 ```

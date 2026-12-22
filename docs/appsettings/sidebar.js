@@ -9,7 +9,8 @@ module.exports = [
   },
   {
     "Get Started": [
-      "appsettings/add-the-extension"
+      "appsettings/add-the-extension",
+      "appsettings/migrating-from-application"
     ]
   },
   {

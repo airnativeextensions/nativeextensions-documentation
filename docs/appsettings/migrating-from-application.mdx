@@ -1,0 +1,234 @@
+---
+title: Migrating from the Application Extension
+sidebar_label: Migrating
+---
+
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
+The `com.distriqt.AppSettings` extension replaces the **Defaults**, **Keychain**, and **Settings** functionality from the deprecated `com.distriqt.Application` extension.
+
+This guide covers updating your packages, application descriptor, ActionScript imports/calls, and handling existing persisted user data when moving from `Application` to `AppSettings`.
+
+
+## Replace the Extension
+
+
+<Tabs
+  Id="packagemanager"
+  defaultValue="apm"
+  values={[
+    {label: 'APM', value: 'apm'},
+    {label: 'Manual', value: 'manual'},
+  ]}>
+
+  <TabItem value="apm" >
+
+### Using `apm` (Recommended)
+
+If you were only using `com.distriqt.Application` for defaults, keychain, or settings, uninstall it and install `com.distriqt.AppSettings`:
+
+```shell
+apm uninstall com.distriqt.Application
+apm install com.distriqt.AppSettings
+apm generate app-descriptor src/MyApp-app.xml
+```
+
+  </TabItem>
+  <TabItem value="manual" >
+
+### Manual Installation
+
+1. Replace `com.distriqt.Application.ane` with `com.distriqt.AppSettings.ane` and ensure required dependency (`com.distriqt.Core`) is included.
+2. In your application descriptor `<extensions>` block, replace `<extensionID>com.distriqt.Application</extensionID>` with `<extensionID>com.distriqt.AppSettings</extensionID>`.
+3. Update your minimum OS versions if needed:
+   - **Android:** `<uses-sdk android:minSdkVersion="23" />`
+   - **iOS / tvOS:** `MinimumOSVersion` `15.0`
+   - **macOS:** `12.0`
+4. **Android Settings manifest update:** If you use `settings`, replace the old `SettingsActivity` entry:
+
+```xml
+<!-- Remove old Application activity -->
+<activity
+    android:name="com.distriqt.extension.application.settings.SettingsActivity"
+    android:label="Settings"
+    android:exported="false" />
+
+<!-- Add new AppSettings activity (AppCompat theme is required) -->
+<activity
+    android:name="com.distriqt.extension.appsettings.settings.SettingsActivity"
+    android:theme="@style/Theme.AppCompat.DayNight"
+    android:label="Settings" />
+```
+
+:::important
+The new Android `SettingsActivity` extends `AppCompatActivity` and hosts an AndroidX `PreferenceFragmentCompat`. The `android:theme="@style/Theme.AppCompat.DayNight"` attribute (or another `Theme.AppCompat` theme) is required to avoid a runtime crash when opening the settings screen.
+:::
+
+  </TabItem>
+</Tabs>
+
+
+## Update Imports & Class References
+
+| `com.distriqt.Application` | `com.distriqt.AppSettings` |
+| --- | --- |
+| `com.distriqt.extension.application.Application` | `com.distriqt.extension.appsettings.AppSettings` |
+| `com.distriqt.extension.application.Defaults` | `com.distriqt.extension.appsettings.KeyValueStore` |
+| `com.distriqt.extension.application.Keychain` | `com.distriqt.extension.appsettings.Keychain` |
+| `com.distriqt.extension.application.Settings` | `com.distriqt.extension.appsettings.Settings` |
+| `com.distriqt.extension.application.events.DefaultsEvent` | `com.distriqt.extension.appsettings.events.KeyValueStoreEvent` |
+| `com.distriqt.extension.application.events.SettingsEvent` | `com.distriqt.extension.appsettings.events.SettingsEvent` |
+
+Update singleton and support checks:
+
+```actionscript
+// Before
+if (Application.isSupported)
+{
+    ...
+}
+
+// After
+if (AppSettings.isSupported)
+{
+    ...
+}
+```
+
+:::note
+Unlike `Application.isSupported`, `AppSettings.isSupported` returns `true` on default platforms (Windows, Linux, `adl`) because `defaults` and `scopedDefaults` fall back to AIR `SharedObject`. Check `AppSettings.service.keychain.isSupported` and `AppSettings.service.settings.isSupported` directly for feature-specific availability.
+:::
+
+
+## Migrating Defaults 
+
+In `Application`, a single `Application.service.defaults` object exposed a `useSharedDefaults` flag (defaulting to `false` on Android).
+
+In `AppSettings`, `useSharedDefaults` has been removed and replaced by two dedicated `KeyValueStore` accessors:
+
+- `AppSettings.service.defaults` — **Shared** application defaults (`PreferenceManager.getDefaultSharedPreferences` on Android, `NSUserDefaults.standardUserDefaults` on Apple platforms).
+- `AppSettings.service.scopedDefaults` — **Scoped** defaults isolated from other libraries (`"dt_application_defaults"` `SharedPreferences` on Android, `dt_application_defaults.`-prefixed keys in `NSUserDefaults.standardUserDefaults` on Apple platforms).
+
+### Existing User Data 
+
+| Previous `Application` Usage | Platform | Existing Data Location in `AppSettings` |
+| --- | --- | --- |
+| `Application.service.defaults` (`useSharedDefaults = false`, default) | Android | `AppSettings.service.scopedDefaults` |
+| `Application.service.defaults` (`useSharedDefaults = true`) | Android | `AppSettings.service.defaults` |
+| `Application.service.defaults` (any `useSharedDefaults`) | iOS | `AppSettings.service.defaults` |
+
+### Updating Your Code
+
+**If you previously set `useSharedDefaults = true` (e.g., for GDPR / IABTCF values):**
+
+```actionscript
+// Before
+Application.service.defaults.useSharedDefaults = true;
+var tcString:String = Application.service.defaults.getString( "IABTCF_TCString" );
+
+// After
+var tcString:String = AppSettings.service.defaults.getString( "IABTCF_TCString" );
+```
+
+**If you previously used `Application.service.defaults` with the default (`useSharedDefaults = false`):**
+
+- On **Android**, existing keys are already in `AppSettings.service.scopedDefaults` (`dt_application_defaults`).
+- On **iOS**, `Application` always wrote directly to `NSUserDefaults.standardUserDefaults`, so existing keys are in `AppSettings.service.defaults`.
+
+If you want to standardize on `AppSettings.service.scopedDefaults` across all platforms while preserving existing iOS user data (or standardize on `defaults` while preserving existing Android user data), run a one-time migration for your known keys on startup:
+
+```actionscript
+// Example: migrating known keys from iOS standard defaults into scopedDefaults
+private static const MIGRATED_KEY:String = "myapp_scoped_defaults_migrated";
+
+if (!AppSettings.service.scopedDefaults.getBoolean( MIGRATED_KEY ))
+{
+    var legacyValue:String = AppSettings.service.defaults.getString( "my_setting" );
+    var scopedValue:String = AppSettings.service.scopedDefaults.getString( "my_setting" );
+    if (legacyValue != null && legacyValue.length > 0 &&
+        (scopedValue == null || scopedValue.length == 0))
+    {
+        AppSettings.service.scopedDefaults.setString( "my_setting", legacyValue );
+    }
+
+    AppSettings.service.scopedDefaults.setBoolean( MIGRATED_KEY, true );
+    AppSettings.service.scopedDefaults.save();
+}
+```
+
+### Change Events
+
+Replace `DefaultsEvent.CHANGED` with `KeyValueStoreEvent.CHANGED`:
+
+```actionscript
+// Before
+import com.distriqt.extension.application.events.DefaultsEvent;
+Application.service.defaults.addEventListener( DefaultsEvent.CHANGED, defaults_changedHandler );
+
+// After
+import com.distriqt.extension.appsettings.events.KeyValueStoreEvent;
+AppSettings.service.defaults.addEventListener( KeyValueStoreEvent.CHANGED, defaults_changedHandler );
+// or on scopedDefaults:
+AppSettings.service.scopedDefaults.addEventListener( KeyValueStoreEvent.CHANGED, scopedDefaults_changedHandler );
+```
+
+Note that `KeyValueStoreEvent.CHANGED` uses the event type string `"keyvalue:changed"` (previously `"defaults:changed"`). Always reference the `KeyValueStoreEvent.CHANGED` constant rather than a hardcoded string.
+
+
+## Migrating Keychain
+
+Existing iOS Keychain items are **100% compatible** — `AppSettings` uses the same `Security.framework` generic-password query (`kSecAttrService` and optional `kSecAttrAccessGroup`) as `Application`, so no data migration is required.
+
+```actionscript
+// Before
+if (Application.service.keychain.isSupported)
+{
+    Application.service.keychain.set( "token", value );
+    var token:String = Application.service.keychain.get( "token" );
+    Application.service.keychain.remove( "token" );
+}
+
+// After
+if (AppSettings.service.keychain.isSupported)
+{
+    AppSettings.service.keychain.set( "token", value );
+    var token:String = AppSettings.service.keychain.get( "token" );
+    AppSettings.service.keychain.remove( "token" );
+}
+```
+
+Keychain is now also supported on **tvOS** and **macOS** in addition to iOS (it remains unsupported on Android and default platforms).
+
+
+## Migrating Settings & Preferences
+
+Existing user preference values are **100% compatible** on both iOS (`NSUserDefaults.standardUserDefaults`) and Android (`PreferenceManager.getDefaultSharedPreferences`).
+
+- **iOS:** Keep your existing `Settings.bundle` packaged at the application root — no changes are required.
+- **Android:**
+  - Update your manifest to register `com.distriqt.extension.appsettings.settings.SettingsActivity` with `@style/Theme.AppCompat.DayNight` (see step 1).
+  - Keep `res/xml/settings.xml` packaged as an AIR custom resource. Because `SettingsActivity` now uses AndroidX `PreferenceFragmentCompat` instead of the deprecated `PreferenceActivity`, ensure your `res/xml/settings.xml` uses AndroidX-compatible preference tags (`EditTextPreference`, `SwitchPreference`, `CheckBoxPreference`, `ListPreference`, `MultiSelectListPreference`).
+- **ActionScript:** Replace `Application.service.settings` with `AppSettings.service.settings` and update the `SettingsEvent` import:
+
+```actionscript
+// Before
+import com.distriqt.extension.application.events.SettingsEvent;
+
+if (Application.service.settings.isSupported)
+{
+    Application.service.settings.addEventListener( SettingsEvent.CHANGED, settings_changedHandler );
+    Application.service.settings.openSettingsScreen();
+}
+
+// After
+import com.distriqt.extension.appsettings.events.SettingsEvent;
+
+if (AppSettings.service.settings.isSupported)
+{
+    AppSettings.service.settings.addEventListener( SettingsEvent.CHANGED, settings_changedHandler );
+    AppSettings.service.settings.openSettingsScreen();
+}
+```
+
+`Settings` now extends `KeyValueStore`, so `getObject()`, `setObject()`, `remove()`, and `save()` are also available on `AppSettings.service.settings`.

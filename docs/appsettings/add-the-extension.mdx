@@ -62,7 +62,7 @@ However you can choose to install it manually, as you would have done in the pas
 
 ## Checking for Support
 
-You can use the `isSupported` flag to determine if this extension is supported on the current platform and device.
+You can use the `isSupported` flag to determine if the extension is supported on the current platform and device.
 
 This allows you to react to whether the functionality is available on the device and provide an alternative solution if not.
 
@@ -73,6 +73,36 @@ if (AppSettings.isSupported)
 	// Functionality here
 }
 ```
+
+:::note
+`AppSettings.isSupported` returns `true` on default platforms (such as Windows, Linux, and `adl`) because `AppSettings.service.defaults` and `AppSettings.service.scopedDefaults` are backed by an AIR `SharedObject` fallback. For platform-specific features, check `AppSettings.service.keychain.isSupported` and `AppSettings.service.settings.isSupported` directly (which return `false` on default platforms).
+:::
+
+
+## Error Handling
+
+You can listen for `flash.events.ErrorEvent.ERROR` on `AppSettings.service` to capture any errors reported by the native extension (for example, to forward to your analytics or logging system):
+
+```actionscript
+import flash.events.ErrorEvent;
+
+AppSettings.service.addEventListener( ErrorEvent.ERROR, errorHandler );
+
+function errorHandler( event:ErrorEvent ):void
+{
+	trace( "AppSettings error [" + event.errorID + "]: " + event.text );
+}
+```
+
+
+## Metadata & Lifecycle
+
+`AppSettings.service` (and its alias `AppSettings.instance`) expose standard extension metadata and cleanup methods:
+
+- `AppSettings.service.version` — ActionScript extension version (`MAJOR.MINOR.BUILD`)
+- `AppSettings.service.nativeVersion` — native library version string
+- `AppSettings.service.implementation` — active platform implementation (`"iOS"`, `"tvOS"`, `"macOS"`, `"Android"`, `"default"`, or `"unknown"`)
+- `AppSettings.service.dispose()` — disposes the native context, listeners, and sub-controllers when you no longer need the extension
 
 
 

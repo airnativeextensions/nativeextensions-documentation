@@ -11,37 +11,39 @@ it allows you to store key-value data.
 It stores information using the native "preferences" style data storage. It uses:
 
 - Android: `SharedPreferences`
-- iOS: `NSUserDefaults`
+- iOS / tvOS / macOS: `NSUserDefaults`
 - default: `SharedObject`
 
 
-## Shared or Custom
+## Shared vs Scoped Defaults
 
-By default, the `defaults` are placed in a custom object to separate them from other settings and avoid conflicts with other native components. However there are times where this behaviour is not desirable. 
+Two separate `KeyValueStore` accessors are provided depending on whether you want to share defaults with the rest of your application or keep your own keys isolated:
 
-For example, if you are trying to retrieve the shared values stored by advertising or data collection 
-services in the "IAB Europe Transparency and Consent Framework". This includes values like the GDPR 
-personalisation settings and other user data sharing requirements. 
-
-When you need access to these values we suggest changing the behaviour to use the shared values by 
-setting the value of `useSharedDefaults` to `true`:
+- `AppSettings.service.defaults`: Intended for shared application-wide values that may be read or written by other SDKs, extensions, or native settings screens (for example, IAB Europe Transparency and Consent Framework / GDPR keys such as `IABTCF_TCString`).
+  - **Android:** `PreferenceManager.getDefaultSharedPreferences`
+  - **iOS / tvOS / macOS:** `NSUserDefaults.standardUserDefaults`
+  - **Default:** `SharedObject.getLocal("shared")`
+- `AppSettings.service.scopedDefaults`: Intended for your own application preferences that should stay isolated from keys stored by other libraries or extensions.
+  - **Android:** `SharedPreferences` named `"dt_application_defaults"`
+  - **iOS / tvOS / macOS:** `NSUserDefaults.standardUserDefaults` with keys prefixed by `dt_application_defaults.` (kept within standard defaults so no App Group entitlements are required on sandboxed macOS)
+  - **Default:** `SharedObject.getLocal("dt_application_defaults")`
 
 ```actionscript
-AppSettings.service.defaults.useSharedDefaults = true;
+// Shared application defaults (e.g. GDPR/TCF values)
+var tcString:String = AppSettings.service.defaults.getString( "IABTCF_TCString" );
+
+// Scoped defaults isolated from other libraries
+AppSettings.service.scopedDefaults.setString( "key", "value" );
 ```
 
 :::note
-You will not be able to access values that were stored when this value is changed, i.e. if you have previously saved values in the custom object, and then change to the shared object, they will no longer be available.
-
-You can change this value as you require before accessing values, however be aware that changing this value does dispose and create objects so will have a performance hit if you do this regularly.
-
-We suggest moving to one consistent method to avoid switching methods. 
+`defaults` and `scopedDefaults` are logically separate stores — a key written to `scopedDefaults` should be read via `scopedDefaults`, not `defaults` (and avoid using keys starting with `dt_application_defaults.` directly in `defaults`).
 :::
 
 
 ## Access
 
-You access the defaults functionality through the `defaults` accessor, eg:
+You access the defaults functionality through the `defaults` or `scopedDefaults` accessor, eg:
 
 ```actionscript
 AppSettings.service.defaults.getString( "key" );
@@ -149,7 +151,19 @@ if (value != null)
 }
 ```
 
-A `null` value will be returned if there is no value set for the specified key.
+A `null` value (or an empty object `{}` on Android) will be returned if there is no value set for the specified key.
+
+### Default Values for Unset Keys
+
+If a key has not been set (or has been removed), getters return the following fallback values:
+
+| Method | Android | iOS / tvOS / macOS | Default (`SharedObject`) |
+| --- | --- | --- | --- |
+| `getString()` | `""` | `""` | `null` |
+| `getBoolean()` | `false` | `false` | `false` |
+| `getInt()` | `0` | `0` | `0` |
+| `getNumber()` | `0` | `0` | `0` |
+| `getObject()` | `{}` | `null` | `null` |
 
 ## Removing a Value
 
@@ -176,7 +190,7 @@ This function is useful after you have updated a series of default values or set
 Whenever a default value is changed a `KeyValueStoreEvent.CHANGED` will be dispatched and will contain the `key` of the value that changed.
 
 :::note
-iOS does not give information on the key that was changed only that the defaults have changed so the `key` will always be empty on iOS
+Apple platforms (iOS, tvOS, macOS) do not report which key changed in `NSUserDefaultsDidChangeNotification`, so `event.key` will always be an empty string on those platforms and listeners on both `defaults` and `scopedDefaults` may receive notifications. On Android and default platforms, change events are scoped to the store (`defaults` vs `scopedDefaults`) that was modified.
 :::
 
 ```actionscript
