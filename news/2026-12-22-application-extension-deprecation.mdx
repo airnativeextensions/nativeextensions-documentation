@@ -534,7 +534,7 @@ apm generate app-descriptor src/MyApp-app.xml
   </TabItem>
   <TabItem value="manual">
 
-1. Add `com.distriqt.AppSettings.ane` to your project and ensure `com.distriqt.Core.ane` is included. (AndroidX dependencies for `AppSettings` are handled via AIR's Gradle dependency support on AIR SDK 50.2+, so separate `androidx.*` dependency ANEs are not required for this extension; see [Dependency Extensions](/docs/faqs/packaging/dependency-extensions/).)
+1. Add `com.distriqt.AppSettings.ane` to your project and update `com.distriqt.Core.ane` to version `7.9.x` or later. (AndroidX dependencies for `AppSettings` are handled via AIR's Gradle dependency support on AIR SDK 50.2+, so separate `androidx.*` dependency ANEs are not required for this extension; see [Dependency Extensions](/docs/faqs/packaging/dependency-extensions/).)
 2. Add the extension IDs to your application descriptor `<extensions>` block:
 
 ```xml
