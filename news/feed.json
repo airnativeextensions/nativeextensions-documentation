@@ -1,8 +1,8 @@
 {
     "version": "https://jsonfeed.org/version/1",
-    "title": "AIR Native Extensions Blog",
+    "title": "AIR Native Extensions Docs Blog",
     "home_page_url": "https://docs.airnativeextensions.com/news/",
-    "description": "AIR Native Extensions Blog",
+    "description": "AIR Native Extensions Docs Blog",
     "items": [
         {
             "id": "https://docs.airnativeextensions.com/news/2026/12/22/application-extension-deprecation/",
