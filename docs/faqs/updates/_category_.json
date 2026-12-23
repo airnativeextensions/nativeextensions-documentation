@@ -7,7 +7,8 @@
   "className": "red",
   "link": {
     "type": "generated-index",
-    "title": "Update related FAQs"
+    "title": "Update related FAQs",
+    "description": "Frequently asked questions about extension updates, SDK migrations, and platform requirement changes."
   },
   "customProps": {
     "description": "Update related FAQs"

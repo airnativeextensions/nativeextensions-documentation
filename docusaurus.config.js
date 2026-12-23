@@ -8,7 +8,7 @@ const logoHref = configuredMainSiteUrl || "/";
 const gaMeasurementId = (process.env.GA_MEASUREMENT_ID || "").trim();
 
 module.exports = {
-  title: "AIR Native Extensions",
+  title: "AIR Native Extensions Docs",
   tagline: "Documentation for distriqt's Native Extensions",
   url: "https://docs.airnativeextensions.com",
   baseUrl: "/",
@@ -50,7 +50,7 @@ module.exports = {
     "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap",
   ],
   themeConfig: {
-    image: "img/ane-icon-black.png",
+    image: "img/og-image.png",
     colorMode: {
       defaultMode: "light",
       disableSwitch: false,
@@ -138,7 +138,9 @@ module.exports = {
           routeBasePath: "/docs",
         },
         blog: {
-          blogDescription: "distriqt // Native Extension News",
+          blogTitle: "News",
+          blogDescription:
+            "Latest updates, release notes, and platform news for distriqt's AIR Native Extensions.",
           showReadingTime: true,
           blogSidebarTitle: "All News",
           blogSidebarCount: "ALL",
@@ -148,6 +150,12 @@ module.exports = {
             type: "all",
             copyright: `Copyright © ${new Date().getFullYear()} distriqt consulting Pty Ltd`,
           },
+        },
+        sitemap: {
+          lastmod: "date",
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ["/search", "/search/**", "/news/tags/**", "/news/page/**"],
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
