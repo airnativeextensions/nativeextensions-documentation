@@ -52,6 +52,30 @@ const FAQS = [
     ctaLabel: 'Read guide',
   },
   {
+    title: 'Clearing the Adobe Animate Cache',
+    category: 'packaging',
+    tag: 'Animate',
+    tone: 'warning',
+    icon: <RefreshIcon />,
+    snippet: 'Configuration/tmp/Extensions/',
+    to: '/docs/faqs/packaging/clear-animate-cache/',
+    description:
+      'Clear stale cached ANE files in Adobe Animate when extension updates or fixes are not taking effect.',
+    ctaLabel: 'Clear cache',
+  },
+  {
+    title: 'IntelliJ IDEA Out of Memory Errors',
+    category: 'packaging',
+    tag: 'IntelliJ',
+    tone: 'error',
+    icon: <AlertIcon />,
+    snippet: 'java.lang.OutOfMemoryError: GC overhead limit exceeded',
+    to: '/docs/faqs/errors/intellij-memory-issues/',
+    description:
+      'Fix dx tool and Java heap out of memory errors when compiling or packaging AIR apps in IntelliJ IDEA.',
+    ctaLabel: 'Fix memory error',
+  },
+  {
     title: 'Keeping Updated',
     category: 'updates',
     tag: 'Updates',
