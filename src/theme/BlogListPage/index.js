@@ -84,9 +84,10 @@ function BlogListPageMetadata(props) {
   const {
     siteConfig: { title: siteTitle },
   } = useDocusaurusContext();
-  const { blogDescription, blogTitle, permalink } = metadata;
+  const { blogDescription, blogTitle, permalink, page } = metadata;
   const isBlogOnlyMode = permalink === '/';
-  const title = isBlogOnlyMode ? siteTitle : blogTitle;
+  const baseTitle = isBlogOnlyMode ? siteTitle : blogTitle;
+  const title = page && page > 1 ? `${baseTitle} – Page ${page}` : baseTitle;
   return (
     <>
       <PageMetadata title={title} description={blogDescription} />
@@ -99,6 +100,15 @@ function BlogListPageContent(props) {
   const { metadata, items, sidebar } = props;
   return (
     <BlogLayout sidebar={sidebar}>
+      <header className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>
+          {metadata.blogTitle || 'News'}
+          {metadata.page > 1 ? ` – Page ${metadata.page}` : ''}
+        </h1>
+        {metadata.blogDescription && (
+          <p className={styles.pageSubtitle}>{metadata.blogDescription}</p>
+        )}
+      </header>
       <NewsArchiveQuickBar />
       <BlogPostItems items={items} />
       <BlogListPaginator metadata={metadata} />

@@ -7,7 +7,8 @@
   "className": "red",
   "link": {
     "type": "generated-index",
-    "title": "Account related FAQs"
+    "title": "Account related FAQs",
+    "description": "Frequently asked questions about accounts, subscriptions, licensing, and GitHub access for AIR Native Extensions."
   },
   "customProps": {
     "description": "Account related FAQs"

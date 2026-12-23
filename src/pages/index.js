@@ -1,5 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -153,11 +154,45 @@ function Home() {
     siteConfig.customFields?.mainSiteUrl || 'https://airnativeextensions.com';
   const aneIcon = useBaseUrl('img/ane-icon-white.png');
 
+  const docsUrl = (siteConfig.url || 'https://docs.airnativeextensions.com').replace(/\/+$/, '');
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${docsUrl}/#organization`,
+        name: 'distriqt',
+        legalName: 'distriqt consulting Pty Ltd',
+        url: 'https://distriqt.com',
+        logo: `${docsUrl}/img/logo-distriqt.png`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${docsUrl}/#website`,
+        name: siteConfig.title,
+        url: `${docsUrl}/`,
+        description:
+          "Documentation, tutorials, and API references for distriqt's Native Extensions for Adobe AIR, Unity, and Haxe.",
+        publisher: { '@id': `${docsUrl}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${docsUrl}/search/?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+
   return (
     <Layout
-      title={siteConfig.title}
+      title="Documentation, Tutorials & API References"
       description="Documentation, tutorials, and API references for distriqt's Native Extensions for Adobe AIR, Unity, and Haxe."
     >
+      <Head>
+        <script type="application/ld+json">
+          {JSON.stringify(homeJsonLd).replace(/</g, '\\u003c')}
+        </script>
+      </Head>
       {/* Hero Banner */}
       <header className={styles.heroBanner}>
         <div className={styles.heroInner}>
