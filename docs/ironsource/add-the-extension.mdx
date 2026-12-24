@@ -16,7 +16,13 @@ import AppDescriptorManual from './_includes/add-manual-appdescriptor.mdx'
 
 The simplest way to install and manage your AIR native extensions and libraries is to use the AIR Package Manager (`apm`). We highly recommend using `apm`, as it will handle downloading all required dependencies and manage your application descriptor (Android manifest additions, iOS info additions etc).
 
-However you can choose to install it manually, as you would have done in the past. 
+However you can choose to install it manually, as you would have done in the past.
+
+:::note Platform & Dependency Requirements (v5.2.0+)
+- **iOS**: Requires minimum deployment target **iOS 15.0+**.
+- **Android**: AndroidX, Kotlin, and Google Play Services libraries are resolved directly via Gradle dependencies in the extension — separate `androidx.*` and `com.distriqt.playservices.*` dependency extensions are no longer required. For standard Google Play apps that require GAID/IDFA support, optionally install `com.distriqt.IDFA` (omit for Amazon or Google Play Families apps).
+- **Ad Quality**: Bundled automatically inside `com.distriqt.IronSource` — uninstall the legacy `com.distriqt.ironsource.AdQualitySDK` ANE if previously installed.
+:::
 
 ## Install
 

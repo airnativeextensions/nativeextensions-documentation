@@ -1,7 +1,7 @@
 
 
 
-:::info
+:::info 
 Note: All of the commands below should be run in a terminal / command prompt in the root directory of your application, generally the level above your source directory.
 :::
 
@@ -19,6 +19,12 @@ apm install com.distriqt.IronSource
 ```
 
 This will download and install the extension, required assets, and all dependencies.
+
+For standard Google Play apps that require Google Advertising ID (GAID) support on Android (or ATT/IDFA support on iOS), optionally install `com.distriqt.IDFA` as well (omit for Amazon builds or Google Play Families apps):
+
+```
+apm install com.distriqt.IDFA
+```
 
 Once complete `apm` will have created something like the following file structure: 
 

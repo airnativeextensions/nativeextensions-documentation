@@ -14,6 +14,14 @@ import AppDescriptorAdQualitySDKAPM from './_includes/add-adquality-apm-appdescr
 import AppDescriptorAdQualitySDKManual from './_includes/add-adquality-manual-appdescriptor.mdx'
 
 
+:::caution Deprecated standalone ANE (IronSource ANE v5.2.0+)
+Starting with **IronSource ANE v5.2.0** (ironSource / LevelPlay SDK `8.12.0` Android / `8.13.2` iOS), the **Ad Quality SDK is bundled and auto-initialized directly inside `com.distriqt.IronSource`**.
+
+You no longer need the standalone `com.distriqt.ironsource.AdQualitySDK` extension or a separate `AdQualitySDK.instance.initialise(...)` call. We recommend uninstalling `com.distriqt.ironsource.AdQualitySDK`, though `v8.1.0` is provided as an empty no-op wrapper so existing projects updating via `apm` will not encounter duplicate class/symbol collisions.
+
+The instructions below apply only to `com.distriqt.IronSource` versions prior to `5.2.0`.
+:::
+
 The Ad Quality SDK enables you to run Ad Quality in your app. It automatically collects all the ad events and attributes needed from the ad network SDKs you currently use. This makes the integration simple and requires minimal coding.
 
 

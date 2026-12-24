@@ -7,12 +7,8 @@ The following should be added to your `extensions` node in your application desc
 <extensions>
 	<extensionID>com.distriqt.IronSource</extensionID>
 	<extensionID>com.distriqt.Core</extensionID>
-	<extensionID>com.distriqt.playservices.AdsIdentifier</extensionID>
-	<extensionID>com.distriqt.playservices.AppSet</extensionID>
-	<extensionID>com.distriqt.playservices.Base</extensionID>
-	
-    <extensionID>androidx.core</extensionID>
-    <extensionID>com.jetbrains.kotlin</extensionID>
+	<!-- Optional: include for Advertising ID / IDFA support (omit for Amazon / Google Play Families apps) -->
+	<!-- <extensionID>com.distriqt.IDFA</extensionID> -->
 </extensions>
 ```
 
@@ -45,32 +41,28 @@ To ensure your ads are not impacted by ATS, add the following to the `InfoAdditi
 node in your `iPhone` settings of your application descriptor:
 
 ```xml
+<key>MinimumOSVersion</key>
+<string>15.0</string>
+
 <key>NSAppTransportSecurity</key>
 <dict>
 	<key>NSAllowsArbitraryLoads</key>
 	<true/>
-	<key>NSAllowsArbitraryLoadsForMedia</key>
-	<true/>
-	<key>NSAllowsArbitraryLoadsInWebContent</key>
-	<true/>
 </dict>
 
-<!-- iOS 14 AdNetwork -->
+<!-- iOS 14+ AdNetwork -->
 <key>SKAdNetworkItems</key>
 <array>
     <dict>
         <!-- IronSource -->
         <key>SKAdNetworkIdentifier</key>
-        <string>SU67R6K2V3.skadnetwork</string> 
+        <string>su67r6k2v3.skadnetwork</string>
     </dict>
 </array>
+
+<key>NSAdvertisingAttributionReportEndpoint</key>
+<string>https://postbacks-is.com</string>
 ```
-
-The `NSAllowsArbitraryLoads` exception is required to make sure your ads are not 
-impacted by ATS on iOS 9 devices, while `NSAllowsArbitraryLoadsForMedia` and 
-`NSAllowsAribtraryLoadsInWebContent` are required to make sure your ads are 
-not impacted by ATS on iOS 10 devices.
-
 
 Example:
 
@@ -84,18 +76,25 @@ Example:
 			<string>2</string>
 		</array>
 
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
+
 		<key>NSAppTransportSecurity</key>
 		<dict>
 			<key>NSAllowsArbitraryLoads</key>
 			<true/>
-			<key>NSAllowsArbitraryLoadsForMedia</key>
-			<true/>
-			<key>NSAllowsArbitraryLoadsInWebContent</key>
-			<true/>
 		</dict>
 
-		<key>GADApplicationIdentifier</key>
-		<string>ca-app-pub-AAAAAAAAAAAAAAAA~XXXXXXXXXX</string>
+		<key>SKAdNetworkItems</key>
+		<array>
+			<dict>
+				<key>SKAdNetworkIdentifier</key>
+				<string>su67r6k2v3.skadnetwork</string>
+			</dict>
+		</array>
+
+		<key>NSAdvertisingAttributionReportEndpoint</key>
+		<string>https://postbacks-is.com</string>
 	]]></InfoAdditions>
 	<requestedDisplayResolution>high</requestedDisplayResolution>
 	<Entitlements>
