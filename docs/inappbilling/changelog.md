@@ -1,3 +1,18 @@
+### 2026.12.31 [v19.1.2]
+
+```
+This maintenance release fixes Android ProGuard/R8 consumer rules for optional billing services, updates the iOS minimum OS version in the package descriptor, and tightens the `com.distriqt.Core` APM dependency to `7.9.x`.
+
+> This update requires:
+> - **iOS**: `15.0+`
+
+### Updates
+
+- fix(android): use recursive `**` wildcards in ProGuard consumer rules and add `com.huawei.updatesdk.**` (resolves https://github.com/airnativeextensions/ANE-InAppBilling/issues/694)
+- chore(ios): update package `MinimumOSVersion` to `15.0`
+- chore(apm): update `com.distriqt.Core` dependency to `7.9.x`
+```
+
 ### 2026.12.15 [v19.1.1]
 
 ```
