@@ -23,6 +23,7 @@ The following should be added to your `extensions` node in your application desc
 Add the following to your manifest additions (ensure you only have one `<application>` node in your manifest):
 
 ```xml
+<uses-sdk android:minSdkVersion="23" />
 <uses-permission android:name="android.permission.INTERNET"/>
 
 <application>
@@ -58,7 +59,7 @@ Make sure that the `HUAWEI_APP_ID` value is set to the app ID that has been gene
 ```xml
 <manifest android:installLocation="auto">
 
-    <uses-sdk android:minSdkVersion="21" />
+    <uses-sdk android:minSdkVersion="23" />
 
     <uses-permission android:name="android.permission.INTERNET"/>
 
@@ -79,5 +80,17 @@ Make sure that the `HUAWEI_APP_ID` value is set to the app ID that has been gene
     </application>
 
 </manifest>
+```
+
+
+### iOS
+
+#### InfoAdditions
+
+As a minimum ensure you add the following to your info additions to set the minimum supported version to 15.0 (or higher if you require):
+
+```xml
+<key>MinimumOSVersion</key>
+<string>15.0</string>
 ```
 

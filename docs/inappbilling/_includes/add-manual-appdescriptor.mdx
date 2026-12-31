@@ -7,9 +7,6 @@ The following should be added to your `extensions` node in your application desc
 <extensions>
     <extensionID>com.distriqt.InAppBilling</extensionID>
     <extensionID>com.distriqt.Core</extensionID>
-    <extensionID>com.distriqt.playservices.Base</extensionID>
-    <extensionID>com.google.android.play.appupdate</extensionID>
-    <extensionID>com.jetbrains.kotlin</extensionID>
 </extensions>
 ```
 
@@ -46,4 +43,9 @@ application descriptor.
 
 #### InfoAdditions
 
-There are no required iOS additions to the application descriptor.
+As a minimum ensure you add the following to your info additions to set the minimum supported version to 15.0 (or higher if you require):
+
+```xml
+<key>MinimumOSVersion</key>
+<string>15.0</string>
+```

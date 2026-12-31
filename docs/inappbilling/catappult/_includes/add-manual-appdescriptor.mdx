@@ -7,9 +7,6 @@ The following should be added to your `extensions` node in your application desc
 <extensions>
     <extensionID>com.distriqt.InAppBilling</extensionID>
     <extensionID>com.distriqt.Core</extensionID>
-    <extensionID>com.distriqt.playservices.Base</extensionID>
-    <extensionID>com.google.android.play.appupdate</extensionID>
-    <extensionID>com.jetbrains.kotlin</extensionID>
 </extensions>
 ```
 
@@ -25,7 +22,7 @@ Add the following to your manifest additions, these additions are used by the Ca
 
 ```xml
 <manifest android:installLocation="auto" >
-  <uses-sdk android:minSdkVersion="21" />
+  <uses-sdk android:minSdkVersion="23" />
   <uses-permission android:name="android.permission.INTERNET"/>
 
   <uses-permission android:name="android.permission.WAKE_LOCK"/>
