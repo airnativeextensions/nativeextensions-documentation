@@ -4,7 +4,7 @@ sidebar_label: Key Concepts
 ---
 
 
-:::caution Ending support for multiplayer APIs in Play Games Services 
+:::warning[Ending support for multiplayer APIs in Play Games Services]
 Starting on March 31, 2020, Google have ended support for real-time and turn-based multiplayer APIs. 
 
 These features are no longer supported and you won't be able to add these features to new applications and existing applications will cease to operate.
