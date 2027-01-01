@@ -9,12 +9,17 @@ tags: [newsletter, application, display, systeminfo, appsettings, applifecycle, 
 
 > Application ANE deprecation, Firebase SDK v13 updates & Firestore security fix, and direct Gradle dependency evolution.
 
-Welcome to the January 2027 update! December was a massive month for the distriqt AIR Native Extension ecosystem, featuring major architectural changes, dependency modernisations, and critical security updates. We have formally deprecated the monolithic `Application` ANE in favour of four modular, focused extensions, moved closer to completing our transition to direct Gradle dependencies, and published major SDK updates across Firebase, Google Identity, PushNotifications, and InAppBilling.
+Happy New Year, and welcome to the January 2027 update! Thank you to everyone for your support throughout 2026; we are looking forward to another great year ahead. 
+
+December was a massive month for the distriqt AIR Native Extension ecosystem, featuring major architectural changes, dependency modernisations, and critical security updates. We have formally deprecated the monolithic `Application` ANE in favour of four modular, focused extensions, moved closer to completing our transition to direct Gradle dependencies, and published major SDK updates across Firebase, Google Identity, PushNotifications, and InAppBilling.
+
+Later this month we'll also share a **2026 Year in Review & 2027 Roadmap** along with a short community survey to help shape what we build next.
+
 
 Key focus:
 - **Application ANE Deprecation**: Unbundling `com.distriqt.Application` into four modern extensions (`Display`, `SystemInfo`, `AppSettings`, and `AppLifecycle`).
 - **Firebase v13.0 & Firestore Security Advisory**: Major SDK updates on Android and iOS, alongside an urgent iOS Cloud Firestore SSL certificate patch.
-- **Direct Gradle Dependencies Evolution**: Finalizing the phase-out of redundant dependency ANEs in favour of native Gradle integration.
+- **Direct Gradle Dependencies Evolution**: Finalising the phase-out of redundant dependency ANEs in favour of native Gradle integration.
 - **StoreKit 2 & Platform Bumps**: Introducing StoreKit 2, win-back offers, and iOS Simulator support in InAppBilling while raising baseline platform requirements to Android API 24+, iOS 15.0+, and macOS 12.0+.
 
 :::note Extension Updates
@@ -37,16 +42,18 @@ The legacy `com.distriqt.Application` extension has been officially deprecated. 
 
 Actionable steps:
 - Uninstall `com.distriqt.Application` completely from your project before packaging the replacement extensions to prevent native symbol, lifecycle, and dependency conflicts.
-- Upgrade to the Master Collection or migrate all used features across `Display`, `SystemInfo`, `AppSettings`, and `AppLifecycle` in a single pass.
+- Upgrade to the [Master Collection](https://airnativeextensions.com/package/1) (your existing licence is automatically discounted at checkout) or migrate all used features across `Display`, `SystemInfo`, `AppSettings`, and `AppLifecycle` in a single pass.
 
 Read the full migration guide: [Migrating from the Deprecated Application Extension](https://docs.airnativeextensions.com/news/2026/12/22/application-extension-deprecation/)
+
+
 
 ---
 
 ### [Evolution of AIR Dependencies](https://docs.airnativeextensions.com/news/2026/12/15/evolution-of-dependency-extensions/)
 ![](images/airpackagemanager.png)
 
-We are completing the final phase of our transition to direct Gradle dependency declarations across our AIR native extension catalogue. With HARMAN’s native Gradle support in modern AIR SDK builds, our main extensions now declare their Android library trees directly, eliminating the need for redundant shared dependency ANEs such as `androidx.*` while `apm` handles clean installation automatically.
+We are completing the final phase of our transition to direct Gradle dependency declarations across our AIR native extension catalogue. With AIR's native Gradle support in modern AIR SDK builds, our main extensions now declare their Android library trees directly, eliminating the need for redundant shared dependency ANEs such as `androidx.*` while `apm` handles clean installation automatically.
 
 Actionable steps:
 - Allow `apm` to manage your project dependencies so redundant dependency ANEs are automatically pruned as main extensions update.
@@ -71,7 +78,7 @@ Read the step-by-step tutorial: [Generating AIR App Icons using GitHub Actions](
 
 ## Important Notices
 
-:::danger Critical Security Update — Cloud Firestore on iOS
+:::danger Critical Security Update: Cloud Firestore on iOS
 Google has identified compromised intermediate Certificate Authority (CA) certificates affecting the Firebase Apple SDK for Cloud Firestore. Because affected client SDKs bundle root certificate authority sets, unpatched iOS builds may fail to detect certificate revocations, making them vulnerable to man-in-the-middle (MitM) attacks.
 
 **Required Action:** If your application uses Cloud Firestore on iOS, you must immediately upgrade to [Firebase v13.0.0](https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v13.0.0), rebuild, and publish an updated application release to the Apple App Store.
@@ -101,7 +108,7 @@ PushNotifications has been updated to support the latest Firebase SDK releases a
 - Updated Firebase Android SDK to BoM v35.2.0 (Messaging v26.0.2, In-App Messaging v23.0.0) and iOS SDK to v13.2.0.
 - Raised minimum platform baselines to Android API 24, iOS 15.0, and macOS 12.0.
 - Invalidated authorisation status timers on iOS during extension disposal and guarded async FCM task callbacks against null contexts on Android.
-- Fixed Firebase In-App Messaging event serialization on iOS when `campaignName` is `nil`.
+- Fixed Firebase In-App Messaging event serialisation on iOS when `campaignName` is `nil`.
 
 ---
 
@@ -208,9 +215,10 @@ Firebase v13.0.0 is a major SDK update upgrading Android to BoM v35.2.0 and iOS 
 
 As always, thank you for your continued support of distriqt and the AIR developer community. Your feedback and contributions help us keep these extensions up to date and running smoothly across platforms.
 
+- Browse the full extension catalogue and [Master Collection](https://airnativeextensions.com/package/1) at [airnativeextensions.com](https://airnativeextensions.com)
 - For full documentation and setup guides, visit [docs.airnativeextensions.com](https://docs.airnativeextensions.com)
 - Join the AIR community discussions and get support at [github](https://github.com/airsdk/Adobe-Runtime-Support/)
 - Publicly available extensions at [airnativeextensions](https://github.com/airnativeextensions)
 - [Support](https://github.com/sponsors/marchbold) my ongoing involvement in the community
 
-Stay tuned for more updates next month!
+Stay tuned for more updates next month! 
