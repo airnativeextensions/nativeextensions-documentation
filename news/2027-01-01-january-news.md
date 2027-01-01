@@ -22,7 +22,7 @@ Key focus:
 - **Direct Gradle Dependencies Evolution**: Finalising the phase-out of redundant dependency ANEs in favour of native Gradle integration.
 - **StoreKit 2 & Platform Bumps**: Introducing StoreKit 2, win-back offers, and iOS Simulator support in InAppBilling while raising baseline platform requirements to Android API 24+, iOS 15.0+, and macOS 12.0+.
 
-:::note Extension Updates
+:::note[Extension Updates]
 - [PushNotifications v17.4.0](https://github.com/airnativeextensions/ANE-PushNotifications/releases/tag/v17.4.0) - Firebase Android BoM v35.2.0 and iOS v13.2.0 SDK updates, minimum platform version bumps, and callback safety guards.
 - [Dialog v9.2.0](https://github.com/airnativeextensions/ANE-Dialog/releases/tag/v9.2.0) - Added Unity plugin support, migrated Android dependencies to direct Gradle, and updated UI libraries.
 - [InAppBilling v19.1.2](https://github.com/airnativeextensions/ANE-InAppBilling/releases/tag/v19.1.2) - Integrated StoreKit 2 with fallback, win-back offers, iOS Simulator support, Android One-Time Products, and Swift macOS integration.
@@ -147,15 +147,17 @@ InAppBilling received a major feature upgrade in v19.1.1 followed by maintenance
 ```actionscript
 import com.distriqt.extension.inappbilling.InAppBilling;
 import com.distriqt.extension.inappbilling.PurchaseRequest;
+import com.distriqt.extension.inappbilling.SubscriptionOffer;
 
 if (InAppBilling.isSupported)
 {
     // Initiate purchase flow with product and offer details
-    InAppBilling.service.makePurchase(
-        new PurchaseRequest()
-            .setProductId("sku_monthly_subscription")
-            .setOfferToken("offer_token_discount")
-    );
+    var request:PurchaseRequest = new PurchaseRequest()
+        .setProductId( productId )
+        .setSubscriptionOfferRequest(
+            new SubscriptionOfferRequest()
+                .setSubscriptionOffer( offer )
+        );
 }
 ```
 
@@ -166,7 +168,6 @@ if (InAppBilling.isSupported)
 ![](images/googleplayservices.png)
 
 - [GooglePlayServices v32.5.1](https://github.com/airnativeextensions/ANE-GooglePlayServices/releases/tag/v32.5.1)
-- [Documentation](https://docs.airnativeextensions.com/docs/googleplayservices/)
 
 This maintenance release resolves iOS build packaging issues related to static library filename case sensitivity.
 
