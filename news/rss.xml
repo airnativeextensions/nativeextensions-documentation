@@ -4,11 +4,189 @@
         <title>AIR Native Extensions Docs Blog</title>
         <link>https://docs.airnativeextensions.com/news/</link>
         <description>AIR Native Extensions Docs Blog</description>
-        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
-        <copyright>Copyright © 2026 distriqt consulting Pty Ltd</copyright>
+        <copyright>Copyright © 2027 distriqt consulting Pty Ltd</copyright>
+        <item>
+            <title><![CDATA[January 2027]]></title>
+            <link>https://docs.airnativeextensions.com/news/2027-01/</link>
+            <guid>https://docs.airnativeextensions.com/news/2027-01/</guid>
+            <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+            <description><![CDATA[January 2027 Extension Updates]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p>Application ANE deprecation, Firebase SDK v13 updates &amp; Firestore security fix, and direct Gradle dependency evolution.</p>
+</blockquote>
+<p>Happy New Year, and welcome to the January 2027 update! Thank you to everyone for your support throughout 2026; we are looking forward to another great year ahead.</p>
+<p>December was a massive month for the distriqt AIR Native Extension ecosystem, featuring major architectural changes, dependency modernisations, and critical security updates. We have formally deprecated the monolithic <code>Application</code> ANE in favour of four modular, focused extensions, moved closer to completing our transition to direct Gradle dependencies, and published major SDK updates across Firebase, Google Identity, PushNotifications, and InAppBilling.</p>
+<p>Later this month we'll also share a <strong>2026 Year in Review &amp; 2027 Roadmap</strong> along with a short community survey to help shape what we build next.</p>
+<p>Key focus:</p>
+<ul>
+<li class=""><strong>Application ANE Deprecation</strong>: Unbundling <code>com.distriqt.Application</code> into four modern extensions (<code>Display</code>, <code>SystemInfo</code>, <code>AppSettings</code>, and <code>AppLifecycle</code>).</li>
+<li class=""><strong>Firebase v13.0 &amp; Firestore Security Advisory</strong>: Major SDK updates on Android and iOS, alongside an urgent iOS Cloud Firestore SSL certificate patch.</li>
+<li class=""><strong>Direct Gradle Dependencies Evolution</strong>: Finalising the phase-out of redundant dependency ANEs in favour of native Gradle integration.</li>
+<li class=""><strong>StoreKit 2 &amp; Platform Bumps</strong>: Introducing StoreKit 2, win-back offers, and iOS Simulator support in InAppBilling while raising baseline platform requirements to Android API 24+, iOS 15.0+, and macOS 12.0+.</li>
+</ul>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Extension Updates</div><div class="admonitionContent_BuS1"><ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-PushNotifications/releases/tag/v17.4.0" target="_blank" rel="noopener noreferrer" class="">PushNotifications v17.4.0</a> - Firebase Android BoM v35.2.0 and iOS v13.2.0 SDK updates, minimum platform version bumps, and callback safety guards.</li>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-Dialog/releases/tag/v9.2.0" target="_blank" rel="noopener noreferrer" class="">Dialog v9.2.0</a> - Added Unity plugin support, migrated Android dependencies to direct Gradle, and updated UI libraries.</li>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-InAppBilling/releases/tag/v19.1.2" target="_blank" rel="noopener noreferrer" class="">InAppBilling v19.1.2</a> - Integrated StoreKit 2 with fallback, win-back offers, iOS Simulator support, Android One-Time Products, and Swift macOS integration.</li>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-GooglePlayServices/releases/tag/v32.5.1" target="_blank" rel="noopener noreferrer" class="">GooglePlayServices v32.5.1</a> - Resolved iOS static library filename casing and target build output configuration.</li>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-GoogleIdentity/releases/tag/v9.0.0" target="_blank" rel="noopener noreferrer" class="">GoogleIdentity v9.0.0</a> - Updated Google Sign-In iOS SDK v10.1.0 with static wrapper and Android GoogleID SDK v1.2.1.</li>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v13.0.0" target="_blank" rel="noopener noreferrer" class="">Firebase v13.0.0</a> - Major SDK release for Android BoM v35.2.0 / iOS v13.2.0 with essential Cloud Firestore security fix.</li>
+</ul></div></div>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="news--announcements">News &amp; Announcements<a href="https://docs.airnativeextensions.com/news/2027-01/#news--announcements" class="hash-link" aria-label="Direct link to News &amp; Announcements" title="Direct link to News &amp; Announcements" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="migrating-from-the-deprecated-application-extension"><a href="https://docs.airnativeextensions.com/news/2026/12/22/application-extension-deprecation/" target="_blank" rel="noopener noreferrer" class="">Migrating from the Deprecated Application Extension</a><a href="https://docs.airnativeextensions.com/news/2027-01/#migrating-from-the-deprecated-application-extension" class="hash-link" aria-label="Direct link to migrating-from-the-deprecated-application-extension" title="Direct link to migrating-from-the-deprecated-application-extension" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/application-safearea-04344d1c792187e9a6908970b8b27b77.png" width="800" height="400" class="img_ev3q"></p>
+<p>The legacy <code>com.distriqt.Application</code> extension has been officially deprecated. Over the years, <code>Application</code> became a catch-all ANE bundling display modes, cutouts, system information, key-value storage, keychain, native settings, and lifecycle events. To bring APIs in line with modern iOS and Android requirements (such as edge-to-edge window insets, AndroidX Preferences, and Gradle dependencies) while expanding desktop support, we have separated its functionality into four focused, modern extensions: <code>Display</code>, <code>SystemInfo</code>, <code>AppSettings</code>, and <code>AppLifecycle</code>.</p>
+<p>Actionable steps:</p>
+<ul>
+<li class="">Uninstall <code>com.distriqt.Application</code> completely from your project before packaging the replacement extensions to prevent native symbol, lifecycle, and dependency conflicts.</li>
+<li class="">Upgrade to the <a href="https://airnativeextensions.com/package/1" target="_blank" rel="noopener noreferrer" class="">Master Collection</a> (your existing licence is automatically discounted at checkout) or migrate all used features across <code>Display</code>, <code>SystemInfo</code>, <code>AppSettings</code>, and <code>AppLifecycle</code> in a single pass.</li>
+</ul>
+<p>Read the full migration guide: <a href="https://docs.airnativeextensions.com/news/2026/12/22/application-extension-deprecation/" target="_blank" rel="noopener noreferrer" class="">Migrating from the Deprecated Application Extension</a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="evolution-of-air-dependencies"><a href="https://docs.airnativeextensions.com/news/2026/12/15/evolution-of-dependency-extensions/" target="_blank" rel="noopener noreferrer" class="">Evolution of AIR Dependencies</a><a href="https://docs.airnativeextensions.com/news/2027-01/#evolution-of-air-dependencies" class="hash-link" aria-label="Direct link to evolution-of-air-dependencies" title="Direct link to evolution-of-air-dependencies" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/airpackagemanager-5171554ebfb3f87d6b5d1683cc6896a6.png" width="800" height="381" class="img_ev3q"></p>
+<p>We are completing the final phase of our transition to direct Gradle dependency declarations across our AIR native extension catalogue. With AIR's native Gradle support in modern AIR SDK builds, our main extensions now declare their Android library trees directly, eliminating the need for redundant shared dependency ANEs such as <code>androidx.*</code> while <code>apm</code> handles clean installation automatically.</p>
+<p>Actionable steps:</p>
+<ul>
+<li class="">Allow <code>apm</code> to manage your project dependencies so redundant dependency ANEs are automatically pruned as main extensions update.</li>
+<li class="">Retain core shared extensions like <code>com.distriqt.Core</code>, Firebase core, and Google Play Services Base/Licensing where native helper code is still required.</li>
+</ul>
+<p>Read the full guide: <a href="https://docs.airnativeextensions.com/news/2026/12/15/evolution-of-dependency-extensions/" target="_blank" rel="noopener noreferrer" class="">Evolution of AIR Extension Dependencies</a></p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="generating-air-app-icons-using-github-actions"><a href="https://docs.airnativeextensions.com/news/2026/12/14/generating-icons-using-github-actions/" target="_blank" rel="noopener noreferrer" class="">Generating AIR App Icons using GitHub Actions</a><a href="https://docs.airnativeextensions.com/news/2027-01/#generating-air-app-icons-using-github-actions" class="hash-link" aria-label="Direct link to generating-air-app-icons-using-github-actions" title="Direct link to generating-air-app-icons-using-github-actions" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/image-24cd1e24cbfece7e48d44b431961ba69.png" width="800" height="400" class="img_ev3q"></p>
+<p>Automate iOS and Android icon and launch screen generation for your Adobe AIR apps directly on GitHub Actions with no local macOS machine required. We have released the <code>distriqt/AIR-ImageScripts@v2</code> action, enabling developers on Windows, Linux, or macOS to automatically compile production-ready iOS <code>Assets.car</code>, launch storyboards, classic AIR PNGs, and Android adaptive icon resources from clean layered source artwork.</p>
+<p>Actionable steps:</p>
+<ul>
+<li class="">Add <code>distriqt/AIR-ImageScripts@v2</code> to your CI pipeline to compile asset catalogues and storyboards automatically on <code>macos-latest</code> runners.</li>
+<li class="">Use the automated Pull Request workflow pattern to commit generated icon assets directly back to your repository when source artwork changes.</li>
+</ul>
+<p>Read the step-by-step tutorial: <a href="https://docs.airnativeextensions.com/news/2026/12/14/generating-icons-using-github-actions/" target="_blank" rel="noopener noreferrer" class="">Generating AIR App Icons using GitHub Actions</a></p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="important-notices">Important Notices<a href="https://docs.airnativeextensions.com/news/2027-01/#important-notices" class="hash-link" aria-label="Direct link to Important Notices" title="Direct link to Important Notices" translate="no">​</a></h2>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"></path></svg></span>Critical Security Update: Cloud Firestore on iOS</div><div class="admonitionContent_BuS1"><p>Google has identified compromised intermediate Certificate Authority (CA) certificates affecting the Firebase Apple SDK for Cloud Firestore. Because affected client SDKs bundle root certificate authority sets, unpatched iOS builds may fail to detect certificate revocations, making them vulnerable to man-in-the-middle (MitM) attacks.</p><p><strong>Required Action:</strong> If your application uses Cloud Firestore on iOS, you must immediately upgrade to <a href="https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v13.0.0" target="_blank" rel="noopener noreferrer" class="">Firebase v13.0.0</a>, rebuild, and publish an updated application release to the Apple App Store.</p></div></div>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Minimum Platform Version Bumps</div><div class="admonitionContent_BuS1"><p>To align with underlying native SDK changes (including Firebase Android BoM v35.2.0 and iOS v13.2.0), the minimum platform requirements across several updated extensions have been raised:</p><ul>
+<li class=""><strong>Android</strong>: <code>minSdkVersion</code> 24 (Android 7.0+)</li>
+<li class=""><strong>iOS / tvOS</strong>: <code>MinimumOSVersion</code> 15.0</li>
+<li class=""><strong>macOS</strong>: 12.0</li>
+</ul></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="extension-updates">Extension Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#extension-updates" class="hash-link" aria-label="Direct link to Extension Updates" title="Direct link to Extension Updates" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pushnotifications">PushNotifications<a href="https://docs.airnativeextensions.com/news/2027-01/#pushnotifications" class="hash-link" aria-label="Direct link to PushNotifications" title="Direct link to PushNotifications" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/notifications-17ea144bf8003535bf2402064e2e1de0.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-PushNotifications/releases/tag/v17.4.0" target="_blank" rel="noopener noreferrer" class="">PushNotifications v17.4.0</a></li>
+<li class=""><a href="https://docs.airnativeextensions.com/docs/pushnotifications/" target="_blank" rel="noopener noreferrer" class="">Documentation</a></li>
+</ul>
+<p>PushNotifications has been updated to support the latest Firebase SDK releases across Android (BoM v35.2.0, Messaging v26.0.2) and iOS (v13.2.0). This release also updates package descriptors to enforce <code>com.distriqt.Core</code> v7.9.x and adds defensive guards against unhandled callbacks during context disposal.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Updated Firebase Android SDK to BoM v35.2.0 (Messaging v26.0.2, In-App Messaging v23.0.0) and iOS SDK to v13.2.0.</li>
+<li class="">Raised minimum platform baselines to Android API 24, iOS 15.0, and macOS 12.0.</li>
+<li class="">Invalidated authorisation status timers on iOS during extension disposal and guarded async FCM task callbacks against null contexts on Android.</li>
+<li class="">Fixed Firebase In-App Messaging event serialisation on iOS when <code>campaignName</code> is <code>nil</code>.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="dialog">Dialog<a href="https://docs.airnativeextensions.com/news/2027-01/#dialog" class="hash-link" aria-label="Direct link to Dialog" title="Direct link to Dialog" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/dialog-colour-picker-0723ad38cd7829de343a12a06c8f8ab8.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-Dialog/releases/tag/v9.2.0" target="_blank" rel="noopener noreferrer" class="">Dialog v9.2.0</a></li>
+<li class=""><a href="https://docs.airnativeextensions.com/docs/dialog/" target="_blank" rel="noopener noreferrer" class="">Documentation</a></li>
+</ul>
+<p>Dialog v9.2.0 introduces initial Unity plugin cross-platform support alongside the AIR extension. On Android, transitive dependency extensions have been replaced with direct Gradle dependencies, native libraries (Toasty <code>1.5.2</code>, ColorPickerView <code>2.5.0</code>) have been updated, and UI thread handling for number pickers has been corrected.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-1">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates-1" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Added Unity cross-platform wrapper and native interface implementations for Android, iOS, and tvOS.</li>
+<li class="">Replaced transitive Android extension dependencies with direct Gradle dependency declarations.</li>
+<li class="">Updated iOS/tvOS implementations to use centralised core logging and topmost active view controller presentation.</li>
+<li class="">Resolved an Android UI threading issue when displaying the native number picker dialog.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="inappbilling">InAppBilling<a href="https://docs.airnativeextensions.com/news/2027-01/#inappbilling" class="hash-link" aria-label="Direct link to InAppBilling" title="Direct link to InAppBilling" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/inappbilling-711a8c968ade9dc1d0241b4443f8289f.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-InAppBilling/releases/tag/v19.1.2" target="_blank" rel="noopener noreferrer" class="">InAppBilling v19.1.2</a></li>
+<li class=""><a href="https://docs.airnativeextensions.com/docs/inappbilling/" target="_blank" rel="noopener noreferrer" class="">Documentation</a></li>
+</ul>
+<p>InAppBilling received a major feature upgrade in v19.1.1 followed by maintenance fix v19.1.2. The extension now supports StoreKit 2 with automatic StoreKit 1 fallback, win-back offers, iOS Simulator execution with <code>-lSwiftCompatSim</code> flags, and Android One-Time Product offer retrieval and purchase flows.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-2">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates-2" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Integrated StoreKit 2 with StoreKit 1 fallback and added win-back offer support across iOS and macOS.</li>
+<li class="">Added iOS Simulator support for local debugging of in-app purchases.</li>
+<li class="">Added Android One-Time Product offer flow to retrieve and purchase discounts, rentals, and pre-orders.</li>
+<li class="">Updated Huawei ProGuard/R8 consumer wildcards and aligned <code>com.distriqt.Core</code> APM dependency to <code>7.9.x</code>.</li>
+</ul>
+<div class="language-actionscript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-actionscript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">import</span><span class="token plain"> com</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">distriqt</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">extension</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">inappbilling</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access maybe-class-name">InAppBilling</span><span class="token punctuation" style="color:#393A34">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">import</span><span class="token plain"> com</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">distriqt</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">extension</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">inappbilling</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access maybe-class-name">PurchaseRequest</span><span class="token punctuation" style="color:#393A34">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">import</span><span class="token plain"> com</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">distriqt</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">extension</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">inappbilling</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access maybe-class-name">SubscriptionOffer</span><span class="token punctuation" style="color:#393A34">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">import</span><span class="token plain"> com</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">distriqt</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">extension</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">inappbilling</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access maybe-class-name">SubscriptionOfferRequest</span><span class="token punctuation" style="color:#393A34">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">if</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token maybe-class-name">InAppBilling</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">isSupported</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token comment" style="color:#999988;font-style:italic">// Initiate purchase flow with product and offer details</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token keyword" style="color:#00009f">var</span><span class="token plain"> request</span><span class="token punctuation" style="color:#393A34">:</span><span class="token maybe-class-name">PurchaseRequest</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">new</span><span class="token plain"> </span><span class="token class-name">PurchaseRequest</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token punctuation" style="color:#393A34">.</span><span class="token method function property-access" style="color:#d73a49">setProductId</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain"> productId </span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token punctuation" style="color:#393A34">.</span><span class="token method function property-access" style="color:#d73a49">setSubscriptionOfferRequest</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">            </span><span class="token keyword" style="color:#00009f">new</span><span class="token plain"> </span><span class="token class-name">SubscriptionOfferRequest</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">                </span><span class="token punctuation" style="color:#393A34">.</span><span class="token method function property-access" style="color:#d73a49">setSubscriptionOffer</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain"> offer </span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="googleplayservices">GooglePlayServices<a href="https://docs.airnativeextensions.com/news/2027-01/#googleplayservices" class="hash-link" aria-label="Direct link to GooglePlayServices" title="Direct link to GooglePlayServices" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/googleplayservices-7b829d8bf2069d0ff860bb698cc198cb.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-GooglePlayServices/releases/tag/v32.5.1" target="_blank" rel="noopener noreferrer" class="">GooglePlayServices v32.5.1</a></li>
+</ul>
+<p>This maintenance release resolves iOS build packaging issues related to static library filename case sensitivity.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-3">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates-3" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Fixed static library filename casing issues on iOS build targets.</li>
+<li class="">Ensured Xcode output paths are correctly configured per build target.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="googleidentity">GoogleIdentity<a href="https://docs.airnativeextensions.com/news/2027-01/#googleidentity" class="hash-link" aria-label="Direct link to GoogleIdentity" title="Direct link to GoogleIdentity" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/google-2139fb34bc6120d0d9f76ae563b1fd35.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-GoogleIdentity/releases/tag/v9.0.0" target="_blank" rel="noopener noreferrer" class="">GoogleIdentity v9.0.0</a></li>
+<li class=""><a href="https://docs.airnativeextensions.com/docs/googleidentity/" target="_blank" rel="noopener noreferrer" class="">Documentation</a></li>
+</ul>
+<p>GoogleIdentity v9.0.0 updates underlying native authentication SDKs on both platforms. On iOS, the Google Sign-In SDK is updated to v10.1.0 using a dedicated static wrapper to eliminate conflicts with Firebase libraries.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-4">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates-4" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Updated Android GoogleID SDK to v1.2.1 (Auth v22.0.0, Credentials v1.6.0, Kotlin v2.4.0) and Firebase Core dependency to 36.2.x.</li>
+<li class="">Updated iOS Google Sign-In SDK to v10.1.0 wrapped in a custom static library wrapper.</li>
+<li class="">Added Android consumer ProGuard rules to preserve extension entry points during code shrinking.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="firebase">Firebase<a href="https://docs.airnativeextensions.com/news/2027-01/#firebase" class="hash-link" aria-label="Direct link to Firebase" title="Direct link to Firebase" translate="no">​</a></h3>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/firebase-b328933f96c7ed72f04af8a4cfe84e56.png" width="800" height="400" class="img_ev3q"></p>
+<ul>
+<li class=""><a href="https://github.com/airnativeextensions/ANE-Firebase/releases/tag/v13.0.0" target="_blank" rel="noopener noreferrer" class="">Firebase v13.0.0</a></li>
+<li class=""><a href="https://docs.airnativeextensions.com/docs/firebase/" target="_blank" rel="noopener noreferrer" class="">Documentation</a></li>
+</ul>
+<p>Firebase v13.0.0 is a major SDK update upgrading Android to BoM v35.2.0 and iOS to v13.2.0. This release increases baseline platform requirements to Android API 24 and iOS 15.0, adds consumer ProGuard rules, and delivers a critical SSL security fix for Cloud Firestore on iOS.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updates-5">Updates<a href="https://docs.airnativeextensions.com/news/2027-01/#updates-5" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
+<ul>
+<li class="">Updated Firebase SDKs to Android BoM v35.2.0 and iOS v13.2.0.</li>
+<li class="">Patched iOS Cloud Firestore root certificate bundle to address compromised intermediate CA certificates.</li>
+<li class="">Redacted sensitive credentials and API keys from native logs across Auth and Core.</li>
+<li class="">Resolved memory leaks and thread lifecycle issues in Firestore, Performance, RemoteConfig, and Crashlytics.</li>
+</ul>
+<hr>
+<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/adobeair-75ec23410377afde7761a5bb875e30e4.png" width="800" height="381" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="further-information">Further Information<a href="https://docs.airnativeextensions.com/news/2027-01/#further-information" class="hash-link" aria-label="Direct link to Further Information" title="Direct link to Further Information" translate="no">​</a></h2>
+<p>As always, thank you for your continued support of distriqt and the AIR developer community. Your feedback and contributions help us keep these extensions up to date and running smoothly across platforms.</p>
+<ul>
+<li class="">Browse the full extension catalogue and <a href="https://airnativeextensions.com/package/1" target="_blank" rel="noopener noreferrer" class="">Master Collection</a> at <a href="https://airnativeextensions.com/" target="_blank" rel="noopener noreferrer" class="">airnativeextensions.com</a></li>
+<li class="">For full documentation and setup guides, visit <a href="https://docs.airnativeextensions.com/" target="_blank" rel="noopener noreferrer" class="">docs.airnativeextensions.com</a></li>
+<li class="">Join the AIR community discussions and get support at <a href="https://github.com/airsdk/Adobe-Runtime-Support/" target="_blank" rel="noopener noreferrer" class="">github</a></li>
+<li class="">Publicly available extensions at <a href="https://github.com/airnativeextensions" target="_blank" rel="noopener noreferrer" class="">airnativeextensions</a></li>
+<li class=""><a href="https://github.com/sponsors/marchbold" target="_blank" rel="noopener noreferrer" class="">Support</a> my ongoing involvement in the community</li>
+</ul>
+<p>Stay tuned for more updates next month!</p>]]></content:encoded>
+            <category>newsletter</category>
+            <category>application</category>
+            <category>display</category>
+            <category>systeminfo</category>
+            <category>appsettings</category>
+            <category>applifecycle</category>
+            <category>pushnotifications</category>
+            <category>dialog</category>
+            <category>inappbilling</category>
+            <category>googleidentity</category>
+            <category>firebase</category>
+        </item>
         <item>
             <title><![CDATA[Migrating from the Deprecated Application Extension]]></title>
             <link>https://docs.airnativeextensions.com/news/2026/12/22/application-extension-deprecation/</link>
@@ -1669,118 +1847,6 @@ Your feedback and contributions help us keep these extensions up to date and run
             <category>newsletter</category>
             <category>agerange</category>
             <category>webp</category>
-        </item>
-        <item>
-            <title><![CDATA[October 2025]]></title>
-            <link>https://docs.airnativeextensions.com/news/2025-10/</link>
-            <guid>https://docs.airnativeextensions.com/news/2025-10/</guid>
-            <pubDate>Thu, 30 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[Extension Updates]]></description>
-            <content:encoded><![CDATA[<blockquote>
-<p>October Release Roundup</p>
-</blockquote>
-<p>This month we’ve released a range of updates focusing on macOS compatibility, Android 15 edge-to-edge improvements, and major SDK updates across Adverts, Facebook, and mediation extensions.</p>
-<p>These updates continue our commitment to keeping all ANEs stable, modern, and aligned with the latest platform changes from Google and Apple.</p>
-<p>Here's a quick overview of our latest extension updates:</p>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Extension Updates</div><div class="admonitionContent_BuS1"><ul>
-<li class=""><a href="https://github.com/distriqt/ANE-GameServices/releases/tag/v11.0.2" target="_blank" rel="noopener noreferrer" class="">GameServices v11.0.2</a> - Fixed macOS compatibility issue</li>
-<li class=""><a href="https://github.com/distriqt/ANE-InAppBilling/releases/tag/v18.0.3" target="_blank" rel="noopener noreferrer" class="">InAppBilling v18.0.3</a> - Fixed macOS compatibility issue</li>
-<li class=""><a href="https://github.com/distriqt/ANE-Adverts/releases/tag/v16.5.0" target="_blank" rel="noopener noreferrer" class="">Adverts v16.5.0</a> - Android 15 &amp; iOS 26 compatibility updates</li>
-<li class=""><a href="https://github.com/distriqt/ANE-NativeWebView/releases/tag/v8.0.1" target="_blank" rel="noopener noreferrer" class="">Native WebView v8.0.1</a> - Fixed null exception when WebView</li>
-<li class=""><a href="https://github.com/distriqt/ANE-FacebookAPI/releases/tag/v18.1.0" target="_blank" rel="noopener noreferrer" class="">Facebook v18.1.0</a> - Updated SDKs</li>
-</ul></div></div>
-<p>Got questions? We're here to help!</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-tutorial-ios-packaging-on-windows">New Tutorial: iOS Packaging on Windows<a href="https://docs.airnativeextensions.com/news/2025-10/#new-tutorial-ios-packaging-on-windows" class="hash-link" aria-label="Direct link to New Tutorial: iOS Packaging on Windows" title="Direct link to New Tutorial: iOS Packaging on Windows" translate="no">​</a></h3>
-<p>If you’re developing AIR apps on Windows and need to build for iOS, check out our new <a href="https://airsdk.dev/docs/tutorials/platform/ios/windows-packaging" target="_blank" rel="noopener noreferrer" class="">guide</a> on how to package iOS applications using Windows.</p>
-<p>Packaging iOS applications on Windows is not supported by Apple, however, the AIR SDK has been able to get around this for a long time by creating stubs of the iOS SDK and using a specially packaged version of the open source Apple linker.</p>
-<p>This tutorial goes through some additional configuration that you may need to do in order to get extensions packaging and linking correctly on Windows.</p>
-<p>Read the tutorial here: <a href="https://airsdk.dev/docs/tutorials/platform/ios/windows-packaging" target="_blank" rel="noopener noreferrer" class="">https://airsdk.dev/docs/tutorials/platform/ios/windows-packaging</a></p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="display">Display<a href="https://docs.airnativeextensions.com/news/2025-10/#display" class="hash-link" aria-label="Direct link to Display" title="Direct link to Display" translate="no">​</a></h3>
-<p>The Display extension is a new extension I'm working on to address the aging display modes and keyboard integration in the <a href="https://github.com/airsdk/Adobe-Runtime-Support/discussions/3947" target="_blank" rel="noopener noreferrer" class="">Application extension</a>.</p>
-<p>This new extension aims to use the more modern approach around managing display modes and monitoring the keyboard. Currently I have it working on the majority of cases but as with anything associated with Android there are a lot of edge cases that need to be addressed and handled in the code. I'm currently working through as many of these as I find.</p>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><p>If you are interested in helping me test this new extension, please reach out! I'd appreciate your involvement and help in identifying edge cases.</p></div></div>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/gameservices-af405259246ac56d9517eecf9e667054.png" width="800" height="400" class="img_ev3q"></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gameservices"><a href="https://airnativeextensions.com/extension/com.distriqt.GameServices" target="_blank" rel="noopener noreferrer" class="">GameServices</a><a href="https://docs.airnativeextensions.com/news/2025-10/#gameservices" class="hash-link" aria-label="Direct link to gameservices" title="Direct link to gameservices" translate="no">​</a></h3>
-<p><a href="https://docs.airnativeextensions.com/docs/gameservices/changelog" target="_blank" rel="noopener noreferrer" class="">Release notes »</a></p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-new">What's new:<a href="https://docs.airnativeextensions.com/news/2025-10/#whats-new" class="hash-link" aria-label="Direct link to What's new:" title="Direct link to What's new:" translate="no">​</a></h4>
-<ul>
-<li class="">Fixed a <a href="https://github.com/distriqt/ANE-GameServices/issues/252" target="_blank" rel="noopener noreferrer" class="">compatibility issue with macOS</a> where we had inadvertently increased the minimum macOS version.</li>
-</ul>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/inappbilling-711a8c968ade9dc1d0241b4443f8289f.png" width="800" height="400" class="img_ev3q"></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="inappbilling"><a href="https://airnativeextensions.com/extension/com.distriqt.InAppBilling" target="_blank" rel="noopener noreferrer" class="">InAppBilling</a><a href="https://docs.airnativeextensions.com/news/2025-10/#inappbilling" class="hash-link" aria-label="Direct link to inappbilling" title="Direct link to inappbilling" translate="no">​</a></h3>
-<p><a href="https://docs.airnativeextensions.com/docs/inappbilling/changelog" target="_blank" rel="noopener noreferrer" class="">Release notes »</a></p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-new-1">What's new:<a href="https://docs.airnativeextensions.com/news/2025-10/#whats-new-1" class="hash-link" aria-label="Direct link to What's new:" title="Direct link to What's new:" translate="no">​</a></h4>
-<ul>
-<li class="">Fixed a <a href="https://github.com/distriqt/ANE-InAppBilling/issues/660" target="_blank" rel="noopener noreferrer" class="">compatibility issue with macOS</a> where we had inadvertently increased the minimum macOS version.</li>
-</ul>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/admob-4be0695a9eb26890b7f5fe015f1ab7d2.png" width="800" height="400" class="img_ev3q"></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adverts"><a href="https://airnativeextensions.com/extension/com.distriqt.Adverts" target="_blank" rel="noopener noreferrer" class="">Adverts</a><a href="https://docs.airnativeextensions.com/news/2025-10/#adverts" class="hash-link" aria-label="Direct link to adverts" title="Direct link to adverts" translate="no">​</a></h3>
-<p><a href="https://docs.airnativeextensions.com/docs/adverts/changelog" target="_blank" rel="noopener noreferrer" class="">Release notes »</a></p>
-<p>We believe this release finally resolves the issues encountered with edge-to-edge displays on Android 15+. Please note that this requires changes if you are using the Application extension to set display modes.</p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-new-2">What's new:<a href="https://docs.airnativeextensions.com/news/2025-10/#whats-new-2" class="hash-link" aria-label="Direct link to What's new:" title="Direct link to What's new:" translate="no">​</a></h4>
-<ul>
-<li class="">Fixed immersive mode detection issues affecting Android 15 (API 35) and edge-to-edge displays</li>
-<li class="">Updated AdMob SDK → v24.7.0 (Android) and v12.12.0 (iOS)</li>
-<li class="">SDK updates across all major mediation networks<!-- -->
-<ul>
-<li class="">Added GDPR and CCPA consent support for Pangle</li>
-<li class="">AppLovin: v13.4.0</li>
-<li class="">IronSource: v9.0.0</li>
-<li class="">UnityAds: v4.16.2</li>
-<li class="">Facebook Audience: v6.20.0.1</li>
-<li class="">DigitalTurbine: v8.4.0</li>
-<li class="">Vungle: v7.6.0</li>
-</ul>
-</li>
-</ul>
-<blockquote>
-<p>If you use the Application extension for display mode control, contact support for required changes.</p>
-</blockquote>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/nativewebview-8c049cf5f87cfceb4d84befb9bf708db.png" width="800" height="400" class="img_ev3q"></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="native-webview"><a href="https://airnativeextensions.com/extension/com.distriqt.NativeWebView" target="_blank" rel="noopener noreferrer" class="">Native WebView</a><a href="https://docs.airnativeextensions.com/news/2025-10/#native-webview" class="hash-link" aria-label="Direct link to native-webview" title="Direct link to native-webview" translate="no">​</a></h3>
-<p><a href="https://docs.airnativeextensions.com/docs/nativewebview/changelog" target="_blank" rel="noopener noreferrer" class="">Release notes »</a></p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-new-3">What's new:<a href="https://docs.airnativeextensions.com/news/2025-10/#whats-new-3" class="hash-link" aria-label="Direct link to What's new:" title="Direct link to What's new:" translate="no">​</a></h4>
-<ul>
-<li class="">Fixed null exception when WebView destroyed during load <a href="https://github.com/distriqt/ANE-NativeWebView/issues/351" target="_blank" rel="noopener noreferrer" class="">#351</a></li>
-</ul>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/facebook-861699c90179cebd7703129f3271aa0f.png" width="800" height="400" class="img_ev3q"></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="facebook"><a href="https://airnativeextensions.com/extension/com.distriqt.FacebookAPI" target="_blank" rel="noopener noreferrer" class="">Facebook</a><a href="https://docs.airnativeextensions.com/news/2025-10/#facebook" class="hash-link" aria-label="Direct link to facebook" title="Direct link to facebook" translate="no">​</a></h3>
-<p><a href="https://docs.airnativeextensions.com/docs/facebookapi/changelog" target="_blank" rel="noopener noreferrer" class="">Release notes »</a></p>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-new-4">What's new:<a href="https://docs.airnativeextensions.com/news/2025-10/#whats-new-4" class="hash-link" aria-label="Direct link to What's new:" title="Direct link to What's new:" translate="no">​</a></h4>
-<ul>
-<li class="">Updated iOS SDK → v18.0.1</li>
-<li class="">Updated Android SDK → v18.1.3</li>
-<li class="">Updated to Android target SDK 35</li>
-</ul>
-<hr>
-<p><img decoding="async" loading="lazy" src="https://docs.airnativeextensions.com/assets/images/adobeair-75ec23410377afde7761a5bb875e30e4.png" width="800" height="381" class="img_ev3q"></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thanks-for-your-support">Thanks for your support<a href="https://docs.airnativeextensions.com/news/2025-10/#thanks-for-your-support" class="hash-link" aria-label="Direct link to Thanks for your support" title="Direct link to Thanks for your support" translate="no">​</a></h2>
-<p>As always, thank you for your continued support of distriqt and the AIR developer community.
-Your feedback and contributions help us keep these extensions up to date and running smoothly across platforms.</p>
-<ul>
-<li class="">For full documentation and setup guides, visit <a href="https://docs.airnativeextensions.com/" target="_blank" rel="noopener noreferrer" class="">docs.airnativeextensions.com</a></li>
-<li class="">Join the AIR community discussions and get support at <a href="https://github.com/airsdk/Adobe-Runtime-Support/" target="_blank" rel="noopener noreferrer" class="">github</a></li>
-<li class=""><a href="https://github.com/sponsors/marchbold" target="_blank" rel="noopener noreferrer" class="">Support</a> my ongoing involvement in the community</li>
-</ul>
-<p>Stay tuned for more updates next month!</p>]]></content:encoded>
-            <category>newsletter</category>
-            <category>inappbilling</category>
-            <category>adverts</category>
-            <category>location</category>
-            <category>branch</category>
-            <category>singular</category>
-            <category>scanner</category>
-            <category>mediaplayer</category>
-            <category>audiorecorder</category>
-            <category>gameservices</category>
-            <category>pushnotifications</category>
         </item>
     </channel>
 </rss>
