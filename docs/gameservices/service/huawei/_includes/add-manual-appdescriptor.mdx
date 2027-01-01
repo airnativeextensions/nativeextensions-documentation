@@ -1,7 +1,7 @@
 
 ### Extension IDs
 
-The following should be added to your `extensions` node in your application descriptor to identify all the required ANEs in your application:
+The following should be added to your `extensions` node in your application descriptor to identify all the required ANEs in your application (note that the extension ID remains `com.distriqt.GameServices` even when using `com.distriqt.GameServices.huawei.ane`):
 
 ```xml
 <extensions>
@@ -25,7 +25,7 @@ The following should be added to your `extensions` node in your application desc
 
 The Huawei Game Services require a few additions to the manifest to be able to start certain activities and set certain information. 
 
-:::warning
+:::caution
 Ensure you replace:
 -  `APPLICATION_PACKAGE` with your AIR application's Java package name, something like `air.com.distriqt.test`. Generally this is your AIR application id prefixed by `air.` unless you have specified no air flair in your build options.
 :::
@@ -33,7 +33,7 @@ Ensure you replace:
 
 ```xml
 <manifest android:installLocation="auto" >
-  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34"/>
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35"/>
   
   <application>
   

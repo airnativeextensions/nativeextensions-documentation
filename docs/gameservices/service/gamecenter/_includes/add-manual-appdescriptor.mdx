@@ -21,6 +21,8 @@ with your container identifier you created earlier.
 ```xml
 <iPhone>
 	<InfoAdditions><![CDATA[
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
 		<key>UIDeviceFamily</key>
 		<array>
 			<string>1</string>
@@ -49,7 +51,7 @@ with your container identifier you created earlier.
 </iPhone>
 ```
 
-:::warning[tvOS]
+:::caution tvOS
 Note: **Saved games are not supported on Apple tvOS.** If you are supporting this platform you should not add the container to your application descriptor. If you are supporting both platforms and utilising saved games on iOS you will need to create separate application descriptors for each and only add the above to the iOS application build.
 :::
 

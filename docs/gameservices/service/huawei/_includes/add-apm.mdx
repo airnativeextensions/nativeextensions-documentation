@@ -1,7 +1,7 @@
 
 
 
-:::info
+:::info 
 Note: All of the commands below should be run in a terminal / command prompt in the root directory of your application, generally the level above your source directory.
 :::
 
@@ -35,7 +35,7 @@ Once complete `apm` will have created something like the following file structur
 | | |____ hmsincas.bks
 | | |____ updatesdkcas.bks
 |____ ane
-| |____ com.distriqt.GameServices.ane	# GameServices extension
+| |____ com.distriqt.GameServices.huawei.ane	# GameServices extension (Huawei variant)
 | |____ [dependencies]
 |____ apm_packages						# cache directory - ignore
 |____ project.apm						# apm project file
@@ -54,17 +54,18 @@ The reason for this is if you ever go to update the extensions using `apm` that 
 :::
 
 
-:::note[Variants]
-If you wish to support both Huawei Game Services and Google Play Games you should install the `com.distriqt.GameServices-allservices` package variant instead. 
-This will correctly install all the Play Games dependencies along with Huawei Game Services.
+:::note Variants
+The `com.distriqt.GameServices-huawei` package uses a dedicated `com.distriqt.GameServices.huawei.ane` variant that excludes Google Play Games Services Gradle dependencies so your Android build only includes Huawei HMS dependencies.
+
+If you wish to support both Huawei Game Services and Google Play Games in a single build, install the `com.distriqt.GameServices-allservices` package variant instead (`apm install com.distriqt.GameServices-allservices`), which includes Google Play Games via Gradle alongside the Huawei HMS dependencies.
 
 All variants support Game Center on iOS / macOS / tvOS.
 :::
 
 
-- You may need to set some configuration items such as the Google Play Games application identifier. Call the following to step through the configuration values for this extension:
+- If you are using the `allservices` variant (which includes Google Play Games), set your Google Play Games application identifier:
 
 ```
-apm project config set com.distriqt.GameServices
+apm project config set com.distriqt.GameServices-allservices
 ```
 
