@@ -148,6 +148,7 @@ InAppBilling received a major feature upgrade in v19.1.1 followed by maintenance
 import com.distriqt.extension.inappbilling.InAppBilling;
 import com.distriqt.extension.inappbilling.PurchaseRequest;
 import com.distriqt.extension.inappbilling.SubscriptionOffer;
+import com.distriqt.extension.inappbilling.SubscriptionOfferRequest;
 
 if (InAppBilling.isSupported)
 {
