@@ -7,12 +7,6 @@ The following should be added to your `extensions` node in your application desc
 <extensions>
     <extensionID>com.distriqt.GameServices</extensionID>
     <extensionID>com.distriqt.Core</extensionID>
-    <extensionID>androidx.core</extensionID>
-    <extensionID>androidx.appcompat</extensionID>
-    <extensionID>com.jetbrains.kotlin</extensionID>
-    <extensionID>com.distriqt.playservices.Base</extensionID>
-    <extensionID>com.distriqt.playservices.Gamesv2</extensionID>
-    <extensionID>com.distriqt.playservices.Auth</extensionID>
 </extensions>
 ```
 
@@ -33,6 +27,8 @@ You should make sure your manifest contains the following:
 ```xml
 <manifest android:installLocation="auto">
 	<uses-permission android:name="android.permission.INTERNET"/>
+
+	<uses-sdk android:minSdkVersion="21" />
 	
 	<queries>
 		<package android:name="com.google.android.play.games" />
@@ -49,33 +45,6 @@ You should make sure your manifest contains the following:
 </manifest>
 ```
 
-#### MultiDex Applications 
-
-:::warning
-This is enabled by default with the latest AIR builds (33.1.1.x and higher). You should no longer add the `android.multidex` extension. 
-
-This information is for legacy developers only!
-:::
-
-If you have a large application and are supporting Android 4.x then you will need to ensure you enable your application to correctly support MultiDex to allow the application to be broken up into smaller dex packages.
-
-This is enabled by default with releases of AIR v25+, except in the Android 4.x case where you need to change the manifest additions for the application tag to match the following and use the `MultiDexApplication`.
-
-
-This will require the addition of the `androidx.multidex` extension which contains the `androidx.multidex.MultiDexApplication` implementation.
-
-```xml
-<manifest android:installLocation="auto">
-	<!-- PERMISSIONS -->
-
-	<application android:name="androidx.multidex.MultiDexApplication">
-
-		<!-- ACTIVITIES / RECEIVERS / SERVICES -->
-
-	</application>
-</manifest>
-```
-
 
 
 
@@ -88,6 +57,8 @@ with your container identifier you created earlier.
 ```xml
 <iPhone>
 	<InfoAdditions><![CDATA[
+		<key>MinimumOSVersion</key>
+		<string>15.0</string>
 		<key>UIDeviceFamily</key>
 		<array>
 			<string>1</string>
@@ -116,7 +87,7 @@ with your container identifier you created earlier.
 </iPhone>
 ```
 
-:::warning[tvOS]
+:::caution tvOS
 Note: **Saved games are not supported on Apple tvOS.** If you are supporting this platform you should not add the container to your application descriptor. If you are supporting both platforms and utilising saved games on iOS you will need to create separate application descriptors for each and only add the above to the iOS application build.
 :::
 

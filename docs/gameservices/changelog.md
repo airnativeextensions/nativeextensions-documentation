@@ -1,3 +1,26 @@
+### 2027.01.01 [v11.1.0]
+
+```
+This release migrates Android packaging from transitive dependency ANEs (`androidx.*`, `com.jetbrains.kotlin`, and `com.distriqt.playservices.*`) to Gradle dependencies declared directly inside the extension, adds consumer ProGuard rules, and updates the minimum Apple OS deployment targets. It also resolves a Google Play Console bitmap downsampling warning in the Huawei `PlayerIconLoader` (using `ImageDecoder` on API 28+ and `BitmapFactory.Options` on API 21–27 while replacing deprecated `AsyncTask`), adds iOS Simulator platform descriptors for Swift linkage, and updates documentation.
+
+> This update requires:
+> - **AIR SDK**: `51.1+` (suggested)
+> - **Android**: API level `21+` (Android 5.0+, targeting API `35`)
+> - **iOS / tvOS**: `15.0+`
+> - **macOS**: `12.0+`
+
+### Updates
+
+feat(android): remove transitive android extension dependencies and move to gradle dependencies (https://docs.airnativeextensions.com/docs/faqs/packaging/dependency-extensions/)
+feat(android): add dedicated huawei ANE variant without Google Play Games gradle dependency
+feat(android): add consumer proguard rules
+fix(android): downsample bitmaps and replace AsyncTask in Huawei PlayerIconLoader (resolves https://github.com/airnativeextensions/ANE-GameServices/issues/257)
+feat(ios): update minimum deployment targets to iOS/tvOS 15.0 and macOS 12.0
+feat(ios): add ios simulator platform xml for swift linkage
+feat(docs): update documentation for minimum versions, updated android dependencies, and rebuilt reference docs
+feat(example): update example icons
+```
+
 ### 2026.06.04 [v11.0.3]
 
 ```

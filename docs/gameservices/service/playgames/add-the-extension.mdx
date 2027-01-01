@@ -19,8 +19,8 @@ The simplest way to install and manage your AIR native extensions and libraries 
 However you can choose to install it manually, as you would have done in the past. 
 
 
-:::note[AIR SDK]
-This ANE currently requires at least AIR 33+. This is required in order to support versions of Android > 9.0 (API 28). We always recommend using the most recent build with AIR especially for mobile development where the OS changes rapidly.
+:::note Minimum Versions
+This ANE requires at least **AIR 51.1+** (for Android Gradle dependency support) and **Android 5.0 (API 21)+** (targeting API 35 with Gradle 8.9 / AGP 8.7.3). We always recommend using the most recent build of AIR, especially for mobile development where OS requirements change rapidly.
 :::
 
 
@@ -87,7 +87,7 @@ if (GameServices.isSupported)
 
 This extension requires the use of Google Play Services.
 
-You should use the  `GoogleApiAvailability` helper in the `com.distriqt.playservices.Base` ANE. The documentation for this class is available in the [Google Play Services wiki](https://github.com/distriqt/ANE-GooglePlayServices/wiki/API-Availability). 
+You can optionally include the `com.distriqt.playservices.Base` ANE and use its `GoogleApiAvailability` helper to check Play Services availability from ActionScript. The documentation for this class is available in the [Google Play Services wiki](https://github.com/distriqt/ANE-GooglePlayServices/wiki/API-Availability).
 
 For example:
 

@@ -33,48 +33,8 @@ It also includes some centralised code for some common actions that can cause is
 You can access this extension here: [https://github.com/distriqt/ANE-Core](https://github.com/distriqt/ANE-Core).
 
 
-#### Android Support
+:::note[Android Dependency Extensions]
+AndroidX, Kotlin, and Google Play Services (`play-services-games-v2`, `androidx.legacy`) libraries are resolved automatically via Gradle dependencies declared inside the extension — separate `androidx.*`, `com.jetbrains.kotlin`, and `com.distriqt.playservices.Base` / `Auth` / `Gamesv2` dependency ANEs are no longer required. 
 
-The Android Support libraries encompass the Android Support, Android X and common Google libraries. 
-
-These libraries are specific to Android. There are no issues including these on all platforms, they are just **required** for Android.
-
-This extension requires the following extensions:
-
-- [androidx.core](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.core.ane)
-- [androidx.appcompat](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/androidx.appcompat.ane)
-- [com.jetbrains.kotlin](https://github.com/distriqt/ANE-AndroidSupport/raw/master/lib/com.jetbrains.kotlin.ane)
-
-You can access these extensions here: [https://github.com/distriqt/ANE-AndroidSupport](https://github.com/distriqt/ANE-AndroidSupport).
-
-
->
-> **Note**: if you have been using the older `com.distriqt.androidsupport.*` (Android Support) extensions you should remove these extensions and replace it with the `androidx` extensions listed above. This is the new version of the android support libraries and moving forward all our extensions will require AndroidX.
->
-
-
-
-#### Google Play Services 
-
-This extension requires usage of certain aspects of the Google Play Services client library. 
-The client library is available as a series of extensions that you add into your applications packaging options. 
-Each separate extension provides a component(s) from the Play Services client library and are used by different extensions. 
-These client libraries aren't packaged with this extension as they are used by multiple ANEs and separating them 
-will avoid conflicts, allowing you to use multiple extensions in the one application.
-
-This extension requires the following Google Play Services:
-
-
-- [com.distriqt.playservices.Base](https://github.com/distriqt/ANE-GooglePlayServices/raw/master/lib/com.distriqt.playservices.Base.ane)
-- [com.distriqt.playservices.Auth](https://github.com/distriqt/ANE-GooglePlayServices/raw/master/lib/com.distriqt.playservices.Auth.ane)
-- [com.distriqt.playservices.Gamesv2](https://github.com/distriqt/ANE-GooglePlayServices/raw/master/lib/com.distriqt.playservices.Gamesv2.ane)
-
-You must include the above native extensions in your application along with this extension, and you need to ensure they are packaged with your application.
-
-You can access the Google Play Services client library extensions here: [https://github.com/distriqt/ANE-GooglePlayServices](https://github.com/distriqt/ANE-GooglePlayServices).
-
-
->
-> **Note:** The Google Play Services and Android Support ANEs are only **required** on Android devices. 
-> There are no issues packaging these extensions with all platforms as there are default implementations available which will allow your code to package without errors however if you are only building an iOS application feel free to remove the Google Play Services and Android Support ANEs from your application.
->
+See [Dependency Extensions](https://docs.airnativeextensions.com/docs/faqs/packaging/dependency-extensions/) for more information.
+:::

@@ -24,8 +24,20 @@ We provide complete guides to get you up and running with the different game ser
 
 Current Services
 
-- Google Play on Android;
-- Apple Game Center on iOS and tvOS
+- Google Play Games on Android (API 21+);
+- Huawei Game Services on Android (API 21+);
+- Apple Game Center on iOS (15.0+), tvOS (15.0+), and macOS (12.0+);
+
+Requires AIR SDK 51.1+.
+
+### Variants
+
+| APM Package | ANE File | Android Services | Apple Services |
+|---|---|---|---|
+| `com.distriqt.GameServices` | `com.distriqt.GameServices.ane` | Google Play Games (via Gradle) | Game Center + ReplayKit |
+| `com.distriqt.GameServices-huawei` | `com.distriqt.GameServices.huawei.ane` | Huawei Game Services only (no GMS Gradle dependency) | Game Center + ReplayKit |
+| `com.distriqt.GameServices-allservices` | `com.distriqt.GameServices.allservices.ane` | Google Play Games (via Gradle) + Huawei Game Services | Game Center + ReplayKit |
+| `com.distriqt.GameServices-norecording` | `com.distriqt.GameServices.norecording.ane` | Google Play Games (via Gradle) | Game Center only (no ReplayKit) |
 
 As with all our extensions you get access to a year of support and updates as we are continually improving and updating the extensions for OS updates and feature requests.
 
